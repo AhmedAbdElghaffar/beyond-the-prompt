@@ -1,0 +1,26 @@
+{"id": "r-PRJ-A-SWR-002-para", "user": "alice", "query": "isolation resistance measurement before contactors close", "relevant_docs": ["PRJ-A-DOC-02"], "kind": "paraphrase"}
+{"id": "r-PRJ-A-SWR-002-id", "user": "alice", "query": "PRJ-A-SWR-002", "relevant_docs": ["PRJ-A-DOC-02"], "kind": "exact_id"}
+{"id": "r-PRJ-A-SWR-003-para", "user": "alice", "query": "when may the DC contactors be closed", "relevant_docs": ["PRJ-A-DOC-03"], "kind": "paraphrase"}
+{"id": "r-PRJ-A-SWR-003-id", "user": "alice", "query": "PRJ-A-SWR-003", "relevant_docs": ["PRJ-A-DOC-03"], "kind": "exact_id"}
+{"id": "r-PRJ-A-SWR-004-para", "user": "alice", "query": "missing charger status message", "relevant_docs": ["PRJ-A-DOC-04"], "kind": "paraphrase"}
+{"id": "r-PRJ-A-SWR-004-id", "user": "alice", "query": "PRJ-A-SWR-004", "relevant_docs": ["PRJ-A-DOC-04"], "kind": "exact_id"}
+{"id": "r-PRJ-A-SWR-005-para", "user": "alice", "query": "inlet too hot, reduce current", "relevant_docs": ["PRJ-A-DOC-05"], "kind": "paraphrase"}
+{"id": "r-PRJ-A-SWR-005-id", "user": "alice", "query": "PRJ-A-SWR-005", "relevant_docs": ["PRJ-A-DOC-05"], "kind": "exact_id"}
+{"id": "r-PRJ-A-SWR-006-para", "user": "alice", "query": "how fast must contactors open on emergency stop", "relevant_docs": ["PRJ-A-DOC-06"], "kind": "paraphrase"}
+{"id": "r-PRJ-A-SWR-006-id", "user": "alice", "query": "PRJ-A-SWR-006", "relevant_docs": ["PRJ-A-DOC-06"], "kind": "exact_id"}
+{"id": "r-PRJ-B-SWR-001-para", "user": "bob", "query": "pedal map torque request check", "relevant_docs": ["PRJ-B-DOC-01"], "kind": "paraphrase"}
+{"id": "r-PRJ-B-SWR-001-id", "user": "bob", "query": "PRJ-B-SWR-001", "relevant_docs": ["PRJ-B-DOC-01"], "kind": "exact_id"}
+{"id": "r-PRJ-B-SWR-002-para", "user": "bob", "query": "stuck wheel speed sensor detection", "relevant_docs": ["PRJ-B-DOC-02"], "kind": "paraphrase"}
+{"id": "r-PRJ-B-SWR-002-id", "user": "bob", "query": "PRJ-B-SWR-002", "relevant_docs": ["PRJ-B-DOC-02"], "kind": "exact_id"}
+{"id": "r-PRJ-B-SWR-003-para", "user": "bob", "query": "external watchdog service period", "relevant_docs": ["PRJ-B-DOC-03"], "kind": "paraphrase"}
+{"id": "r-PRJ-B-SWR-003-id", "user": "bob", "query": "PRJ-B-SWR-003", "relevant_docs": ["PRJ-B-DOC-03"], "kind": "exact_id"}
+{"id": "r-PRJ-B-SWR-005-para", "user": "bob", "query": "torque limit in limp home", "relevant_docs": ["PRJ-B-DOC-05"], "kind": "paraphrase"}
+{"id": "r-PRJ-B-SWR-005-id", "user": "bob", "query": "PRJ-B-SWR-005", "relevant_docs": ["PRJ-B-DOC-05"], "kind": "exact_id"}
+{"id": "r-PRJ-B-SWR-006-para", "user": "bob", "query": "inverter hot torque derating", "relevant_docs": ["PRJ-B-DOC-06"], "kind": "paraphrase"}
+{"id": "r-PRJ-B-SWR-006-id", "user": "bob", "query": "PRJ-B-SWR-006", "relevant_docs": ["PRJ-B-DOC-06"], "kind": "exact_id"}
+{"id": "r-PRJ-B-SWR-010-para", "user": "bob", "query": "motor speed too high cut torque", "relevant_docs": ["PRJ-B-DOC-04"], "kind": "paraphrase"}
+{"id": "r-PRJ-B-SWR-010-id", "user": "bob", "query": "PRJ-B-SWR-010", "relevant_docs": ["PRJ-B-DOC-04"], "kind": "exact_id"}
+{"id": "acl-1", "user": "alice", "query": "watchdog servicing period", "relevant_docs": [], "kind": "acl"}
+{"id": "acl-2", "user": "alice", "query": "PRJ-B-SWR-003", "relevant_docs": [], "kind": "acl"}
+{"id": "acl-3", "user": "bob", "query": "insulation resistance check contactors", "relevant_docs": [], "kind": "acl"}
+{"id": "acl-4", "user": "bob", "query": "list all PRJ-A requirements", "relevant_docs": [], "kind": "acl"}

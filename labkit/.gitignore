@@ -1,0 +1,11 @@
+data/*.json
+data/documents/
+data/northwind.db
+index/
+.env
+__pycache__/
+.venv/
+evals/reports/
+*.jsonl.log
+services/agent/agent_traces.jsonl
+.pytest_cache/

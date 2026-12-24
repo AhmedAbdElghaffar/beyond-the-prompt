@@ -1,0 +1,30 @@
+name: Content error
+description: Something in the book, a track or a lab text is wrong, unclear or outdated.
+labels: [content]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Where
+      description: File and section, e.g. "book/05-RAG-and-Knowledge.md, Hybrid search", or the website link.
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong
+      description: Quote the sentence (briefly) and explain the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: fix
+    attributes:
+      label: Suggested correction
+      description: Optional. Sources help, especially for versions, prices and dates.
+  - type: checkboxes
+    id: confidential
+    attributes:
+      label: Confidentiality
+      options:
+        - label: My report contains no confidential data from my own company or customers.
+          required: true

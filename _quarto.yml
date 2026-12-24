@@ -1,0 +1,169 @@
+# Website build (GitHub Pages). The PDF has its own config: meta/pdf/_quarto-pdf.yml
+# Build everything with:  bash meta/scripts/build.sh
+project:
+  type: website
+  output-dir: _site
+  pre-render: python3 meta/scripts/extract_data.py
+  render:
+    - site/*.qmd
+    - book/*.md
+    - labkit/labs/*.md
+    - tracks/*.md
+    - tutor/*.md
+  resources:
+    - site/data/*.json
+    - site/assets/*
+
+website:
+  title: "Beyond the Prompt"
+  description: "Engineering, Running and Leading AI in Real Organizations: Building Systems People Can Trust"
+  favicon: site/assets/favicon.svg
+  page-navigation: true
+  bread-crumbs: true
+  search:
+    location: sidebar
+  # repo-url and site-url come from _quarto-repo.yml, written by meta/scripts/build.sh
+  # from GITHUB_REPOSITORY (set automatically in GitHub Actions).
+  repo-actions: [edit, issue]
+  repo-branch: main
+  navbar:
+    left:
+      - text: Home
+        href: site/index.qmd
+      - text: Study map
+        href: site/study-map.qmd
+      - text: Book
+        href: book/00-How-to-Use.md
+      - text: Self-assessment
+        href: site/self-assessment.qmd
+      - text: Labs
+        href: site/labs.qmd
+    right:
+      - text: "Role: —"
+        href: site/index.qmd#pick-your-role
+      - icon: file-earmark-pdf
+        href: downloads/Beyond-the-Prompt.pdf
+        aria-label: Download PDF
+      - icon: github
+        href: https://github.com/
+        aria-label: Repository
+  sidebar:
+    - title: Book
+      style: docked
+      contents:
+        - section: "Beyond the Prompt"
+          contents:
+            - text: "0 · How to use this book"
+              href: book/00-How-to-Use.md
+            - text: "1 · Roles and the AI company"
+              href: book/01-Roles-and-the-AI-Company.md
+            - text: "2 · How LLMs work"
+              href: book/02-How-LLMs-Work.md
+            - text: "3 · Backend and integration"
+              href: book/03-Backend-and-Integration.md
+            - text: "4 · Agents, tools and MCP"
+              href: book/04-Agents-Tools-and-MCP.md
+            - text: "5 · RAG and knowledge"
+              href: book/05-RAG-and-Knowledge.md
+            - text: "6 · Evals, reliability, cost"
+              href: book/06-Evals-Reliability-Cost.md
+            - text: "7 · The AI platform"
+              href: book/07-The-AI-Platform.md
+            - text: "8 · Production, security, governance"
+              href: book/08-Production-Security-Governance.md
+            - text: "9 · FDE delivery playbook"
+              href: book/09-FDE-Delivery-Playbook.md
+            - text: "10 · AI product and transformation"
+              href: book/10-AI-Product-and-Transformation.md
+            - text: "11 · Case study: orchestrator"
+              href: book/11-Case-Study-Orchestrator.md
+            - text: "12 · Interviews"
+              href: book/12-Interviews.md
+        - section: "Appendices"
+          contents:
+            - text: "A · Role guide"
+              href: book/Appendix-A-Role-Guide.md
+            - text: "B · Time tracks"
+              href: book/Appendix-B-Time-Tracks.md
+            - text: "C · Track map"
+              href: book/Appendix-C-Track-Map.md
+            - text: "D · Glossary"
+              href: book/Appendix-D-Glossary.md
+            - text: "E · Self-assessment bank"
+              href: book/Appendix-E-Self-Assessment.md
+        - section: "Labs"
+          contents:
+            - text: "Lab 00 · Setup and the Northwind Mobility Data"
+              href: labkit/labs/lab-00-setup.md
+            - text: "Lab 02 · LLM Behaviour: Tokens, Cost, Sampling and GPU Memory"
+              href: labkit/labs/lab-02-llm-behaviour.md
+            - text: "Lab 03 · tracehub: the Requirements and Traceability API"
+              href: labkit/labs/lab-03-tracehub-api.md
+            - text: "Lab 04 · Your Own Agent and the northwind-mcp Server"
+              href: labkit/labs/lab-04-agent-and-mcp.md
+            - text: "Lab 05 · Hybrid Retrieval with a Project Filter"
+              href: labkit/labs/lab-05-rag.md
+            - text: "Lab 06 · Evals, a Calibrated Judge and a Regression Gate"
+              href: labkit/labs/lab-06-evals.md
+            - text: "Lab 07 · Run the AI Platform as Its Admin"
+              href: labkit/labs/lab-07-platform.md
+            - text: "Lab 08 · Production and Security"
+              href: labkit/labs/lab-08-production-security.md
+            - text: "Lab 09 · Engagement Pack (Discovery to Handover)"
+              href: labkit/labs/lab-09-engagement.md
+            - text: "Lab 10 · Use-Case Portfolio, Business Case, Policy and Roadmap"
+              href: labkit/labs/lab-10-portfolio-and-business-case.md
+            - text: "Lab 11 · Design an Orchestrator with Project Isolation"
+              href: labkit/labs/lab-11-orchestrator-design.md
+        - section: "Deep reference tracks"
+          contents:
+            - text: "1 · AI, Machine Learning & LLM Fundamentals"
+              href: tracks/track-01-ai-ml-llm-fundamentals.md
+            - text: "2 · LLM Engineering and Deployment"
+              href: tracks/track-02-llm-engineering-and-deployment.md
+            - text: "3 · AI Agent Engineering"
+              href: tracks/track-03-ai-agent-engineering.md
+            - text: "4 · Hermes & Open WebUI Engineering"
+              href: tracks/track-04-hermes-and-open-webui.md
+            - text: "5 · Advanced RAG and Enterprise Knowledge Systems"
+              href: tracks/track-05-rag-and-enterprise-knowledge.md
+            - text: "6 · Model Specialization, Fine-Tuning, and Evaluation"
+              href: tracks/track-06-fine-tuning-and-evaluation.md
+            - text: "7 · Production AI and Enterprise Architecture"
+              href: tracks/track-07-production-ai-enterprise-architecture.md
+            - text: "8 · AI Harness Engineering & Desktop Application Development"
+              href: tracks/track-08-ai-harness-and-desktop-apps.md
+            - text: "9 · Local AI Platform & Infrastructure Engineering"
+              href: tracks/track-09-local-ai-infrastructure.md
+            - text: "10 · Software Engineering & Enterprise Integration"
+              href: tracks/track-10-software-engineering-and-integration.md
+            - text: "11 · Cloud, DevOps & Deployment Engineering"
+              href: tracks/track-11-cloud-devops-deployment.md
+            - text: "12 · Forward Deployed Engineering & Solution Delivery"
+              href: tracks/track-12-forward-deployed-engineering.md
+            - text: "13 · AI Product, Strategy & Transformation Leadership"
+              href: tracks/track-13-ai-product-leadership.md
+        - section: "AI tutor"
+          contents:
+            - text: "Program goal (tutor instructions)"
+              href: tutor/ProjectGoal.md
+            - text: "Program context (tutor instructions)"
+              href: tutor/ProjectContext.md
+  page-footer:
+    left: "*Beyond the Prompt*, first edition · Ahmed AbdElghaffar Farag · Text CC BY-NC-SA 4.0 · Lab code MIT"
+    right: "Built with [Quarto](https://quarto.org)"
+
+format:
+  html:
+    theme:
+      light: [cosmo, site/assets/theme.scss]
+      dark: [darkly, site/assets/theme.scss]
+    css: site/assets/site.css
+    toc: true
+    toc-depth: 2
+    number-sections: false
+    code-copy: true
+    anchor-sections: true
+    link-external-newwindow: true
+    filters:
+      - meta/filters/book.lua

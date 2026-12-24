@@ -1,0 +1,24 @@
+name: Lab problem
+description: A lab step, command or test does not work as described.
+labels: [lab]
+body:
+  - type: input
+    id: lab
+    attributes:
+      label: Lab and step
+      description: e.g. "Lab 05, step 3"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What you ran and what happened
+      description: Command, full error output (remove any keys or tokens), expected result from the lab.
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      description: OS, Python version, Docker version if relevant, commit or release.

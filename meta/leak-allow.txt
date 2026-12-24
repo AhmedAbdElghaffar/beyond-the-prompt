@@ -1,0 +1,5 @@
+# Exact strings that leak_scan.py may ignore. Only documented teaching examples.
+# One string per line; say where it is used in a comment above it.
+
+# tracks/track-11: subnet exercise ("Is 192.168.1.130 in 192.168.1.128/26?")
+192.168.1.130

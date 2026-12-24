@@ -1,0 +1,24 @@
+---
+title: "Labs"
+toc: false
+---
+
+Every lab has a **Simulated** version on Northwind Mobility, a fictional supplier of embedded EV-charging and powertrain software with two confidential customer projects, and an **Apply at your company** variant. All names and data are fictional and synthetic.
+
+The instructions are on this site. The runnable code, data generator, evals and deployment files are in the `labkit/` folder of the repository: clone it as described in [Lab 00](../labkit/labs/lab-00-setup.md). Interfaces, ports and data schema: `labkit/CONTRACT.md`.
+
+| Lab | Book chapter | What you build or do | Roles |
+|---|---|---|---|
+| [00 Setup](../labkit/labs/lab-00-setup.md) | 0 | Tools, data generation, planted defects | all |
+| [02 LLM behaviour](../labkit/labs/lab-02-llm-behaviour.md) | 2 | Token cost, nondeterminism, GPU memory sizing | all (PO: run only) |
+| [03 tracehub API](../labkit/labs/lab-03-tracehub-api.md) | 3 | Traceability API with per-user project access | AIE, FDE (SYS: run) |
+| [04 Agent and MCP](../labkit/labs/lab-04-agent-and-mcp.md) | 4 | Own agent loop; northwind-mcp server | AIE, SYS, FDE |
+| [05 RAG](../labkit/labs/lab-05-rag.md) | 5 | Permission-aware hybrid retrieval with citations | AIE, SYS, FDE |
+| [06 Evals](../labkit/labs/lab-06-evals.md) | 6 | Golden sets, calibrated judge, regression gate | AIE, SYS, FDE (PO: acceptance part) |
+| [07 Platform](../labkit/labs/lab-07-platform.md) | 7 | Open WebUI, Hermes agent instances, gateway, local model | SYS (AIE, FDE: run) |
+| [08 Production and security](../labkit/labs/lab-08-production-security.md) | 8 | TLS proxy, identity, secrets, backups, runbook, attack tests | SYS, FDE (AIE: attack tests) |
+| [09 Engagement](../labkit/labs/lab-09-engagement.md) | 9 | Simulated delivery engagement pack | FDE, PO (SYS: internal-customer variant) |
+| [10 Portfolio and business case](../labkit/labs/lab-10-portfolio-and-business-case.md) | 10 | Use-case scoring, business case, AI policy, 90-day roadmap | PO, SYS |
+| [11 Orchestrator design](../labkit/labs/lab-11-orchestrator-design.md) | 11 | ADRs, threat model, run-token spike | SYS (AIE, FDE: design part) |
+
+Reference solutions sit in the same folder as the code (`labkit/services/`, `labkit/evals/`, `labkit/deploy/`). Try each lab before you read them. The offline test suite (`pytest` in `labkit/`) needs no model and no Docker.

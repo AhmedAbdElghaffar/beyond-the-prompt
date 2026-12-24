@@ -1,0 +1,49 @@
+# [PROTO] Model gateway aliases (lab 07). Clients only ever see the alias names.
+# Swapping a model = editing this file, not the clients.
+#
+# location: "local"  -> runs inside the company network (Ollama/vLLM)
+#           "hosted" -> leaves the network (provider API)
+# Rule enforced in code: a request classified "confidential" may only use local backends.
+#
+# Model ids are placeholders: pick them after your own eval run (lab 06). [VERIFY 2026-12]
+
+aliases:
+  nw-default:
+    description: General engineering questions; hosted first, local fallback.
+    backends:
+      - name: hosted-main
+        location: hosted
+        base_url: ${NW_HOSTED_BASE_URL}        # an OpenAI-compatible endpoint of your provider [VERIFY]
+        api_key_env: NW_HOSTED_API_KEY
+        model: <hosted-model-id>
+      - name: local-ollama
+        location: local
+        base_url: http://ollama:11434/v1
+        api_key_env: ""                         # Ollama ignores the key
+        model: <local-model-id>                 # e.g. a small instruct model you pulled
+
+  nw-confidential:
+    description: Anything that touches customer project data. Never leaves the network.
+    classification: confidential                # forces local-only, whatever the request says
+    backends:
+      - name: local-ollama
+        location: local
+        base_url: http://ollama:11434/v1
+        api_key_env: ""
+        model: <local-model-id>
+
+  nw-fast:
+    description: Cheap, short tasks (titles, classification, routing).
+    backends:
+      - name: local-ollama-small
+        location: local
+        base_url: http://ollama:11434/v1
+        api_key_env: ""
+        model: <small-local-model-id>
+
+# Gateway API keys -> user names (lab only; lab 08 replaces this with OIDC/JWT at the proxy).
+keys:
+  dev-key-alice: alice
+  dev-key-bob: bob
+  dev-key-carol: carol
+  dev-key-openwebui: openwebui      # the chat front end's own key; the end user comes in X-User

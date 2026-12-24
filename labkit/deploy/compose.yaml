@@ -1,0 +1,99 @@
+# [PROTO] Northwind lab platform (lab 07). Run from LabKit/:  docker compose --env-file .env -f deploy/compose.yaml up -d
+# (--env-file: compose reads variables for ${...} from the compose file's folder by default, not from LabKit/.)
+#
+# Everything binds to 127.0.0.1: this is a lab on your machine, not a server on the network.
+# Lab 08 adds the reverse proxy, TLS and real identity in a separate compose file.
+# Hermes Agent is NOT in this file: it runs on the host (see deploy/hermes/README.md) and listens on :8642.
+#
+# Image tags are placeholders. Pin real tags (better: digests) after checking the official
+# release pages on the day you install. [VERIFY 2026-12]
+
+name: northwind
+
+x-service: &service
+  build:
+    context: ..
+    dockerfile: deploy/Dockerfile.service
+  env_file: [../.env]                 # create from deploy/env.example; never commit .env
+  restart: unless-stopped
+  volumes:
+    - ../data:/app/data
+  networks: [nw]
+
+services:
+  tracehub:
+    <<: *service
+    command: ["uvicorn", "services.tracehub.api:app", "--host", "0.0.0.0", "--port", "8000"]
+    ports: ["127.0.0.1:8000:8000"]
+
+  retrieval:
+    <<: *service
+    command: ["uvicorn", "services.retrieval.app:app", "--host", "0.0.0.0", "--port", "8200"]
+    ports: ["127.0.0.1:8200:8200"]
+    volumes:
+      - ../data:/app/data
+      - ../index:/app/index
+
+  mcp:
+    <<: *service
+    command: ["python", "-m", "services.mcp_server.server", "--http"]   # streamable HTTP on :8100, path /mcp
+    environment:
+      NW_TRACEHUB_URL: http://tracehub:8000
+      NW_RETRIEVAL_URL: http://retrieval:8200
+    ports: ["127.0.0.1:8100:8100"]
+    depends_on: [tracehub, retrieval]
+
+  gateway:
+    <<: *service
+    command: ["uvicorn", "services.gateway.app:app", "--host", "0.0.0.0", "--port", "4000"]
+    environment:
+      NW_GATEWAY_USAGE: /app/data/usage.jsonl
+    ports: ["127.0.0.1:4000:4000"]
+    depends_on: [ollama]
+
+  agent:
+    <<: *service
+    command: ["uvicorn", "services.agent.app:app", "--host", "0.0.0.0", "--port", "8300"]
+    environment:
+      NW_LLM_BASE_URL: http://gateway:4000/v1
+      NW_LLM_API_KEY: dev-key-carol               # lab only: gateway usage shows "carol" for all agent calls; forwarding the end user is a lab 08 stretch
+    ports: ["127.0.0.1:8300:8300"]
+    depends_on: [gateway, mcp]
+
+  ollama:
+    image: ollama/ollama:<pinned-tag>                 # [VERIFY] official image and tag
+    restart: unless-stopped
+    volumes: [ollama:/root/.ollama]
+    ports: ["127.0.0.1:11434:11434"]
+    networks: [nw]
+    # GPU (NVIDIA Container Toolkit installed on the host):
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices: [{driver: nvidia, count: all, capabilities: [gpu]}]
+
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:<pinned-tag>  # [VERIFY] official image and tag
+    restart: unless-stopped
+    ports: ["127.0.0.1:3000:8080"]
+    environment:
+      WEBUI_SECRET_KEY: ${WEBUI_SECRET_KEY:?set in .env}
+      ENABLE_SIGNUP: "false"                          # admin creates users (first account becomes admin) [VERIFY]
+      ENABLE_OLLAMA_API: "false"                      # models come through the gateway, not directly
+      OPENAI_API_BASE_URLS: "http://gateway:4000/v1;http://host.docker.internal:8642/v1"
+      OPENAI_API_KEYS: "${NW_GATEWAY_KEY_OPENWEBUI:-dev-key-openwebui};${HERMES_API_SERVER_KEY:?set in .env}"
+      ENABLE_FORWARD_USER_INFO_HEADERS: "true"        # sends X-OpenWebUI-User-* headers upstream [VERIFY name]
+      # Open WebUI stores connection settings in its DB after the first start: later env changes may
+      # be ignored. Change connections in Admin Settings > Connections afterwards. [VERIFY]
+    extra_hosts:
+      - "host.docker.internal:host-gateway"           # reach Hermes on the host (Linux)
+    volumes: [open-webui:/app/backend/data]
+    networks: [nw]
+    depends_on: [gateway]
+
+networks:
+  nw: {}
+
+volumes:
+  ollama: {}
+  open-webui: {}

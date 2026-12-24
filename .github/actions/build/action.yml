@@ -1,0 +1,25 @@
+name: Build book
+description: Install Quarto and Python, build the website and the PDF, check links.
+inputs:
+  quarto-version:
+    description: Quarto version (pinned so every build looks the same)
+    default: "1.11.10"
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v6
+      with:
+        python-version: "3.12"
+    - uses: quarto-dev/quarto-actions/setup@v2
+      with:
+        version: ${{ inputs.quarto-version }}
+    - name: Build website and PDF
+      shell: bash
+      env:
+        BTP_REPO: ${{ github.repository }}
+      run: bash meta/scripts/build.sh
+    - name: Check links
+      shell: bash
+      env:
+        BTP_REPO: ${{ github.repository }}
+      run: python3 meta/scripts/check_links.py

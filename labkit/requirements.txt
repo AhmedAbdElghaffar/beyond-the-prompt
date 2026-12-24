@@ -1,0 +1,10 @@
+# Lab kit dependencies (pin versions after a first working install) [VERIFY]
+fastapi
+uvicorn[standard]
+httpx
+pydantic>=2
+pyyaml
+numpy
+rank-bm25
+mcp[cli]
+pytest

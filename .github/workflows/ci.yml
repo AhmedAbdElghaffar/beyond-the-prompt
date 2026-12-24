@@ -1,0 +1,48 @@
+# Runs on every pull request: nothing is published.
+name: CI
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Tests and leak scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: labkit/requirements.txt
+      - name: Install lab kit dependencies
+        run: pip install -r labkit/requirements.txt
+      - name: Leak scan
+        run: python3 meta/scripts/leak_scan.py
+      - name: Build-script tests
+        run: python3 -m pytest -q meta/tests
+      - name: Lab kit tests (offline)
+        working-directory: labkit
+        run: python3 -m pytest -q
+
+  build:
+    name: Test build (website + PDF)
+    needs: checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/build
+      - name: Attach the test build to this run
+        uses: actions/upload-artifact@v4
+        with:
+          name: preview-site-and-pdf
+          path: _site/
+          retention-days: 14
