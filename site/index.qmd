@@ -1,0 +1,39 @@
+---
+title: "Beyond the Prompt"
+subtitle: "Engineering, Running and Leading AI in Real Organizations: Building Systems People Can Trust"
+author: "Ahmed AbdElghaffar Farag"
+date: 2026-12-01
+date-format: "[First edition,] MMMM YYYY"
+toc: false
+page-layout: full
+---
+
+A time-boxed program (6, 8 or 12 weeks) for engineers who want to work, and pass interviews, as an **AI Engineer**, an **AI Systems / Transformation Engineer** (often the company's AI platform admin), a **Forward Deployed Engineer**, or an **AI Product Owner**. It fits any company adopting AI, with a lens on regulated and safety-critical engineering. Readers are expected to know Python.
+
+## Pick your role {#pick-your-role}
+
+Your choice is saved in this browser only. It sets the depth shown at the top of every chapter, your study map and your self-assessment.
+
+::: {#role-picker}
+*Loading… (this needs JavaScript)*
+:::
+
+## What you get
+
+| | |
+|---|---|
+| [**The book**](../book/00-How-to-Use.md) | 13 chapters and 5 appendices. Each chapter has a Core part, a Wider view, a lab, common mistakes, interview questions and pointers to go deeper. |
+| [**Study map**](study-map.qmd) | Your chapters in order, how deep to go, hours, and a week-by-week plan. |
+| [**Labs**](labs.qmd) | Hands-on work on a fictional company, Northwind Mobility, plus an "apply at your company" variant for each lab. |
+| [**Self-assessment**](self-assessment.qmd) | The questions for your role, with the key points of a good answer. Mark what you can do and get a gap list. |
+| [**Deep reference tracks**](../book/Appendix-C-Track-Map.md) | 13 long reference files behind the chapters, for depth after the book. |
+| [**PDF edition**](../downloads/Beyond-the-Prompt.pdf) | The whole book (chapters and appendices) as one PDF. |
+
+## How to start
+
+1. Read [Chapter 0 — How to use this book](../book/00-How-to-Use.md).
+2. Pick your role above, then open your [study map](study-map.qmd).
+3. Set up the labs with [Lab 00](../labkit/labs/lab-00-setup.md).
+4. After each chapter, check yourself in the [self-assessment](self-assessment.qmd).
+
+Found an error or have an idea? Open an issue in the repository (GitHub link at the top right).

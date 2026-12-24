@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report confidential data privately
+    url: https://github.com/AhmedAbdElghaffar/beyond-the-prompt/security/advisories/new
+    about: Found something that looks like real confidential data? Report it privately, not in a public issue.

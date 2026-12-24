@@ -1,0 +1,10 @@
+---
+title: "Your study map"
+toc: false
+---
+
+Built from [Appendix A (role guide)](../book/Appendix-A-Role-Guide.md) and [Appendix B (time tracks)](../book/Appendix-B-Time-Tracks.md) for the role and time track you picked on the [home page](index.qmd#pick-your-role).
+
+::: {#study-map}
+*Loading… (this needs JavaScript)*
+:::

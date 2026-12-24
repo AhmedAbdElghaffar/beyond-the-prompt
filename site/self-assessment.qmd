@@ -1,0 +1,12 @@
+---
+title: "Self-assessment"
+toc: false
+---
+
+The questions for your role from [Appendix E](../book/Appendix-E-Self-Assessment.md). Answer aloud or in writing first, then open the key points and compare. Mark each item **Can do** or **Not yet**; "Not yet" items build your gap list with links back to the chapter or lab.
+
+Your marks are saved in this browser only. Nothing is graded and nothing is sent anywhere. Clearing your browser data clears them.
+
+::: {#assessment}
+*Loading… (this needs JavaScript)*
+:::
