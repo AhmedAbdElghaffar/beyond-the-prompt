@@ -41,7 +41,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/build
       - name: Attach the test build to this run
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: preview-site-and-pdf
           path: _site/
