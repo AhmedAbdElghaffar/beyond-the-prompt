@@ -1,6 +1,9 @@
 version: 2
 updates:
   - package-ecosystem: github-actions
-    directory: /
+    # workflows and the shared build action
+    directories:
+      - /
+      - /.github/actions/build
     schedule:
       interval: monthly
