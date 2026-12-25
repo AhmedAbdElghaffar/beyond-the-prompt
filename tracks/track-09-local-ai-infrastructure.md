@@ -2,9 +2,9 @@
 
 > **Fast-Track map (added 2026-12-20; see `book/`):**
 > - **Roles (see `book/Appendix-A-Role-Guide.md`):** SYS O · AIE U · FDE U · PO A (cost and hosted-vs-local decision)
-> - **Must (book week 5, chapter 7):** §4 Hosted vs local inference; §7 Engineering math (7.1 master equation, 7.2 throughput, 7.4 calculator); §9 Inference engines (9.1-9.3); §10 Serving APIs and the model gateway; §11 Routing, fallback, hybrid inference.
-> - **Should:** §8 Model formats, quantization, licensing (8.3 licensing checklist, 8.4 comparison method); §15 Observability and benchmarking; §16 Security and enterprise deployment.
-> - **Later (long-term depth):** §12 Multi-GPU and scaling; §13 Containers, networking, private infrastructure; §17 Lifecycle, versioning, cost; §18 Twelve deliverables; §6 full 25-module curriculum; §21 open questions.
+> - **Must (book week 5, chapter 7):** Section 4 Hosted vs local inference; Section 7 Engineering math (7.1 master equation, 7.2 throughput, 7.4 calculator); Section 9 Inference engines (9.1-9.3); Section 10 Serving APIs and the model gateway; Section 11 Routing, fallback, hybrid inference.
+> - **Should:** Section 8 Model formats, quantization, licensing (8.3 licensing checklist, 8.4 comparison method); Section 15 Observability and benchmarking; Section 16 Security and enterprise deployment.
+> - **Later (long-term depth):** Section 12 Multi-GPU and scaling; Section 13 Containers, networking, private infrastructure; Section 17 Lifecycle, versioning, cost; Section 18 Twelve deliverables; Section 6 full 25-module curriculum; Section 21 open questions.
 
 ### Ultimate Reference Plan (Project: AI Systems Engineering)
 
@@ -18,7 +18,7 @@
 1. Purpose, scope, outcomes
 2. Position in the overall program (all 9 tracks)
 3. Reference architecture (5 layers + Track 9 internals)
-4. Hosted vs local inference (Claude vs open-weight)
+4. Hosted vs local inference (hosted cloud LLM vs open-weight)
 5. Prerequisites and diagnostic
 6. Curriculum: 25 modules in 7 phases
 7. Engineering math: sizing models and GPUs
@@ -43,13 +43,14 @@
 
 ## 1. Purpose, scope, outcomes
 
-**Goal:** Design, size, deploy, operate, and integrate the *private* AI infrastructure that powers the company AI ecosystem (browser UI, desktop app, agents, RAG).
+**Goal:** Design, size, deploy, operate, and integrate the *private* AI infrastructure that powers the organisation AI ecosystem (browser UI, desktop app, agents, RAG).
 
 **In scope (Track 9):**
+
 - GPU hardware selection and sizing with real calculations
 - Open-weight model selection and licensing
 - Model serving (Ollama, vLLM, NIM), OpenAI-compatible APIs
-- Model gateway, routing, fallback, hybrid with hosted Claude
+- Model gateway, routing, fallback, hybrid with hosted cloud LLM
 - Multi-GPU, batching, KV cache, throughput, concurrency
 - Docker, networking, observability, security of the serving stack
 - Integration *points* toward Open WebUI, Hermes, Track 8 desktop app
@@ -67,6 +68,7 @@
 | Desktop app, harness, permissions, MCP client | Track 8 |
 
 **End-of-track outcomes (measurable):**
+
 1. Given a workload (users, context length, task mix), produce a documented GPU server spec with calculations and stated assumptions.
 2. Deploy a multi-model serving stack with a gateway, auth, metrics, and fallback.
 3. Measure TTFT, tokens/s, and concurrency limits and explain *why* they are what they are.
@@ -133,7 +135,7 @@ flowchart TB
         VLLM[vLLM]
         OLL[Ollama - dev/small]
         NIM[NVIDIA NIM - optional]
-        CL[Hosted Claude API]
+        CL[Hosted cloud LLM API]
     end
     subgraph L5[Layer 5 - Enterprise Data]
         VDB[(Vector DB)]
@@ -180,7 +182,7 @@ sequenceDiagram
     participant ID as Identity (SSO/RBAC)
     participant R as Router
     participant V as vLLM (local)
-    participant C as Hosted Claude
+    participant C as Hosted cloud LLM
     participant M as Metrics/Audit
     U->>GW: POST /v1/chat/completions (model=chat-default, token)
     GW->>ID: validate token, resolve role/team
@@ -204,16 +206,16 @@ sequenceDiagram
 
 ## 4. Hosted vs local inference (never blur this)
 
-| Aspect | Hosted Claude | Local open-weight |
+| Aspect | Hosted cloud LLM | Local open-weight |
 |---|---|---|
-| Weights | Proprietary, **cannot** be downloaded or run on company GPUs | Downloadable (license-dependent) |
-| Where data goes | Anthropic API (check contract, retention, region) | Stays inside your network |
+| Weights | Proprietary, **cannot** be downloaded or run on own GPUs | Downloadable (license-dependent) |
+| Where data goes | Cloud provider API (check contract, retention, region) | Stays inside your network |
 | Capacity | Elastic, vendor-managed | Fixed by GPUs you buy |
 | Cost model | Per token | Capex + power + ops; near-zero marginal cost per token |
 | Customization | Prompting, tools | Fine-tuning, LoRA, quantization, custom serving |
 | Ops burden | Low | High (drivers, upgrades, monitoring) |
 
-**Hybrid principle:** route by *data sensitivity, task difficulty, cost, and availability*, not by habit. Claude stays a first-class provider behind the gateway where policy permits. Local models handle sensitive, high-volume, or latency-critical workloads.
+**Hybrid principle:** route by *data sensitivity, task difficulty, cost, and availability*, not by habit. The hosted provider stays a first-class option behind the gateway where policy permits. Local models handle sensitive, high-volume, or latency-critical workloads.
 
 Do not assume current tools are permanent: Open WebUI and Hermes are replaceable *because* of the gateway contract.
 
@@ -222,6 +224,7 @@ Do not assume current tools are permanent: Open WebUI and Hermes are replaceable
 ## 5. Prerequisites and diagnostic
 
 Diagnostic order (one question at a time, per project rules):
+
 1. Linux CLI, SSH, systemd, logs ← **current question awaiting your answer**
 2. Python (venv, pip, async, HTTP clients)
 3. Docker (images, volumes, networks, compose, GPU passthrough)
@@ -251,7 +254,7 @@ Each module = Fundamentals → Internals → Architecture fit → Implementation
 ### Phase A — Foundations
 | # | Module | Key concepts | Exercise | Pass criterion |
 |---|---|---|---|---|
-| 1 | Local AI infrastructure architecture | Layers, separations, data flow, failure domains | Draw your company's target diagram from memory | Explain each boundary and why |
+| 1 | Local AI infrastructure architecture | Layers, separations, data flow, failure domains | Draw your organisation's target diagram from memory | Explain each boundary and why |
 | 2 | Open-weight selection and licensing | Open-weight vs open-source, license terms, model families, size classes | Shortlist 3 candidates for 3 workloads with license notes **[VERIFY]** | Can state commercial-use constraints per model |
 | 3 | Model architecture and formats | Transformer blocks, GQA, MoE, safetensors, GGUF, tokenizer | Read a model `config.json`, extract layers/heads/kv-heads | Compute params and KV/token by hand |
 
@@ -280,7 +283,7 @@ Each module = Fundamentals → Internals → Architecture fit → Implementation
 | 17 | Docker and containerized serving | NVIDIA Container Toolkit, compose, volumes, healthchecks | Compose stack (Section 13) | Reproducible bring-up from clean host |
 | 18 | Networking and private infra | Segmentation, TLS, reverse proxy, mTLS, DNS, no public exposure | Put gateway behind TLS proxy, firewall engines | Engines unreachable except via gateway |
 | 19 | Open WebUI integration | OpenAI-compatible connection, model list, auth | Connect via gateway | Users see only permitted aliases |
-| 20 | Hermes and agent runtimes | Endpoint config, tool-calling reliability, long contexts | Run one agent task on local model | Quantify failures vs Claude |
+| 20 | Hermes and agent runtimes | Endpoint config, tool-calling reliability, long contexts | Run one agent task on local model | Quantify failures vs the hosted model |
 | 21 | Desktop app integration (T8) | API contract, streaming, auth flow, offline/failover UX | Contract doc + mock client | Both clients pass same contract tests |
 
 ### Phase G — Operations
@@ -321,11 +324,13 @@ KV_total = KV_bytes_per_token × tokens_per_sequence × concurrent_sequences
 
 **Worked example A — Llama-3.1-8B-class** (config: 32 layers, 8 KV heads, head_dim 128 — read from the model's own `config.json` **[VERIFY]**), FP16 KV:
 `2 × 32 × 8 × 128 × 2 B = 131,072 B = 128 KiB/token`
+
 - 8k context, 1 sequence: 1 GiB
 - 8k context, 32 concurrent: 32 GiB
 
 **Worked example B — 70B-class** (80 layers, 8 KV heads, head_dim 128), FP16 KV:
 `2 × 80 × 8 × 128 × 2 B = 327,680 B = 320 KiB/token`
+
 - 32k context, 1 sequence: 10 GiB
 - 32k context, 8 concurrent: 80 GiB (!) — KV cache can exceed the weights.
 
@@ -455,11 +460,11 @@ if __name__ == "__main__":
 - [ ] Acceptable-use policy restrictions (e.g., automotive/safety-critical wording)?
 - [ ] Rights on derivatives (fine-tunes, distillation using outputs)?
 - [ ] Training-data provenance concerns for your legal team?
-- [ ] Export-control / regional restrictions applicable to your company?
+- [ ] Export-control / regional restrictions applicable to your organisation?
 - [ ] Is it truly "open source" or only "open weight"?
 
 ### 8.4 Candidate comparison method (no invented benchmarks)
-1. Define 10–20 **representative company tasks** (e.g., summarize a Jira epic, explain an AUTOSAR config snippet, generate CAPL test skeleton, answer questions over a spec).
+1. Define 10–20 **representative internal tasks** (e.g., summarize a Jira epic, explain an AUTOSAR config snippet, generate CAPL test skeleton, answer questions over a spec).
 2. Shortlist 3–5 models per size class from current official model cards **[VERIFY]**.
 3. Run each through the same harness, same prompts, temperature fixed.
 4. Score with rubric + (optionally) LLM-judge validated against human spot checks.
@@ -527,14 +532,14 @@ flowchart LR
     subgraph Without gateway
       C1[Open WebUI] --> E1[vLLM]
       C2[Desktop App] --> E2[Ollama]
-      C3[Hermes] --> E3[Claude API]
+      C3[Hermes] --> E3[Hosted LLM API]
     end
     subgraph With gateway
       D1[Open WebUI] --> G[Gateway]
       D2[Desktop App] --> G
       D3[Hermes] --> G
       G --> F1[vLLM]
-      G --> F2[Claude]
+      G --> F2[Hosted LLM]
       G --> F3[Future provider]
     end
 ```
@@ -544,7 +549,7 @@ Without it: N clients × M providers = N×M integrations and scattered keys/logs
 | Option | Pros | Cons |
 |---|---|---|
 | **LiteLLM proxy** (open source) | Fast start, many providers, keys, budgets | Another dependency; evaluate maturity/licensing of enterprise features **[VERIFY]** |
-| **Custom FastAPI gateway** | Total control, minimal surface, fits company policy | You maintain it |
+| **Custom FastAPI gateway** | Total control, minimal surface, fits internal policy | You maintain it |
 | Cloud API gateway (Kong, etc.) in front | Mature authN, rate limits | Doesn't understand LLM semantics alone |
 
 **Recommended learning path:** build a minimal custom gateway (to understand it), then evaluate LiteLLM against it.
@@ -583,11 +588,11 @@ app = FastAPI()
 ALIASES = {
     "chat-default": {"backend": "local",  "model": "<hf-model-id-or-ollama-tag>"},
     "code-large":   {"backend": "local",  "model": "<larger-local-model>"},
-    "chat-premium": {"backend": "claude", "model": "<claude-model-id>"},  # hosted
+    "chat-premium": {"backend": "hosted", "model": "<hosted-model-id>"},  # hosted
 }
 BACKENDS = {
     "local":  {"base": "http://vllm:8000/v1",      "key": os.getenv("VLLM_KEY", "")},
-    "claude": {"base": None, "key": os.getenv("ANTHROPIC_API_KEY", "")},  # needs adapter
+    "hosted": {"base": None, "key": os.getenv("CLOUD_LLM_API_KEY", "")},  # needs adapter
 }
 # Fallback chain per alias (ordered)
 FALLBACK = {"chat-premium": ["chat-default"]}
@@ -603,7 +608,7 @@ def authenticate(auth: str | None):
         raise HTTPException(401, "invalid token")
     return u
 
-# ---- 3. Routing policy (the place where company rules live) --------------
+# ---- 3. Routing policy (the place where organisational rules live) --------------
 def choose(alias: str, classification: str | None):
     spec = ALIASES.get(alias)
     if not spec:
@@ -628,11 +633,11 @@ async def chat(req: Request,
     rid = req.headers.get("x-request-id", str(uuid.uuid4()))
     t0 = time.time()
 
-    if spec["backend"] == "claude":
+    if spec["backend"] == "hosted":
         # Provider ADAPTER goes here: translate OpenAI-style request to the
-        # Anthropic Messages API and translate the stream back. Intentionally
-        # omitted; see Module 12 exercise. Check current Anthropic API docs.
-        raise HTTPException(501, "claude adapter not implemented in skeleton")
+        # provider's vendor-native messages API and translate the stream back. Intentionally
+        # omitted; see Module 12 exercise. Check the provider's current API docs.
+        raise HTTPException(501, "hosted adapter not implemented in skeleton")
 
     be = BACKENDS[spec["backend"]]
     body["model"] = spec["model"]  # rewrite alias -> real model id
@@ -677,7 +682,7 @@ flowchart TD
     T -- embeddings, small tasks, bulk --> L
     T -- long reasoning, hard coding --> Q{Local quality sufficient?}
     Q -- yes --> L
-    Q -- no and policy allows --> H[Hosted Claude]
+    Q -- no and policy allows --> H[Hosted cloud LLM]
     L --> HL{Local healthy and under load limit?}
     HL -- yes --> OK[Serve]
     HL -- no --> FB{Fallback allowed by classification?}
@@ -816,7 +821,7 @@ flowchart TB
       SRV[vLLM / Ollama / NIM nodes]
       MON[DCGM + metrics]
     end
-    GWN -. egress allow-list .-> CLAUDE[Hosted Claude API]
+    GWN -. egress allow-list .-> CLOUD[Hosted cloud LLM API]
     subgraph Data VLAN
       VDBN[(Vector DB)]
       DOCN[(Doc stores)]
@@ -939,7 +944,7 @@ if __name__ == "__main__":
 ```
 **Experiment protocol:** sweep concurrency 1,2,4,8,16,32,64; record TTFT p95 and aggregate tokens/s; plot. Expect throughput to rise then flatten (KV or compute saturation) while TTFT/latency climbs — the "knee" is your capacity per instance.
 
-**Fair comparison vs hosted Claude:** same prompts, same output-length caps, measure quality with your eval set, latency, and cost; report assumptions. Do not compare a quantized small local model to a frontier hosted model on generic claims — compare on *your tasks*.
+**Fair comparison vs hosted cloud LLM:** same prompts, same output-length caps, measure quality with your eval set, latency, and cost; report assumptions. Do not compare a quantized small local model to a frontier hosted model on generic claims — compare on *your tasks*.
 
 ---
 
@@ -967,7 +972,7 @@ if __name__ == "__main__":
 ### 17.1 Model lifecycle
 ```mermaid
 flowchart LR
-    C[Candidate model] --> E[Eval on company task set]
+    C[Candidate model] --> E[Eval on internal task set]
     E --> L{License + security review}
     L -- pass --> ST[Stage: shadow traffic / canary alias]
     ST --> P[Promote: update alias map]
@@ -1001,14 +1006,14 @@ Key variable: **utilization**. Idle GPUs make local expensive per token; saturat
 | 4 | Connect to Open WebUI | Optional | 19 | Chat works in browser |
 | 5 | Connect to Hermes | Optional | 20 | One agent task completes |
 | 6 | Production-oriented stack (vLLM + gateway + compose + metrics) | **Yes** | 9,12,16,17,22 | Clean bring-up; dashboards live |
-| 7 | Local vs hosted Claude comparison on your task set | Yes (for local) | 13,23 | Report: quality/latency/cost with assumptions |
+| 7 | Local vs hosted cloud LLM comparison on your task set | Yes (for local) | 13,23 | Report: quality/latency/cost with assumptions |
 | 8 | Concurrency and multi-user evaluation | Yes | 16 | Throughput/TTFT curves, capacity statement |
 | 9 | GPU server configuration design | No | 4,5,14 | Spec + calculations + alternatives (below) |
 | 10 | Connect infra to desktop app (Track 8) | Any | 21 | Contract tests pass for both clients |
 | 11 | Secure private platform design | No | 18,25 | Threat model + network diagram + controls |
 | 12 | Complete infrastructure deployment architecture | No | All | Document set (below) |
 
-**No GPU yet?** Deliverables 1–5 and 9–12 can proceed on a laptop/CPU or a rented cloud GPU for short benchmarks (check company policy before sending any company data to rented GPUs; use public data only for benchmarks).
+**No GPU yet?** Deliverables 1–5 and 9–12 can proceed on a laptop/CPU or a rented cloud GPU for short benchmarks (check internal policy before sending any internal data to rented GPUs; use public data only for benchmarks).
 
 **Deliverable 9 template — GPU server sizing worksheet**
 ```
@@ -1025,7 +1030,7 @@ Power/cooling: ___   Cost quote: ___ [source]   Alternatives rejected + why: ___
 Assumptions + risks: ___
 ```
 
-**Deliverable 12 document set:** (1) context + requirements, (2) logical architecture, (3) deployment/network diagrams, (4) capacity plan, (5) API contract, (6) routing policy, (7) security/threat model, (8) observability/SLOs, (9) lifecycle/runbooks, (10) cost model, (11) risks/open questions, (12) migration path from current Claude-only setup.
+**Deliverable 12 document set:** (1) context + requirements, (2) logical architecture, (3) deployment/network diagrams, (4) capacity plan, (5) API contract, (6) routing policy, (7) security/threat model, (8) observability/SLOs, (9) lifecycle/runbooks, (10) cost model, (11) risks/open questions, (12) migration path from current the AI tutor-only setup.
 
 ---
 
@@ -1034,6 +1039,7 @@ Assumptions + risks: ___
 **Per-module assessment format:** 3 conceptual questions + 1 calculation + 1 practical check + 1 "what breaks if…" scenario.
 
 **Sample questions (answer without notes):**
+
 1. Why can KV cache exceed model weights? Compute an example.
 2. Why is decode memory-bound and prefill compute-bound? What does batching change?
 3. A 70B FP16 model on 2×80 GB GPUs: what limits concurrency?
@@ -1098,10 +1104,10 @@ Diagnostic results (fill as we go): Linux ___ | Python ___ | Docker ___ | Networ
 
 | Question | Why it matters | Answer |
 |---|---|---|
-| Is the company GPU purchase approved, and what budget range? | Determines workstation vs server class | |
+| Is an own-GPU purchase approved, and what budget range? | Determines workstation vs server class | |
 | Expected peak concurrent users (pilot vs company-wide)? | KV sizing, replicas | |
-| Data classification scheme and what may leave the company? | Routing policy | |
-| Is hosted Claude contractually approved for which data classes? | Hybrid boundaries | |
+| Data classification scheme and what may leave the organisation? | Routing policy | |
+| Is hosted cloud LLM contractually approved for which data classes? | Hybrid boundaries | |
 | On-prem datacenter space/power/cooling available? | Hardware feasibility | |
 | Preferred identity provider? | Gateway auth | |
 | Languages needed (English, Arabic, German)? | Model selection | |
@@ -1109,7 +1115,7 @@ Diagnostic results (fill as we go): Linux ___ | Python ___ | Docker ___ | Networ
 | Support model: who operates it 24/7? | Ops design | |
 | Regional import/lead times and warranty for GPUs? | Procurement risk | |
 
-**Things I must verify with official sources at the moment of decision:** current open-weight model list and licenses; GPU specs/prices/availability; vLLM/Ollama/NIM versions and flags; NIM licensing terms; Open WebUI env variables; Anthropic API/model IDs and data-retention terms.
+**Things I must verify with official sources at the moment of decision:** current open-weight model list and licenses; GPU specs/prices/availability; vLLM/Ollama/NIM versions and flags; NIM licensing terms; Open WebUI env variables; hosted provider API/model IDs and data-retention terms.
 
 ---
 

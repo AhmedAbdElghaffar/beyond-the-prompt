@@ -2,8 +2,8 @@
 
 > **Fast-Track map (added 2026-12-20; see `book/`):**
 > - **Roles (see `book/Appendix-A-Role-Guide.md`):** AIE U · SYS U · FDE U · PO A (Wider view: transformer and training internals are Aware for all)
-> - **Must (book week 1, chapter 2):** M7 — Tokens, Tokenization, Embeddings (§1-3, §5b, §6); M8 — Context Windows (§4-5); M9 — Pretraining and Instruction Tuning (§4 chat templates, §7-9 base vs instruct, knowledge vs behavior, hallucination); M10 — Inference and Text Generation (§1-3, §6-7: prefill/decode, sampling, streaming, structured output); M11 — Model Parameters (§3-4 parameter counting and memory estimation).
-> - **Should:** M6 — Transformers and Attention (§1-5 concepts, Lab 6.1 attention in NumPy); M1 — AI, ML, DL, GenAI; M7 Lab 7.2 (real tokenizer); M10 Lab 10.1 (sampling functions); M11 §6-7 (quantization, dense vs MoE).
+> - **Must (book week 1, chapter 2):** M7 — Tokens, Tokenization, Embeddings (Section 1-3, Section 5b, Section 6); M8 — Context Windows (Section 4-5); M9 — Pretraining and Instruction Tuning (Section 4 chat templates, Section 7-9 base vs instruct, knowledge vs behavior, hallucination); M10 — Inference and Text Generation (Section 1-3, Section 6-7: prefill/decode, sampling, streaming, structured output); M11 — Model Parameters (Section 3-4 parameter counting and memory estimation).
+> - **Should:** M6 — Transformers and Attention (Section 1-5 concepts, Lab 6.1 attention in NumPy); M1 — AI, ML, DL, GenAI; M7 Lab 7.2 (real tokenizer); M10 Lab 10.1 (sampling functions); M11 Section 6-7 (quantization, dense vs MoE).
 > - **Later (long-term depth):** M2 — Mathematics for ML; M3 — Neural Networks; M4 — Training and Backpropagation; M5 — Deep Learning Architectures; M6 Lab 6.2 (mini-GPT); M8 Lab 8.1 (RoPE); the Track 1 Capstone (character-level mini-GPT) and the final assessment.
 ## Ultimate Reference for the AI Systems Engineering Program
 
@@ -46,7 +46,7 @@ flowchart TB
     L1["Layer 1 — Employee Interface<br/>Open WebUI · Desktop app · IDE integrations"]
     L2["Layer 2 — API Gateway & Identity<br/>FastAPI · gateway · SSO · RBAC · audit"]
     L3["Layer 3 — AI Orchestration<br/>Hermes · agent runtimes · LangGraph · MCP · tools · memory"]
-    L4["Layer 4 — Model Serving<br/>Hosted LLMs (Claude) · open-weight · vLLM · Ollama · NIM · fine-tuned"]
+    L4["Layer 4 — Model Serving<br/>Hosted LLMs (cloud provider) · open-weight · vLLM · Ollama · NIM · fine-tuned"]
     L5["Layer 5 — Enterprise Data<br/>Vector DBs · docs · repos · Jira · Confluence"]
     L1 --> L2 --> L3 --> L4
     L3 --> L5
@@ -98,7 +98,7 @@ flowchart LR
 
 ### 1.3 Hosted vs. open-weight (critical distinction)
 
-| | Hosted proprietary (e.g., Claude) | Open-weight (e.g., Llama-family, Mistral-family, Qwen-family, etc.) |
+| | Hosted proprietary (cloud provider) | Open-weight (e.g., Llama-family, Mistral-family, Qwen-family, etc.) |
 |---|---|---|
 | Weights | Not downloadable ✅ | Downloadable (license-dependent) |
 | Where it runs | Provider's infrastructure, via API | Your GPUs / your servers |
@@ -259,7 +259,7 @@ Note: this nesting is a conceptual simplification. Generative models are mostly 
 | Reinforcement learning | rewards | game-playing, preference optimization | RLHF-style tuning (M9) |
 
 ### 3. Architecture fit
-Layer 4. Everything the company will host or call is a **trained function** `f(prompt tokens; weights) → probability distribution over next token`.
+Layer 4. Everything the organisation will host or call is a **trained function** `f(prompt tokens; weights) → probability distribution over next token`.
 
 ### 4. Lab 1.1 — "Rule vs learned threshold"
 
@@ -316,29 +316,34 @@ You need five tools: **vectors/matrices, derivatives/gradients, probability, sof
 ### 2. Core concepts
 
 **2.1 Vectors and dot product**
+
 - Vector: ordered list of numbers (a point/direction in n-D space).
 - Dot product: `a·b = Σ aᵢbᵢ`. Measures alignment. It is the core operation of attention (Q·K) and similarity search.
 - Cosine similarity: `cos(a,b) = a·b / (‖a‖‖b‖)`, ranges −1..1.
 - **Embedded analogy:** dot product of a signal window and coefficients = one output sample of an FIR filter.
 
 **2.2 Matrices and matmul**
+
 - `Y = X W` with `X:(n×d_in)`, `W:(d_in×d_out)` gives `Y:(n×d_out)`.
 - Each output = dot products of rows of X with columns of W.
 - Shape discipline is 80% of debugging ML code. Always write shapes in comments.
 - Cost: `n · d_in · d_out` multiply-accumulates. GPUs exist because this is massively parallel.
 
 **2.3 Derivatives and gradients**
+
 - Derivative: sensitivity of output to a small input change. `df/dx`.
 - Gradient: vector of partial derivatives `∇L = [∂L/∂w₁, …, ∂L/∂wₙ]`; points toward steepest **increase** of L.
 - **Chain rule:** `dL/dx = dL/dy · dy/dx`. Backprop (M4) is nothing but systematic chain rule.
 
 **2.4 Probability essentials**
+
 - Distribution over discrete outcomes: nonnegative, sums to 1.
 - LLM output: distribution over vocabulary (e.g., ~32k–200k tokens depending on model) at each step.
 - Expected value, conditional probability `P(next | previous tokens)`.
 - Chain rule of probability: `P(w₁…wₙ) = Π P(wᵢ | w₁…wᵢ₋₁)`. **This is exactly what an autoregressive LM models.**
 
 **2.5 Softmax and logs**
+
 - Softmax converts raw scores (logits) to probabilities: `softmax(z)ᵢ = e^{zᵢ} / Σⱼ e^{zⱼ}`.
 - Numerical stability: subtract `max(z)` first (analogy: avoiding overflow in fixed-point arithmetic).
 - Cross-entropy loss for the true class `t`: `L = −log p_t`. Low when the model assigns high probability to the truth.
@@ -511,6 +516,7 @@ Inside every transformer block, the **feed-forward network (FFN)** is exactly th
 
 ### 1. Fundamentals
 Training = find parameters θ that minimize a **loss** `L(θ)` measuring how wrong the model is on data. Three questions:
+
 1. **How wrong?** → loss function.
 2. **Which direction to adjust?** → gradient (via backprop).
 3. **How far to step?** → optimizer + learning rate.
@@ -739,7 +745,7 @@ print(out)
 | Cost vs length | O(n) | O(n) | **O(n²) attention** |
 | Dominant today for LLMs | no | no | **yes** |
 
-⚠️ Newer alternatives (state-space models, hybrids) exist and are active research/engineering areas. Treat as "watch list"; the transformer is the production baseline for the company roadmap.
+⚠️ Newer alternatives (state-space models, hybrids) exist and are active research/engineering areas. Treat as "watch list"; the transformer is the production baseline for a typical roadmap.
 
 ### 6. Assessment (Gate M5)
 1. Why can't RNN training be parallelized across time steps?
@@ -791,7 +797,7 @@ flowchart TB
 
 Full model: `tokens → embedding → [Block × N] → final norm → linear head (d_model → vocab) → softmax → next-token distribution`.
 
-Variants to know by name: **encoder-only** (BERT-style, embeddings/classification), **encoder-decoder** (T5-style, translation), **decoder-only** (GPT/Claude/Llama-style; essentially all modern chat LLMs). ⚠️ Claude's exact architecture is not public; treat it as "a decoder-only-style LLM" at the conceptual level, not a specification.
+Variants to know by name: **encoder-only** (BERT-style, embeddings/classification), **encoder-decoder** (T5-style, translation), **decoder-only** (GPT/Llama-style; essentially all modern chat LLMs). ⚠️ Proprietary models' architectures are not public; treat it as "a decoder-only-style LLM" at the conceptual level, not a specification.
 
 ### 5. Attention computation as a sequence
 
@@ -947,9 +953,10 @@ Encoding new text: apply the recorded merges in order of learned priority.
 ```
 
 Consequences engineers must know:
+
 - Cost, rate limits, and context size are in **tokens**, not characters/words. ⚠️ Rough English heuristic: ~4 characters per token or ~0.75 words per token; varies a lot by tokenizer and language.
 - Code, JSON, hex dumps, UUIDs, non-English text (e.g., Arabic) typically cost **more tokens per character** ⚠️ measure with the actual tokenizer.
-- Different models use different tokenizers. Token counts are **not portable** between providers. 💡 Use the provider's own token-counting facility or tokenizer for budgeting (verify current API docs for Claude).
+- Different models use different tokenizers. Token counts are **not portable** between providers. 💡 Use the provider's own token-counting facility or tokenizer for budgeting (verify current API docs for your provider).
 - Tokenization quirks explain failures at letter counting, arithmetic on long numbers, and exact string manipulation.
 
 ### 4. Lab 7.1 — toy BPE trainer
@@ -1018,6 +1025,7 @@ print(cosine(E[5], E[17]))                # random init: ~0. After training: rel
 ```
 
 Two distinct uses of the word "embedding" (do not confuse):
+
 1. **Input token embeddings** inside the LLM (first layer, learned jointly with the model).
 2. **Embedding models** for retrieval: separate models producing one vector per text chunk so semantically similar texts have high cosine similarity → **Layer 5 / Track 5 RAG**.
 
@@ -1112,6 +1120,7 @@ flowchart LR
 Budget rule: `system + skills + history + retrieved + user + max_output ≤ context_limit`. When exceeded you must truncate, summarize, or retrieve selectively. This is the central design constraint of Hermes profiles/skills (Tracks 3–4).
 
 **Why long context is hard**
+
 1. Attention compute grows **O(n²)**.
 2. KV-cache memory grows **linearly with n** (and with batch size).
 3. Models trained mostly on shorter sequences may extrapolate poorly; long-context extension techniques adjust RoPE scaling and continue training ⚠️ details vary and are Track 2/6 topics.
@@ -1174,7 +1183,7 @@ flowchart LR
 - **What it produces:** a **base model**: a powerful text continuer that has absorbed language, facts, code patterns, and reasoning-like structure. It does *not* reliably follow instructions; asked a question it may continue with more questions.
 - **Scale (qualitative):** trillions of tokens, thousands of GPUs, weeks to months ⚠️ varies hugely by model; do not quote numbers without a source.
 - **Scaling laws:** loss falls predictably with model size, data, and compute. The "Chinchilla" finding is commonly summarized as balancing parameters and tokens roughly proportionally (a widely cited heuristic of order ~20 tokens per parameter for compute-optimal training ⚠️ treat as heuristic; modern models often train far beyond it to get cheaper-to-serve smaller models).
-- **Data matters as much as architecture:** quality filtering, deduplication, mix of code/text, licensing and privacy (⚠️ relevant to your company's own fine-tuning data decisions, Track 6).
+- **Data matters as much as architecture:** quality filtering, deduplication, mix of code/text, licensing and privacy (⚠️ relevant to your organisation's own fine-tuning data decisions, Track 6).
 - **Why it is infeasible for you:** cost. Companies adopt open-weight base/instruct models and *specialize* them (Track 6).
 
 ### 3. Supervised fine-tuning / instruction tuning (SFT)
@@ -1199,7 +1208,7 @@ print(loss.item())
 ```
 
 ### 4. Chat templates (critical for deployment)
-Chat models are trained with a specific **template** of role markers and special tokens. Sending the wrong format to a self-hosted model silently degrades quality. Hosted APIs (Claude) apply the template for you; with open-weight models served via vLLM/Ollama, you must use the **model's own template** (Track 2).
+Chat models are trained with a specific **template** of role markers and special tokens. Sending the wrong format to a self-hosted model silently degrades quality. Hosted provider APIs apply the template for you; with open-weight models served via vLLM/Ollama, you must use the **model's own template** (Track 2).
 
 ```text
 (conceptual only; real tokens differ per model)
@@ -1378,7 +1387,7 @@ Models can be steered (prompting) or **constrained** (grammar/JSON-schema constr
 
 ### 8. Company application
 - Latency budget for Open WebUI/desktop UX = TTFT + tokens × per-token time.
-- Hosted Claude vs local open-weight: same autoregressive principle; difference is who owns the GPUs and serving stack (Track 9).
+- Hosted cloud LLM vs local open-weight: same autoregressive principle; difference is who owns the GPUs and serving stack (Track 9).
 - Evaluate with temperature fixed and repeated runs; single-run judgments of LLM behavior are unreliable (Track 6).
 
 ### 9. Assessment (Gate M10)
@@ -1396,7 +1405,7 @@ Models can be steered (prompting) or **constrained** (grammar/JSON-schema constr
 ### 1. Fundamentals
 A model = **architecture** (the code/graph and hyperparameters) + **weights** (numbers learned in training). "7B model" = ~7 billion learned numbers. Inference = loading those numbers into GPU memory and running the architecture.
 
-**Embedded analogy:** architecture ≈ firmware source/structure; weights ≈ calibration data set; `config.json` ≈ build configuration. Hosted Claude = you get the *service*, not the binary or calibration data. Open-weight = you get both, under a license.
+**Embedded analogy:** architecture ≈ firmware source/structure; weights ≈ calibration data set; `config.json` ≈ build configuration. Hosted cloud LLM = you get the *service*, not the binary or calibration data. Open-weight = you get both, under a license.
 
 ### 2. Anatomy of a decoder-only model
 
@@ -1414,6 +1423,7 @@ flowchart TB
 ### 3. Parameter counting (for a standard transformer block)
 
 With `d` = d_model, FFN expansion 4× (classic), ignoring biases/norms (small):
+
 - Attention: `W_Q, W_K, W_V, W_O` ≈ `4d²`
 - FFN: `d·4d + 4d·d` = `8d²`
 - **Per layer ≈ 12 d²** (hence FFN ≈ two thirds of a block)
@@ -1499,9 +1509,9 @@ Store weights in fewer bits to cut memory and bandwidth. Post-training quantizat
 ### 7. Dense vs Mixture-of-Experts (concept)
 In **MoE** models, the FFN is replaced by many "expert" FFNs and a router activates only a few per token: total parameters ≫ active parameters per token. Consequence: memory is driven by *total* params, compute by *active* params. ⚠️ Always check "total vs active" when sizing hardware.
 
-### 8. Distinguish for the company (decision table)
+### 8. Distinguish for the organisation (decision table)
 
-| Question | Hosted (Claude) | Self-hosted open-weight |
+| Question | Hosted (cloud provider) | Self-hosted open-weight |
 |---|---|---|
 | Need weights/GPU sizing? | No | Yes (this module) |
 | Can fine-tune weights? | Not the proprietary weights | Yes (license-permitting) |
@@ -1517,7 +1527,7 @@ In **MoE** models, the FFN is replaced by many "expert" FFNs and a router activa
 3. Why is training memory so much larger than inference memory?
 4. What files make up an open-weight release and which do you need to serve it?
 5. For an MoE model, which number drives memory and which drives per-token compute?
-6. Why can't the company download Claude weights, and what are the two practical alternatives?
+6. Why can't the organisation download a hosted proprietary model's weights, and what are the two practical alternatives?
 
 ---
 
@@ -1654,9 +1664,9 @@ sequenceDiagram
 5. Describe three distinct reasons long context is expensive.
 6. Why are tokens, not characters, the unit of cost and limits?
 7. Explain hallucination mechanically.
-8. Hosted Claude vs open-weight: list five engineering differences.
+8. Hosted cloud LLM vs open-weight: list five engineering differences.
 9. What does fine-tuning change and not change?
-10. Why can't Claude weights run on company GPUs, and what does that imply for Layer 4 design?
+10. Why can't hosted proprietary model weights run on own GPUs, and what does that imply for Layer 4 design?
 
 ### Part B — Practical
 - [ ] Hand-written backprop XOR matches numeric gradient check.

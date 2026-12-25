@@ -1,6 +1,6 @@
 # Chapter 1 — The Roles and the Company Adopting AI
 
-> **Roles and depth:** AIE L · SYS L · FDE L · PO L (you must be able to explain your role and how it fits the company)
+> **Roles and depth:** AIE L · SYS L · FDE L · PO L (you must be able to explain your role and how it fits the organisation)
 > **Hours:** AIE 3 · SYS 3 · FDE 3 · PO 3
 > **Labs:** none (a job-description exercise in the Worked example)
 
@@ -8,7 +8,7 @@
 
 "AI role" is not one job. An AI Engineer, an AI platform admin, a Forward Deployed Engineer and an AI Product Owner may all touch the same platform, yet each is hired on different evidence and judged on different outcomes. To use your study time well you need to know which outcome you are aiming at.
 
-You also need a picture of the company around the roles: how organizations adopt AI step by step, who owns what, and where each role creates value. Interviewers ask about this ("How would you roll out an assistant to 200 engineers?"), and the answer shapes every later chapter.
+You also need a picture of the organisation around the roles: how organizations adopt AI step by step, who owns what, and where each role creates value. Interviewers ask about this ("How would you roll out an assistant to 200 engineers?"), and the answer shapes every later chapter.
 
 | Role | What you take from this chapter |
 |---|---|
@@ -30,6 +30,7 @@ You also need a picture of the company around the roles: how organizations adopt
 | **Typical employer** | Product companies, AI startups, internal AI teams | Enterprises and suppliers building internal platforms, consultancies | AI platform vendors, AI startups, consultancies | Enterprises, product companies, consultancies |
 
 **Related titles you will meet:**
+
 - **Solutions Engineer / Solutions Architect** (pre-sales): close to FDE but focused on demos, proposals and proofs of concept during the sale. The FDE typically writes and owns production code after the deal. Boundaries vary by company.
 - **Head of AI / CTO:** owns the AI portfolio or all technology. Usually hired on a track record of shipped AI systems and people leadership. A realistic path goes through SYS, FDE or PO first; small companies sometimes hire a hands-on "first AI person" earlier.
 
@@ -68,7 +69,7 @@ flowchart LR
 | 2 Team assistants | Each team wants its own agent; knowledge is copied by hand; behaviour drifts | SYS (instances, skills, memory rules), AIE (skills, tools) |
 | 3 Connected systems | Access boundaries, wrong answers, no proof of quality | AIE (MCP, RAG, evals), FDE (integrations), SYS (identity) |
 | 4 Platform and portfolio | Cost, many models, governance, audit | SYS (gateway, routing), PO (portfolio, business case) |
-| 5 Orchestrated | Reuse across teams without leaking between customers | SYS + AIE (orchestrator, isolation), PO (governance) |
+| 5 Orchestrated | Reuse across teams without leaking between customers | SYS + AIE (supervisor, tenant isolation), PO (governance) |
 
 Many companies today sit between stages 1 and 3.
 
@@ -98,7 +99,7 @@ A job posting is an incomplete requirements document. Read it the way you would 
 | **Hidden must-haves** | What will the interview test even if the text does not say it? (FDE: live coding; SYS: an operations scenario; PO: a prioritization case) |
 | **Nice-to-haves** | What would make you stand out? |
 | **Deal-breakers** | Travel, location, on-call, clearance |
-| **Stage of the company** | Which adoption stage (Section 3) does the text suggest? |
+| **Stage of the organisation** | Which adoption stage (Section 3) does the text suggest? |
 | **Evidence you can show** | Which lab or real work answers each must-have? Label it. |
 
 ### 6. Where engineering experience is an advantage
@@ -169,7 +170,7 @@ No lab-kit lab for this chapter. The job-description exercise at the end of the 
 2. **"How is a platform engineer for AI different from a DevOps engineer?"** — Same operational base, plus model access and routing, agent instances, skills and memory governance, data boundaries between teams, evals before upgrades, and a lot of user onboarding.
 3. **"How would you roll out an AI assistant to 200 engineers?"** — Start from use cases and a sanctioned platform (SSO, policy), pilot with one team, measure, add connectors and evals, then scale with champions and support. Mention the adoption stages.
 4. **"What does an AI PO own that a normal PO does not?"** — Acceptance as an error rate measured by evals, cost per task, data and model risk, human-in-the-loop design, and expectation management.
-5. **"Which stage is our company in, and what would you do first?"** — Use Section 3; ask questions before answering.
+5. **"Which stage is our organisation in, and what would you do first?"** — Use Section 3; ask questions before answering.
 6. **"Why should we hire someone without an AI title?"** — Show labeled evidence (labs, real work) and the engineering questions you ask that others don't (Section 6).
 
 ## If you are newer
@@ -180,8 +181,8 @@ Aim at AIE or associate FDE roles first; SYS and PO roles usually expect deliver
 
 | Topic | Track file | Section |
 |---|---|---|
-| What an FDE is, operating models | `tracks/track-12-forward-deployed-engineering.md` | §4 Topic 1 |
-| FDE competency rubric | `tracks/track-12-forward-deployed-engineering.md` | §2 |
+| What an FDE is, operating models | `tracks/track-12-forward-deployed-engineering.md` | Section 4 Topic 1 |
+| FDE competency rubric | `tracks/track-12-forward-deployed-engineering.md` | Section 2 |
 | AI product and transformation roles | `tracks/track-13-ai-product-leadership.md` | operating model, roles |
-| Typical company AI platform | `tutor/ProjectContext.md` | §3 |
+| Typical internal AI platform | `tutor/ProjectContext.md` | Section 3 |
 | Role-by-topic matrix | `book/Appendix-A-Role-Guide.md` | A.2 |

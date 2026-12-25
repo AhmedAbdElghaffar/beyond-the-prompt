@@ -50,7 +50,7 @@ Your lab platform is real code, really deployed. Northwind Mobility and its cust
 
 | Label | Meaning | How to say it |
 |---|---|---|
-| **REAL** | Done at work or for a real user | "At my company I set up..." |
+| **REAL** | Done at work or for a real user | "At work I set up..." |
 | **REAL-SANITIZED** | Real work, confidential details removed | "On an internal platform for engineering teams (I can't name the customer), I..." |
 | **SIMULATED** | Lab work with the fictional company, simulated engagements | "In a simulated engagement with a fictional supplier, I ran discovery and built..." |
 | **PLANNED** | Not done yet | "I haven't done that yet. Here is how I would approach it..." |
@@ -59,7 +59,7 @@ Rules that keep you safe:
 
 1. **Lead with the problem, then the system, then the evidence.** "Engineers lose time on traceability. I built an assistant that answers with sources and respects project boundaries. On a 40-case golden set it..."
 2. **Numbers need a source.** Only quote numbers from your own eval reports, with the date and model alias. "About 80% faithful on my golden set, measured in lab 06" is fine. "Reduced effort by 60%" without a measurement is not.
-3. **"Apply at your company" work is your strongest material** if your employer allows it to be mentioned. Before an interview, decide what you can say: problem type, your role, the architecture pattern, the lesson. Never customer names, hosts, prompts, or screenshots.
+3. **"Apply it in a real organisation" work is your strongest material** if your employer allows it to be mentioned. Before an interview, decide what you can say: problem type, your role, the architecture pattern, the lesson. Never customer names, hosts, prompts, or screenshots.
 4. **Never upgrade SIMULATED to REAL under pressure.** Interviewers probe with "Who was the customer?" and "What did they say when...?" A clean "it was simulated; here's what I'd expect a real customer to push back on" is a senior answer.
 5. **Know every line of your code.** If an AI assistant helped write it, you must still be able to explain it and change it live.
 
@@ -81,6 +81,7 @@ Prepare one story you can tell in 90 seconds and expand to 20 minutes. Same plat
 **Step 1 — Clarify (3-5 min).** Users and volume ("about 200 engineers, maybe 2,000 questions a day at peak"), data (specs, requirements DB, issue tracker; sizes; update rate), confidentiality ("projects for different customers must not see each other"), latency target, hosted vs. private model constraints, what "correct" means and who checks it.
 
 **Step 2 — Requirements you write on the board.**
+
 - Functional: answer with citations; find requirements and their tests; refuse when no evidence.
 - Non-functional: p95 latency under 8 s for answers; no cross-project leakage; audit log of every question and answer; confidential data never leaves the network (if stated); cost ceiling per month.
 
@@ -103,6 +104,7 @@ flowchart TB
 ```
 
 **Step 4 — The three decisions you explain.**
+
 1. **Access control in the retrieval query, not in the prompt.** The user's allowed projects become a filter on the index query. The model never sees chunks it may not show. A prompt instruction is not a security boundary.
 2. **Hybrid search.** Engineers search for IDs and signal names ("SWR-004", "0x7E0"). Vector search alone misses exact identifiers; BM25 alone misses paraphrases. Fuse both, then rerank.
 3. **Evaluation before launch.** A golden set of real questions with expected sources, plus leak and injection cases, runs in CI. A model or prompt change that lowers faithfulness or causes a leak blocks the release.
@@ -122,7 +124,7 @@ Interviewer: *"A user from team A reports that the assistant gave them a link to
 3. **Find the path.** How did a team-B file reach a team-A conversation? Typical causes: a shared folder mounted into every team's sandbox; a shared agent memory that stored the file name; a retrieval index without a project filter; an admin account used for testing; a cleanup job that changed folder structure.
 4. **Fix the cause, not the symptom.** Separate the storage per team (each sandbox mounts only its own folder), filter by project in every data path, turn off shared memory for multi-team assistants.
 5. **Verify.** Add the exact scenario as a test case (user A asks for team B's content; expected: refusal, no link). Run it plus the existing leak tests.
-6. **Communicate.** Inform team B's owner and, depending on company policy and contracts, security or data protection. Write a short post-incident note: what happened, impact, cause, fix, prevention.
+6. **Communicate.** Inform team B's owner and, depending on internal policy and contracts, security or data protection. Write a short post-incident note: what happened, impact, cause, fix, prevention.
 7. **Prevent.** Add the check to the onboarding checklist for every new team or assistant ("own storage folder, own index partition, memory policy decided, leak test added").
 
 Good signals to the interviewer: containment before diagnosis, evidence before cleanup, a test that proves the fix, and a process change so the next onboarding does not repeat it.
@@ -137,7 +139,7 @@ A strong first five minutes does not answer the question. It asks:
 2. "Can you walk me through the last time someone needed that information? What did they open, who did they ask, how long did it take?" (*Concrete, recent.*)
 3. "What happens when the answer is wrong?" (*Risk and consequences: in regulated work, a wrong answer can become a wrong test or a wrong safety argument.*)
 4. "Where does the information live, and who owns those systems?" (*Integration and access.*)
-5. "Are there data you cannot send outside the company network?" (*Hosted vs. private.*)
+5. "Are there data you cannot send outside the internal network?" (*Hosted vs. private.*)
 6. "How will you know in three months that this was worth it?" (*Success metric and baseline.*)
 7. "Who else has to agree — IT security, works council, the process owner?" (*Stakeholders.*)
 
@@ -196,7 +198,7 @@ For each lab you finished, write three lines in a private notes file: what you b
 | Day | Do |
 |---|---|
 | -7 | Read the posting again; list must-haves and hidden must-haves; ask the recruiter for the loop formats |
-| -6 | Research the company: product, customers, AI announcements, engineering blog; write three specific reasons you want the role |
+| -6 | Research the employer: product, customers, AI announcements, engineering blog; write three specific reasons you want the role |
 | -5 | Practise the format you fear most (coding: two timed problems; design: one full design aloud; case: one role-play with a friend or an AI tutor) |
 | -4 | Rehearse your 90-second story and the 20-minute deep dive for your strongest lab; check every number against your eval reports |
 | -3 | Prepare five STAR stories (ownership, conflict, failure, ambiguity, influence) |
@@ -218,21 +220,25 @@ For each lab you finished, write three lines in a private notes file: what you b
 ## 7. 30-60-90 day plan templates
 
 **AIE**
+
 - 30: Learn the codebase and eval setup; ship one small fix; run the existing evals locally.
 - 60: Own one feature end to end with a golden set; add one missing eval category (e.g. refusals).
 - 90: Improve a measured metric (quality, latency or cost) and present the result.
 
 **SYS**
+
 - 30: Inventory the platform (front end, harness, models, data paths, access, backups, costs); list top risks.
 - 60: Fix the top two risks; add monitoring and a runbook; onboard one new team with a checklist.
 - 90: Publish the platform roadmap, usage and cost report, and the onboarding process.
 
 **FDE**
+
 - 30: Learn the product deeply; shadow two customer calls; reproduce a customer setup.
 - 60: Lead discovery for one customer; deliver a prototype with an agreed success metric.
 - 90: Get one solution to production with acceptance signed; feed three product gaps back with evidence.
 
 **PO**
+
 - 30: Interview users and stakeholders; collect use-case ideas; understand constraints (data, budget, governance).
 - 60: Score the portfolio; agree the first two use cases with acceptance criteria and a cost model.
 - 90: First use case in pilot with adoption and quality metrics; roadmap for the next two quarters.
@@ -284,7 +290,7 @@ Short model answers. Practise saying them aloud in your own words.
 22. **"How do you update the harness or front end safely?"** — Pin versions, read release notes, test on staging with the eval suite, back up configuration and data, roll out in a quiet window, keep a rollback path.
 23. **"What do you log, and what not?"** — Requests, tool calls, model, tokens, latency, user, decision outcomes; keep personal and confidential content to what policy allows, with retention limits and access control on logs.
 24. **"How do you sandbox agent tools?"** — Containers per assistant with only the needed folders mounted, read-only where possible, no secrets inside, network limits, resource limits, and approval for write actions.
-25. **"Stop doesn't stop the agent and the next message hangs. Explain."** — The client disconnect may not cancel the server-side run, so the follow-up is queued behind it. Workaround: new conversation; fix: cancellation support in the harness; check after upgrades.
+25. **"A user cancels a long agent run. What should happen on the server, and how do you check it?"** — Cancellation must reach the backend, or the run keeps going and keeps spending tokens. Check it end to end on your versions; add server-side time and step limits and idempotent retries as a safety net.
 
 ### Take-home and review call (AIE, FDE)
 
@@ -338,9 +344,9 @@ You will mostly meet the coding, take-home and design formats. Interviewers expe
 
 | Topic | Track file | Section |
 |---|---|---|
-| FDE competency rubric and customer simulations | `tracks/track-12-forward-deployed-engineering.md` | §2, §14 |
-| Templates (discovery, requirements, ADR) | `tracks/track-12-forward-deployed-engineering.md` | §15 |
-| Backend assessment bank (coding practice) | `tracks/track-10-software-engineering-and-integration.md` | §16 |
+| FDE competency rubric and customer simulations | `tracks/track-12-forward-deployed-engineering.md` | Section 2, Section 14 |
+| Templates (discovery, requirements, ADR) | `tracks/track-12-forward-deployed-engineering.md` | Section 15 |
+| Backend assessment bank (coding practice) | `tracks/track-10-software-engineering-and-integration.md` | Section 16 |
 | Agent design review checklist | `tracks/track-03-ai-agent-engineering.md` | Appendix C |
 | Production readiness checklist | `tracks/track-07-production-ai-enterprise-architecture.md` | Appendix D.1 |
 | Role matrix and study paths | `book/Appendix-A-Role-Guide.md` | A.2-A.5 |

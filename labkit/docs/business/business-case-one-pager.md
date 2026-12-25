@@ -42,7 +42,7 @@ Break-even tokens per year = private TCO / blended hosted price per token = <val
 <risk tier, data classification, leak tests, human review>
 
 ## 7. Alternatives considered
-- Do nothing: <cost of status quo>
+- Do nothing: <cost of keeping the current way of working>
 - Non-AI fix: <e.g. better search index, template>
 - Buy: <option>
 

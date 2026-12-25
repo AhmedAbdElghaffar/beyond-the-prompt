@@ -44,7 +44,7 @@ Start order if starting by hand: database/index → tracehub, retrieval → MCP 
 |---|---|---|
 | Answers arrive all at once / cut off | Proxy buffering, read timeout | `flush_interval -1`, raise read timeout |
 | 401 from the gateway | Key in front-end connection vs `keys:` in aliases | Correct key, restart front end connection |
-| Download links 404 although files exist | `docker exec <files> ls <mount>` vs host folder | Recreate missing mount point, restart file server, add to cleanup exclusions |
+| A tenant is missing from backups | Compare backup targets with the tenant registry | Generate targets from the registry; alert on missing recent backup |
 | Local model slow / timeouts | GPU/CPU load, queue depth, model size | Smaller model or quantization, limit concurrency, route to fallback |
 | Cost spike | gateway usage log by user/alias | Find the user/agent, rate-limit, check for loops |
 
@@ -68,10 +68,11 @@ Rotation log: date, secret, reason (scheduled / exposed), done by.
 
 ## 8. Tenants (multi-customer platforms)
 Checklist for **adding a tenant/agent/project** (every item, every time):
+
 - [ ] Own agent profile/config, persona, skills, memory setting, API key
 - [ ] Own upload and output folders; mounted only into its own sandbox
 - [ ] File server mount + proxy route (if downloads)
-- [ ] Cleanup job and backup job include (or exclude) its folders correctly
+- [ ] Backup and retention jobs pick up the new tenant from the registry
 - [ ] Identity group + model/agent visibility in the front end
 - [ ] Security eval cases for the new tenant added and passing
 

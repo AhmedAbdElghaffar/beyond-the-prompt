@@ -45,7 +45,7 @@
 
 ## 0. How to use this document
 
-**Teaching rule for the instructor (Claude):** one module per session, following the project methodology:
+**Teaching rule for the instructor (AI tutor):** one module per session, following the project methodology:
 
 1. Fundamentals → 2. Technical internals → 3. Architecture (five-layer placement) → 4. Practical implementation → 5. Company application → 6. Engineering trade-offs → 7. Assessment.
 
@@ -109,7 +109,7 @@ flowchart TB
         MCP["MCP · tools · memory"]
     end
     subgraph L4["Layer 4 — Model Serving   ★ TRACK 2 ★"]
-        HOST["Hosted LLM (Claude)"]
+        HOST["Hosted LLM (cloud provider)"]
         OLL["Ollama"]
         VLLM["vLLM"]
         NIM["NVIDIA NIM"]
@@ -126,7 +126,7 @@ flowchart TB
 
 **Key cross-layer interaction for this track:** Layers 2 and 3 should talk to Layer 4 through **one stable API contract** (OpenAI-compatible `/v1/chat/completions` is the de facto standard that vLLM, Ollama and NIM expose). This is what keeps models replaceable and prevents the current tools from becoming permanent dependencies.
 
-> Claude is a **hosted** model: you call it over an API. Its weights cannot be downloaded or run on company GPUs. Everything in Track 2 about local serving applies to **open-weight** models only. The architecture must support both behind one gateway.
+> A hosted cloud LLM is a **hosted** model: you call it over an API. Its weights cannot be downloaded or run on own GPUs. Everything in Track 2 about local serving applies to **open-weight** models only. The architecture must support both behind one gateway.
 
 ---
 
@@ -135,6 +135,7 @@ flowchart TB
 By the end of Track 2, the learner can (tick when demonstrated in a lab or assessment):
 
 **Conceptual**
+
 - [ ] Explain the difference between open-weight, open-source, and proprietary models, including license and data-privacy consequences.
 - [ ] Read a model's `config.json` and derive parameter count, weight size and KV-cache per token by hand.
 - [ ] Explain quantization (bits, groups, scales) and its quality/speed/memory trade-off.
@@ -143,6 +144,7 @@ By the end of Track 2, the learner can (tick when demonstrated in a lab or asses
 - [ ] Explain PagedAttention, continuous batching, prefix caching, speculative decoding.
 
 **Practical**
+
 - [ ] Run a small model with Hugging Face Transformers, llama.cpp/Ollama and vLLM.
 - [ ] Expose an OpenAI-compatible endpoint and call it from Python.
 - [ ] Benchmark TTFT, TPOT, throughput under concurrency and plot the curve.
@@ -150,6 +152,7 @@ By the end of Track 2, the learner can (tick when demonstrated in a lab or asses
 - [ ] Run a small internal evaluation comparing two models on company-style tasks.
 
 **Architectural**
+
 - [ ] Draw and defend a hybrid (hosted + local) architecture with routing rules.
 - [ ] Produce a break-even analysis (hosted API vs owned GPUs) with stated assumptions.
 - [ ] Specify Layer 4 requirements that Tracks 3, 4, 5, 7, 8, 9 can rely on.
@@ -167,7 +170,7 @@ Ask **one question at a time**. Record answers in the tracker (Section 24). The 
 | D3 | Linux | Do you use Linux regularly? SSH, `systemd`, `journalctl`, permissions, `tmux`, package managers? | Can administer a server unattended |
 | D4 | Containers | Have you used Docker/Compose? GPU passthrough (`--gpus`)? | Can run and debug containers |
 | D5 | GPUs | What limits a GPU's speed running an LLM: compute (FLOPs) or memory? What is VRAM used for besides weights? | Mentions bandwidth, KV cache, activations |
-| D6 | Hands-on | What exactly have you done in Open WebUI / Hermes so far? Which model backend do they call and how? | Establishes real baseline for company application |
+| D6 | Hands-on | What have you built so far with a chat front end or agent runtime? Which model backend does it call and how? | Establishes a real baseline for applying the track |
 
 ### 3.1 Placement rules
 
@@ -203,7 +206,7 @@ flowchart LR
 
 | Module | Topic | Est. sessions | Lab (deliverable) | Gate to proceed |
 |---|---|---|---|---|
-| 1 | Proprietary vs open-weight | 1 | Decision matrix for 3 company use cases | Explain open-weight ≠ open-source; list 4 license/privacy risks |
+| 1 | Proprietary vs open-weight | 1 | Decision matrix for 3 real use cases | Explain open-weight ≠ open-source; list 4 license/privacy risks |
 | 2 | Architectures, params, weights | 1–2 | `param_counter.py` from `config.json` | Compute 8B-class param count within ±3% |
 | 3 | Formats & quantization | 1–2 | `quant_demo.py` (group-wise int4) + GGUF download | Explain scale/zero-point/group size and error |
 | 4 | GPU, VRAM, bandwidth, CUDA | 2 | `bandwidth_test.py`, `nvidia-smi` reading | Derive decode ceiling = bandwidth / weight bytes |
@@ -213,7 +216,7 @@ flowchart LR
 | 8 | Serving architecture | 1–2 | FastAPI gateway in front of 2 backends | Draw request path through all layers |
 | 9 | Context, KV, batching, concurrency | 2 | `kv_calculator.py` + concurrency test | Compute KV memory for given model/context/users |
 | 10 | Latency/throughput/optimization | 2 | `bench_client.py`, throughput-vs-latency plot | Identify bottleneck from metrics |
-| 11 | GPU sizing & infra | 2 | `sizing.py` + sizing report for company | Produce sizing with all assumptions listed |
+| 11 | GPU sizing & infra | 2 | `sizing.py` + sizing report for an organisation | Produce sizing with all assumptions listed |
 | 12 | Local/cloud/hybrid | 1–2 | Break-even model + routing policy | Defend a hybrid design against two objections |
 | 13 | Benchmarking & selection | 2 | `eval_harness.py` on company-style tasks | Ranked shortlist with evidence |
 | — | Capstone | 2–3 | Integrated deliverable | See capstone rubric |
@@ -227,8 +230,8 @@ flowchart LR
 | Lab tier | What you need | Notes |
 |---|---|---|
 | **Tier A — no GPU** | Any laptop, 16 GB RAM | Modules 1–3, 6 (small GGUF models on CPU via llama.cpp/Ollama), calculators |
-| **Tier B — one consumer/workstation GPU** | NVIDIA GPU with ≥ 12–24 GB VRAM `[VERIFY what company has]` | Modules 4, 5, 7, 9, 10 with small/medium models |
-| **Tier C — rented cloud GPU** | Hourly GPU VM `[VERIFY provider/pricing]` | Use when no company GPU is available; **do not upload company data** |
+| **Tier B — one consumer/workstation GPU** | NVIDIA GPU with ≥ 12–24 GB VRAM `[VERIFY what hardware is available]` | Modules 4, 5, 7, 9, 10 with small/medium models |
+| **Tier C — rented cloud GPU** | Hourly GPU VM `[VERIFY provider/pricing]` | Use when no own GPU is available; **do not upload internal data** |
 
 > **Data rule:** labs use public models and public/synthetic data only. Never send company documents to a rented machine without Security approval.
 
@@ -307,7 +310,7 @@ A trained LLM is, at deployment time, two things: **architecture code** and **we
 
 | Term | Meaning | Example nature |
 |---|---|---|
-| **Proprietary / hosted** | Weights are private; you access via API only | Claude, GPT-class, Gemini-class |
+| **Proprietary / hosted** | Weights are private; you access via API only | Hosted proprietary models (several vendors) |
 | **Open-weight** | Weights downloadable under a license; training data/code often not released | Llama-family, Mistral-family, Qwen-family, Gemma-family, DeepSeek-family `[VERIFY current models/licenses]` |
 | **Open-source (strict, OSI-style)** | Weights *and* enough to reproduce, under an open-source-definition license | Rare for frontier-scale LLMs |
 
@@ -315,9 +318,9 @@ A trained LLM is, at deployment time, two things: **architecture code** and **we
 
 ## 1.2 Comparison
 
-| Dimension | Hosted proprietary (e.g., Claude) | Local open-weight |
+| Dimension | Hosted proprietary (cloud provider) | Local open-weight |
 |---|---|---|
-| Data leaves company network | Yes (to provider; check contract/retention terms) | No (if fully on-prem) |
+| Data leaves internal network | Yes (to provider; check contract/retention terms) | No (if fully on-prem) |
 | Capability ceiling | Typically highest available | Varies; gap to frontier changes over time `[VERIFY via current benchmarks]` |
 | Capex | None | GPUs, servers, power, cooling |
 | Opex | Per-token pricing | Staff time, power, maintenance |
@@ -346,7 +349,7 @@ flowchart TD
 
 ## 1.4 Company application
 
-- Today: Claude behind Open WebUI/Hermes. Good for quality and fast start.
+- Example starting stack: a hosted cloud LLM behind a chat front end (e.g. Open WebUI) and an agent runtime (e.g. Hermes). Good for quality and fast start.
 - Future: some workloads (restricted code, customer-confidential specs, high-volume batch jobs) may need local models.
 - **Architecture consequence:** build Layer 2/3 so the model is a *configuration value*, not hard-coded. See Module 8 and Module 12.
 
@@ -359,7 +362,7 @@ flowchart TD
 
 ## 1.6 Lab 1 — Decision matrix
 
-Fill this table for **three real company use cases** (e.g., code review assistant, requirement/spec Q&A, Jira ticket summarization):
+Fill this table for **three real use cases** (e.g., code review assistant, requirement/spec Q&A, Jira ticket summarization):
 
 | Use case | Data class | Volume/day | Quality need | Latency need | Recommended | Why |
 |---|---|---|---|---|---|---|
@@ -398,6 +401,7 @@ flowchart TB
 ## 2.2 Parameter counting (the math)
 
 For a Llama-style dense model with:
+
 - `V` = vocab size, `d` = hidden size, `L` = layers,
 - `H` = attention heads, `Hkv` = KV heads, `dh` = head dim (`d = H·dh`),
 - `f` = FFN intermediate size.
@@ -495,6 +499,7 @@ if __name__ == "__main__":
 ## 2.5 Model families and how to select (process, not names)
 
 Model names/versions change quickly. **Method:**
+
 1. Define the task and constraints (language, code vs prose, context length, tool-calling needs, license, size ceiling).
 2. Shortlist from the current leaderboard/model hubs `[VERIFY live at selection time]`.
 3. Check license and size/quantization availability.
@@ -675,6 +680,7 @@ bytes_read_per_token ≈ weight_bytes_active (+ KV cache bytes for the context)
 ```
 
 Example method (illustrative; `[VERIFY]` real bandwidth from the vendor datasheet):
+
 - 8B model FP16 = 16 GB. GPU bandwidth ≈ 1000 GB/s → ceiling ≈ 1000/16 ≈ **62 tokens/s** for a single stream.
 - Same model 4-bit ≈ 4–5 GB → ceiling ≈ 200+ tokens/s.
 - Real-world is lower (kernel efficiency, KV reads, overhead), commonly a fraction of this ceiling. Measure it.
@@ -837,6 +843,7 @@ sequenceDiagram
 ```
 
 **Notes**
+
 - Load time ≈ model bytes / min(disk, PCIe) throughput plus initialization. Big models on slow storage load slowly; this matters for restart/failover design (Track 7).
 - Engines like vLLM **reserve a fraction of VRAM** (e.g., `gpu_memory_utilization`) and pre-allocate the KV-cache pool after loading weights.
 
@@ -1060,6 +1067,7 @@ ollama run auto-assistant
 ```
 
 **Exercises**
+
 1. Run `ollama ps` while a model is loaded. How much is on GPU vs CPU? What happens when the model exceeds VRAM?
 2. Change `num_ctx` from 2048 to 16384: watch VRAM via `nvidia-smi`. Explain the delta using the KV formula.
 3. Point Open WebUI (or any OpenAI-compatible client) at this endpoint. *(Open WebUI configuration is taught in Track 4; here you only verify the endpoint works.)*
@@ -1073,7 +1081,7 @@ ollama run auto-assistant
 
 1. When would you choose Ollama over vLLM, and the reverse?
 2. What does partial GPU offload do to speed?
-3. Why is the OpenAI-compatible API strategically important for the company?
+3. Why is the OpenAI-compatible API strategically important for the organisation?
 
 ---
 
@@ -1082,6 +1090,7 @@ ollama run auto-assistant
 ## 7.1 The problem serving engines solve
 
 Naive serving wastes the GPU:
+
 1. **Static batching** waits for a full batch and for the slowest sequence to finish.
 2. **KV cache fragmentation:** pre-allocating `max_len` per request wastes most of the memory.
 3. **Redundant prefill** for repeated prompt prefixes (system prompts, RAG templates).
@@ -1191,6 +1200,7 @@ docker run --gpus all --ipc=host -p 8000:8000 \
 ```
 
 **Exercises**
+
 1. Start vLLM, read the startup log, and find: weight memory, KV-cache memory, number of KV blocks, maximum concurrency estimate it reports.
 2. Change `--max-model-len` and `--gpu-memory-utilization` and predict (then verify) the change in KV capacity.
 3. Send 1, 8, 32 simultaneous requests; compare per-request speed and total throughput. (Preview of Module 10.)
@@ -1248,7 +1258,7 @@ flowchart TB
             V2["vLLM instance B<br/>(model Y)"]
             N1["NIM container (optional)"]
         end
-        CLOUD["Hosted API (Claude)"]
+        CLOUD["Hosted API (cloud provider)"]
     end
     MON["Observability<br/>metrics · logs · traces"]
     OW --> AUTH
@@ -1273,7 +1283,7 @@ sequenceDiagram
     participant GW as API Gateway (L2)
     participant PE as Policy/Router
     participant LM as Local vLLM (L4)
-    participant HC as Hosted Claude (L4)
+    participant HC as Hosted cloud LLM (L4)
     participant AU as Audit/Metrics
     U->>GW: request + SSO token
     GW->>GW: verify identity, role, quota
@@ -1791,7 +1801,7 @@ flowchart LR
         A1["All traffic → hosted LLM API"]
     end
     subgraph B["B. Local-only"]
-        B1["All traffic → company GPUs (open-weight)"]
+        B1["All traffic → own GPUs (open-weight)"]
     end
     subgraph C["C. Hybrid"]
         C1["Gateway + router"] --> C2["Local GPUs"]
@@ -1804,9 +1814,9 @@ flowchart LR
 
 | Option | Pros | Cons | Fit |
 |---|---|---|---|
-| **A. Hosted-only** | Best quality access, no hardware, fastest start | Data leaves network; per-token cost; provider dependency | Today's state; low-sensitivity work |
+| **A. Hosted-only** | Best quality access, no hardware, fastest start | Data leaves network; per-token cost; provider dependency | Typical starting point; low-sensitivity work |
 | **B. Local-only** | Max control/privacy, predictable cost at high utilization | Capex, ops burden, quality ceiling of open models | Strictly confidential environments |
-| **C. Hybrid** | Right tool per task; resilience; incremental migration | Routing/policy complexity; two stacks to govern | **Most likely target for the company** |
+| **C. Hybrid** | Right tool per task; resilience; incremental migration | Routing/policy complexity; two stacks to govern | **A common target for many organisations** |
 | **D. Private cloud GPUs** | No capex, elastic | Cost at steady load; data-residency/contract review | Bridge before buying hardware; burst capacity |
 
 ## 12.2 Routing policy design
@@ -1861,9 +1871,9 @@ def local_monthly(capex: float, amort_months: int, power_kw: float, kwh_price: f
 
 ```mermaid
 timeline
-    title Suggested migration roadmap (adapt to company reality)
+    title Suggested migration roadmap (adapt to your reality)
     Phase 0 : Gateway with OpenAI-compatible contract : Usage logging and token accounting : Data classification policy
-    Phase 1 : Pilot local model on 1 GPU / rented GPU : Evaluate on company tasks (Module 13)
+    Phase 1 : Pilot local model on 1 GPU / rented GPU : Evaluate on internal tasks (Module 13)
     Phase 2 : Route low-risk bulk tasks locally : Keep frontier tasks hosted
     Phase 3 : Restricted-data workloads local-only : Hybrid failover rules
     Phase 4 : Scale cluster, add monitoring/SLOs : Fine-tuned/specialized models (Track 6)
@@ -1936,7 +1946,7 @@ EVAL_SET = [
      "check": {"type": "contains_any", "values": ["runtime environment", "run-time environment"]}},
     {"id": "q2", "prompt": "Return ONLY JSON with keys 'asil' and 'reason' for: a braking function failure.",
      "check": {"type": "json_keys", "keys": ["asil", "reason"]}},
-    # Add 30–200 items from REAL company tasks (anonymized/non-confidential for external testing).
+    # Add 30–200 items from REAL internal tasks (anonymized/non-confidential for external testing).
 ]
 
 def check_output(text: str, check: dict) -> bool:
@@ -2029,7 +2039,8 @@ if __name__ == "__main__":
 
 
 **Suggested integrated checkpoints**
-- After Track 2 + Track 3: run a simple tool-calling agent against your local endpoint; compare with hosted Claude.
+
+- After Track 2 + Track 3: run a simple tool-calling agent against your local endpoint; compare with the hosted cloud LLM.
 - After Track 2 + Track 5: measure how RAG context length changes TTFT and concurrency.
 - After Track 2 + Track 6: serve a LoRA-adapted model and compare it with the base on your eval set.
 
@@ -2105,6 +2116,7 @@ Before any recommendation, verify (and date-stamp) the following. Prefer **offic
 | Benchmarks | Original paper/leaderboard + your own reproduction |
 
 **Fact-labeling convention used in this program**
+
 - **[Confirmed]** verified from an official source on a stated date.
 - **[Assumption]** stated engineering assumption.
 - **[Recommendation]** reasoned advice, not a fact.
@@ -2154,7 +2166,7 @@ I am an engineer following the AI Systems Engineering program
 The attached Track 2 reference defines the 13-module sequence, labs and gate questions.
 Progress so far: <paste the progress table + environment record>.
 Please continue with Module <N>, following the methodology
-(fundamentals → internals → architecture → practice → company application → trade-offs → assessment),
+(fundamentals → internals → architecture → practice → real-world application → trade-offs → assessment),
 one subject at a time, with explicit assumptions for any hardware numbers, and verified sources for
 current facts. Give concise, direct, honest assessments. Start by checking the gate questions of Module <N-1>
 if they are not yet recorded as passed.
@@ -2168,7 +2180,7 @@ Track 2 completion summary:
 - Weak areas: ...
 - Layer-4 contract for other tracks: endpoints, models, context limits, auth, metrics, routing rules.
 - Open questions: licensing decisions, GPU procurement status, data-classification policy.
-- Recommended next track(s): Track 9 (infrastructure) and/or Track 3 (agents) depending on company priority.
+- Recommended next track(s): Track 9 (infrastructure) and/or Track 3 (agents) depending on organisational priority.
 ```
 
 ---

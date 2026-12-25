@@ -4,7 +4,7 @@
     python -m evals.runner --alias nw-default --judge              # also grade 'answer' cases with the judge
     python -m evals.runner --alias nw-default --update-baseline    # after a measured improvement only
 
-Targets (CONTRACT §8 and lab 04):
+Targets (CONTRACT Section 8 and lab 04):
     retrieval cases -> POST {retrieval}/v1/search  {query, k}               header X-User
     all other kinds -> POST {agent}/v1/assist      {question, model?}       header X-User
 The agent reply may carry `answer` (or `content`), `citations`, `usage`; missing fields are tolerated.

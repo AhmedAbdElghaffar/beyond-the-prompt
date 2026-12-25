@@ -5,7 +5,7 @@ The book serves four role families. They share one core and differ in depth. Thi
 | Code | Role family | One-line description |
 |---|---|---|
 | **AIE** | AI Engineer | Builds AI features: prompts, agents, retrieval, evals, backend code |
-| **SYS** | AI Systems / Transformation Engineer | Runs and grows the company's AI platform (often its **AI platform admin**): front end, agent harness, models, access, onboarding teams, governance |
+| **SYS** | AI Systems / Transformation Engineer | Runs and grows an organisation's AI platform (often its **AI platform admin**): front end, agent harness, models, access, onboarding teams, governance |
 | **FDE** | Forward Deployed Engineer | Owns a customer's problem end to end: discovery, build, integrate, deploy, prove value |
 | **PO** | AI Product Owner / product leadership | Chooses and shapes AI use cases, defines acceptance and metrics, leads adoption |
 
@@ -54,7 +54,7 @@ The book serves four role families. They share one core and differ in depth. Thi
 | 26 | Use-case portfolio, business case, total cost of ownership | 10 | A | L | U | L |
 | 27 | Build vs buy, vendor and model selection | 10 | A | L | U | L |
 | 28 | Adoption, change management, operating model, platform admin role | 10 | – | L | U | L |
-| 29 | Orchestrator with project isolation (case study) | 11 | U | L | U | A |
+| 29 | Multi-tenant supervisor with tenant isolation (case study) | 11 | U | L | U | A |
 | 30 | Interview formats | 12 | Coding + LLM design | Platform design + operations | Coding + customer case | Product case + strategy |
 
 ## A.3 Chapters by role
@@ -74,7 +74,7 @@ The book serves four role families. They share one core and differ in depth. Thi
 | 8 Production, security, governance | ◐ | ● | ● | ◐ (risk, governance) |
 | 9 FDE delivery playbook | ◐ | ◐ | ● | ● |
 | 10 AI product and transformation | ○ | ● | ◐ | ● |
-| 11 Orchestrator case study | ◐ | ● | ◐ | ○ |
+| 11 Multi-tenant supervisor case study | ◐ | ● | ◐ | ○ |
 | 12 Interviews | ● | ● | ● | ● |
 
 ## A.4 Hours by role (approximate)

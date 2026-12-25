@@ -6,6 +6,7 @@
 ## Goal
 
 Turn three abstract ideas into numbers you can defend in a meeting:
+
 1. **Tokens drive cost and limits** → estimate the monthly cost of a real workload.
 2. **Outputs are sampled, not looked up** → see how temperature and top-p change answers, and why "same prompt, same answer" is not guaranteed.
 3. **Serving a model is a memory problem** → size the GPU for an open-weight model at two quantization levels.
@@ -88,11 +89,11 @@ Northwind's IT asks: "Can we run an 8B-parameter open-weight model on one 24 GB 
 
 **Expected result:** a sizing note: "fp16 does not fit with 8 concurrent 8k sequences; q4 fits with headroom for about N sequences; long contexts are the risk; quantization costs some quality, to be measured in Lab 06."
 
-## Apply at your company
+## Apply it in a real organisation
 
 - **Cost:** pull one week of real usage from your chat front end or gateway (token counts per request, if logged) and replace the assumptions in Part A with measured averages. Share only aggregates.
 - **Evidence:** check what your current AI tools store per answer. Could you reconstruct which model and which sources produced an answer last month? Write the gap down.
-- **Sizing:** if your company considers private models, run Part C for the candidate model and your real GPU, and compare with what the vendor or team claims.
+- **Sizing:** if your organisation considers private models, run Part C for the candidate model and your real GPU, and compare with what the vendor or team claims.
 
 Do not paste confidential documents into a hosted tokenizer website to count tokens; count locally.
 

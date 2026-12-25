@@ -23,7 +23,7 @@ This book gets an experienced software engineer to interview level for four AI r
 | Role | What this book gives you |
 |---|---|
 | **AIE** AI Engineer | Agents, tools, MCP, retrieval and evals you have built and tested yourself |
-| **SYS** AI Systems / Transformation Engineer | A company AI platform you have set up, secured and operated as its admin |
+| **SYS** AI Systems / Transformation Engineer | A internal AI platform you have set up, secured and operated as its admin |
 | **FDE** Forward Deployed Engineer | A delivery engagement from discovery to handover, with a working integration |
 | **PO** AI Product Owner / product leadership | A use-case portfolio, a business case and acceptance criteria you can defend |
 
@@ -42,7 +42,7 @@ Titles differ between companies; these four patterns cover most postings. Chapte
 | Code | Role family | One line |
 |---|---|---|
 | **AIE** | AI Engineer | Builds AI features into products and internal tools |
-| **SYS** | AI Systems / Transformation Engineer | Runs and grows the company's AI platform; often its AI platform admin |
+| **SYS** | AI Systems / Transformation Engineer | Runs and grows an organisation's AI platform; often its AI platform admin |
 | **FDE** | Forward Deployed Engineer | Owns a customer's problem end to end, from discovery to value |
 | **PO** | AI Product Owner / product leadership | Chooses, shapes, accepts and scales AI use cases |
 
@@ -84,8 +84,9 @@ Read the **Core** at your role's depth. Read **Wider view** once, lightly; it ex
 **2. The regulated engineering lens.** The topics are generic, but every chapter has a box on what changes when AI output feeds safety- or compliance-relevant work: traceability, verification evidence, human review, confidentiality between customers, audit trails, tool qualification. This is a strong niche for engineers from regulated industries, and the habits it teaches are good practice everywhere.
 
 **3. Simulated and real.** Every lab has two versions:
+
 - **Simulated:** you work for *Northwind Mobility*, a fictional supplier of embedded software for EV charging and powertrain ECUs, with two confidential customer projects and fully synthetic data.
-- **Apply at your company:** what to do with your own company's platform or processes, with permission and without letting confidential data leave the company.
+- **Apply it in a real organisation:** what to do with a real organisation's platform or processes (your own, with permission), without letting confidential data leave the organisation.
 
 ### The lab platform
 
@@ -119,7 +120,7 @@ flowchart TB
 | 08 | 8 | TLS, identity, secrets, backups, runbook, attack tests |
 | 09 | 9 | A simulated delivery engagement pack |
 | 10 | 10 | Use-case portfolio, business case, AI policy outline, 90-day roadmap |
-| 11 | 11 | Orchestrator design, threat model, run-token spike |
+| 11 | 11 | Multi-tenant supervisor design, threat model, scoped-token spike |
 
 The lab kit lives in `labkit/`. Its contract (`labkit/CONTRACT.md`) defines the data, services and ports. Reference solutions exist for every coding lab: try first, then compare.
 
@@ -127,7 +128,7 @@ The lab kit lives in `labkit/`. Its contract (`labkit/CONTRACT.md`) defines the 
 
 | Track | Hours/week | Weeks | Typical week |
 |---|---|---|---|
-| Intensive | 20-22 | 6 | Two chapters in some weeks; core labs plus "apply at your company" variants |
+| Intensive | 20-22 | 6 | Two chapters in some weeks; core labs plus "apply it in a real organisation" variants |
 | Standard | 15 | 8 | One chapter per week: about 5 h reading, 8 h lab, 2 h interview practice from week 4 |
 | Relaxed | 10 | 12 | One chapter every 1.5 weeks; same labs, more buffer |
 
@@ -191,7 +192,7 @@ The thirteen track files next to this book (`tracks/track-*.md`) hold far more t
 - Trying to read every chapter at full depth. Use the role guide.
 - Reading without doing the lab. Interviews test what you have done.
 - Spending week 1 on transformer mathematics. It feels like "real AI" but no role in this book is hired on it.
-- Building the lab on company data "just to test". Use the synthetic data; for the "apply at your company" variants, follow your company's rules.
+- Building the lab on internal data "just to test". Use the synthetic data; for the "apply it in a real organisation" variants, follow your organisation's rules.
 - Waiting until the end to practice interviews.
 
 ## What interviewers ask
@@ -208,6 +209,6 @@ Follow the AIE or FDE path. Spend extra time on chapters 3-6 and their labs: for
 
 | Topic | Track file | Section |
 |---|---|---|
-| Program goal and roles | `tutor/ProjectGoal.md` | §2, §5 |
-| Typical company AI platform | `tutor/ProjectContext.md` | §3 |
+| Program goal and roles | `tutor/ProjectGoal.md` | Section 2, Section 5 |
+| Typical internal AI platform | `tutor/ProjectContext.md` | Section 3 |
 | All track sections by chapter | `book/Appendix-C-Track-Map.md` | all |

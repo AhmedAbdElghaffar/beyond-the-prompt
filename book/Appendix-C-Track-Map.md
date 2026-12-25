@@ -6,22 +6,22 @@ The thirteen track files (`tracks/track-*.md`, next to the `book/` folder) are t
 
 | Chapter | Track file | Must sections | Roles that go deep |
 |---|---|---|---|
-| 1 Roles and the AI company | `tracks/track-12-forward-deployed-engineering.md` · `tracks/track-13-ai-product-leadership.md` | Track 12 §4 Topic 1, §2 · Track 13 operating model and roles | all |
+| 1 Roles and the AI company | `tracks/track-12-forward-deployed-engineering.md` · `tracks/track-13-ai-product-leadership.md` | Track 12 Section 4 Topic 1, Section 2 · Track 13 operating model and roles | all |
 | 2 How LLMs work | `tracks/track-01-ai-ml-llm-fundamentals.md` | M7 tokens/embeddings, M8 context, M9 pretraining vs instruction tuning, M10 inference/sampling, M11 parameter memory | AIE, SYS, FDE |
 | 2 How LLMs work | `tracks/track-02-llm-engineering-and-deployment.md` | Mod. 1 proprietary vs open-weight, Mod. 3 formats/quantization, Mod. 4.3-4.4 VRAM, Mod. 9.1-9.3 KV cache/concurrency, Mod. 11.1-11.3 sizing | SYS |
-| 3 Backend and integration | `tracks/track-10-software-engineering-and-integration.md` | §7 backend, §8 databases, §10 enterprise integration (§6 Python is reference only) | AIE, FDE |
-| 4 Agents, tools and MCP | `tracks/track-03-ai-agent-engineering.md` | §5-8 agent vs chatbot, prompts, tool calling, loop · §13 errors · §16 MCP · §17 security | AIE, FDE, SYS (MCP) |
-| 5 RAG and knowledge | `tracks/track-05-rag-and-enterprise-knowledge.md` | §4.1-4.4 · Subjects 1-2, 4, 5, 8, 12, 13, 14 · §9 eval harness | AIE, FDE, SYS |
+| 3 Backend and integration | `tracks/track-10-software-engineering-and-integration.md` | Section 7 backend, Section 8 databases, Section 10 enterprise integration (Section 6 Python is reference only) | AIE, FDE |
+| 4 Agents, tools and MCP | `tracks/track-03-ai-agent-engineering.md` | Section 5-8 agent vs chatbot, prompts, tool calling, loop · Section 13 errors · Section 16 MCP · Section 17 security | AIE, FDE, SYS (MCP) |
+| 5 RAG and knowledge | `tracks/track-05-rag-and-enterprise-knowledge.md` | Section 4.1-4.4 · Subjects 1-2, 4, 5, 8, 12, 13, 14 · Section 9 eval harness | AIE, FDE, SYS |
 | 6 Evals, reliability, cost | `tracks/track-06-fine-tuning-and-evaluation.md` | Modules 1, 2, 4, 11, 12, 14 | AIE, FDE, SYS; PO for acceptance |
-| 7 The AI platform | `tracks/track-04-hermes-and-open-webui.md` | §4 verified facts, §6 master flow, §11 ownership matrix, §12 multi-user identity | SYS |
-| 7 The AI platform | `tracks/track-09-local-ai-infrastructure.md` | §4 hosted vs local, §7 sizing math, §9 engines, §10 gateway, §11 routing | SYS |
-| 7 The AI platform | `tracks/track-08-ai-harness-and-desktop-apps.md` | §2 core concepts (Aware) | — |
+| 7 The AI platform | `tracks/track-04-hermes-and-open-webui.md` | Section 4 verified facts, Section 6 master flow, Section 11 ownership matrix, Section 12 multi-user identity | SYS |
+| 7 The AI platform | `tracks/track-09-local-ai-infrastructure.md` | Section 4 hosted vs local, Section 7 sizing math, Section 9 engines, Section 10 gateway, Section 11 routing | SYS |
+| 7 The AI platform | `tracks/track-08-ai-harness-and-desktop-apps.md` | Section 2 core concepts (Aware) | — |
 | 8 Production, security, governance | `tracks/track-07-production-ai-enterprise-architecture.md` | Part 1.2-1.4, 8.2/8.5, 10.3, 11.1-11.4, 14.2-14.5, App. D.1 | SYS, FDE |
-| 8 Production, security, governance | `tracks/track-11-cloud-devops-deployment.md` | §5 Linux, §6 TLS/proxy, §7 containers, §9 CI/CD, §12.5 secrets | SYS |
-| 9 FDE delivery playbook | `tracks/track-12-forward-deployed-engineering.md` | §4-9, §11, §14.3, §15.1-15.4, §17.3 | FDE, PO |
+| 8 Production, security, governance | `tracks/track-11-cloud-devops-deployment.md` | Section 5 Linux, Section 6 TLS/proxy, Section 7 containers, Section 9 CI/CD, Section 12.5 secrets | SYS |
+| 9 FDE delivery playbook | `tracks/track-12-forward-deployed-engineering.md` | Section 4-9, Section 11, Section 14.3, Section 15.1-15.4, Section 17.3 | FDE, PO |
 | 10 AI product and transformation | `tracks/track-13-ai-product-leadership.md` | see its Fast-Track map | PO, SYS |
-| 11 Orchestrator case study | `tracks/track-03-ai-agent-engineering.md` · `tracks/track-07-production-ai-enterprise-architecture.md` | Track 3 §15 multi-agent · Track 7 Part 8.5 agents and identity, Part 10.3 tool broker | SYS |
-| 12 Interviews | `tracks/track-10-software-engineering-and-integration.md` · `tracks/track-12-forward-deployed-engineering.md` | Track 10 §16 assessment bank · Track 12 §17.4-17.6 | all |
+| 11 Multi-tenant supervisor case study | `tracks/track-03-ai-agent-engineering.md` · `tracks/track-07-production-ai-enterprise-architecture.md` | Track 3 Section 15 multi-agent · Track 7 Part 8.5 agents and identity, Part 10.3 tool broker | SYS |
+| 12 Interviews | `tracks/track-10-software-engineering-and-integration.md` · `tracks/track-12-forward-deployed-engineering.md` | Track 10 Section 16 assessment bank · Track 12 Section 17.4-17.6 | all |
 
 ## C.2 By track: what the book covers and what stays for later
 

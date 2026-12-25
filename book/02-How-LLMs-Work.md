@@ -111,6 +111,7 @@ This is why Chapter 5 retrieves *a few good chunks* instead of pasting whole spe
 | **Tool-use / reasoning tuning** | Traces with tool calls, step-by-step reasoning | Can call functions, plan, "think" before answering | Quality of tool calling differs a lot between models (Chapter 4) |
 
 **Knowledge vs behaviour** is the most useful distinction in the whole book:
+
 - Missing **knowledge** (your specs, your Jira, last week's decisions) → give it to the model at request time: retrieval (Chapter 5) or tools (Chapter 4).
 - Wrong **behaviour** (format, style, a domain-specific procedure) → first prompts and examples, then evaluation, and only rarely fine-tuning (Chapter 6).
 
@@ -251,7 +252,7 @@ The output is not a recommendation yet. It is a **decision frame** with numbers 
 - Part A: count tokens of the Northwind specs, model the monthly cost of the assistant, add prompt caching, find the dominant cost driver.
 - Part B: simulate temperature and top-p offline; optionally measure distinct answers from a real endpoint at temperature 0 and 1; write down what evidence you must store.
 - Part C (AIE, SYS, FDE): size VRAM for an 8B model at fp16 and 4-bit on a 24 GB GPU; find max concurrency; check the long-context risk.
-- **Apply at your company:** replace assumptions with measured usage aggregates; check whether past AI answers are reconstructable.
+- **Apply it in a real organisation:** replace assumptions with measured usage aggregates; check whether past AI answers are reconstructable.
 
 Expected result: a one-page cost and sizing note with explicit, dated assumptions.
 
@@ -299,7 +300,7 @@ Focus on 2.1, 2.2, 2.5, 2.7, 2.8 and the hosted vs open-weight table. Do Lab 02 
 |---|---|---|
 | Tokens, tokenization, embeddings | `tracks/track-01-ai-ml-llm-fundamentals.md` | M7 |
 | Context windows, positional encoding, KV cache preview | `tracks/track-01-ai-ml-llm-fundamentals.md` | M8 |
-| Pretraining, instruction tuning, knowledge vs behaviour, hallucination | `tracks/track-01-ai-ml-llm-fundamentals.md` | M9 (§7-9) |
+| Pretraining, instruction tuning, knowledge vs behaviour, hallucination | `tracks/track-01-ai-ml-llm-fundamentals.md` | M9 (Section 7-9) |
 | Inference, sampling, structured output | `tracks/track-01-ai-ml-llm-fundamentals.md` | M10 |
 | Parameter counting and memory | `tracks/track-01-ai-ml-llm-fundamentals.md` | M11 |
 | Attention and Transformers (Wider view) | `tracks/track-01-ai-ml-llm-fundamentals.md` | M6 |

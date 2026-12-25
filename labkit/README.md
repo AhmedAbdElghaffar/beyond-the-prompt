@@ -18,9 +18,9 @@ All company names, people and data here are fictional and synthetic. Interfaces,
 | [08 Production and security](labs/lab-08-production-security.md) | 8 | TLS proxy, identity, secrets, backups, runbook, attack tests | SYS, FDE (AIE: attack tests) |
 | [09 Engagement](labs/lab-09-engagement.md) | 9 | Simulated delivery engagement pack | FDE, PO (SYS: internal-customer variant) |
 | [10 Portfolio and business case](labs/lab-10-portfolio-and-business-case.md) | 10 | Use-case scoring, business case, AI policy, 90-day roadmap | PO, SYS |
-| [11 Orchestrator design](labs/lab-11-orchestrator-design.md) | 11 | ADRs, threat model, run-token spike | SYS (AIE, FDE: design part) |
+| [11 Multi-tenant supervisor design](labs/lab-11-orchestrator-design.md) | 11 | ADRs, threat model, scoped-token spike | SYS (AIE, FDE: design part) |
 
-Every lab file has: Goal · Roles · Time · Prerequisites · Steps · Expected result · **Apply at your company** · Troubleshooting · Stretch.
+Every lab file has: Goal · Roles · Time · Prerequisites · Steps · Expected result · **Apply it in a real organisation** · Troubleshooting · Stretch.
 
 ## Quick start
 
@@ -49,6 +49,6 @@ tools/      small calculators used in lab 02
 ## Rules
 
 - Try each lab before opening the reference solution.
-- Never put real company data, keys or hostnames into this kit. Secrets go in `.env` (git-ignored); `deploy/env.example` lists them.
+- Never put real internal data, keys or hostnames into this kit. Secrets go in `.env` (git-ignored); `deploy/env.example` lists them.
 - Set a monthly spending limit on any hosted model account before lab 02.
-- Label your work honestly: this kit is **SIMULATED**; "apply at your company" work may be **REAL** (with permission).
+- Label your work honestly: this kit is **SIMULATED**; "apply it in a real organisation" work may be **REAL** (with permission).

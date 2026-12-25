@@ -2,7 +2,7 @@
 
 > **Roles and depth:** AIE B · SYS U (MCP: O) · FDE B · PO A
 > **Hours:** AIE 16 · SYS 12 · FDE 16 · PO 5
-> **Labs:** Lab 04 — own agent + northwind-mcp server (AIE, FDE, SYS) · Lab 04 "Apply at your company" variant (all)
+> **Labs:** Lab 04 — own agent + northwind-mcp server (AIE, FDE, SYS) · Lab 04 "Apply it in a real organisation" variant (all)
 
 ## Why it matters for the roles
 
@@ -11,11 +11,11 @@ A chat model answers from what it learned. An **agent** can look things up, run 
 | Role | What you are expected to do with this topic |
 |---|---|
 | **AIE** | Build the loop, the tools and their schemas; make it reliable (stop conditions, errors, retries); test it offline |
-| **SYS** | Decide which tools and data a harness may reach, run MCP servers for the company, control identity and write access, review logs |
+| **SYS** | Decide which tools and data a harness may reach, run MCP servers for the organisation, control identity and write access, review logs |
 | **FDE** | Connect a customer's systems to an agent in days, safely; explain to the customer what the agent can and cannot touch |
 | **PO** | Decide which actions an assistant may take alone and which need a human; define what "done" and "safe" mean for an agent feature |
 
-Interviewers for AIE and FDE roles very often ask you to sketch or code an agent loop. For SYS roles they ask how you would give an agent access to company data without giving it access to everything. Both questions are answered in this chapter.
+Interviewers for AIE and FDE roles very often ask you to sketch or code an agent loop. For SYS roles they ask how you would give an agent access to internal data without giving it access to everything. Both questions are answered in this chapter.
 
 ## Core
 
@@ -71,6 +71,7 @@ OUTPUT: short answer first, then the evidence (IDs, sections).
 ```
 
 Two limits to remember:
+
 - The system prompt is **guidance, not a security boundary**. "Never delete files" in a prompt does not stop deletion; not giving the agent a delete tool does.
 - Models follow the hierarchy *most* of the time. Anything that must hold *every* time goes into code.
 
@@ -227,7 +228,7 @@ flowchart TB
   O --> V[Reviewer agent<br/>no tools, checks output]
 ```
 
-Use it when sub-tasks need **different permissions** or **different instructions** that conflict in one prompt, or when you want an independent reviewer. Avoid it when one agent with good tools would do: every extra agent multiplies cost, latency and failure modes, and debugging gets harder. A sub-agent is **not** a security boundary unless it runs with its own credentials and tool set. Chapter 11 studies a real-world-style orchestrator with project isolation.
+Use it when sub-tasks need **different permissions** or **different instructions** that conflict in one prompt, or when you want an independent reviewer. Avoid it when one agent with good tools would do: every extra agent multiplies cost, latency and failure modes, and debugging gets harder. A sub-agent is **not** a security boundary unless it runs with its own credentials and tool set. Chapter 11 studies a multi-tenant supervisor design with tenant isolation.
 
 ## MCP — the Model Context Protocol
 
@@ -393,7 +394,7 @@ Now bob (PRJ-B) asks the same agent: *"Show me PRJ-A-SWR-006."* The server retur
 
 **Expected result:** correct answers with IDs, refusals for the other project, a write that only happens after confirmation, and a trace file you can show.
 
-**Apply at your company:** list the 3-5 internal systems your teams ask about most. For one of them, write the *tool list* (names, descriptions, read/write, which identity) for an MCP server — on paper, no data leaves the company.
+**Apply it in a real organisation:** list the 3-5 internal systems your teams ask about most. For one of them, write the *tool list* (names, descriptions, read/write, which identity) for an MCP server — on paper, no data leaves the organisation.
 
 ## Wider view
 
@@ -435,12 +436,12 @@ Build the loop with the `FakeLLM` first: script the model's replies and watch yo
 
 | Topic | Track file | Section |
 |---|---|---|
-| LLM vs chatbot vs agent; system prompts | `tracks/track-03-ai-agent-engineering.md` | §5, §6 |
-| Function calling and the loop | `tracks/track-03-ai-agent-engineering.md` | §7, §8 |
-| Errors, retries, recovery | `tracks/track-03-ai-agent-engineering.md` | §13 |
-| Context and memory | `tracks/track-03-ai-agent-engineering.md` | §10, §11 |
-| Multi-agent architectures | `tracks/track-03-ai-agent-engineering.md` | §15 |
-| MCP protocol and integration | `tracks/track-03-ai-agent-engineering.md` | §16 |
-| Agent security and sandboxing | `tracks/track-03-ai-agent-engineering.md` | §17 |
-| Hermes skills, MCP config in profiles | `tracks/track-04-hermes-and-open-webui.md` | §4, §7 |
+| LLM vs chatbot vs agent; system prompts | `tracks/track-03-ai-agent-engineering.md` | Section 5, Section 6 |
+| Function calling and the loop | `tracks/track-03-ai-agent-engineering.md` | Section 7, Section 8 |
+| Errors, retries, recovery | `tracks/track-03-ai-agent-engineering.md` | Section 13 |
+| Context and memory | `tracks/track-03-ai-agent-engineering.md` | Section 10, Section 11 |
+| Multi-agent architectures | `tracks/track-03-ai-agent-engineering.md` | Section 15 |
+| MCP protocol and integration | `tracks/track-03-ai-agent-engineering.md` | Section 16 |
+| Agent security and sandboxing | `tracks/track-03-ai-agent-engineering.md` | Section 17 |
+| Hermes skills, MCP config in profiles | `tracks/track-04-hermes-and-open-webui.md` | Section 4, Section 7 |
 | Tool broker and identity for agents | `tracks/track-07-production-ai-enterprise-architecture.md` | Part 8.5, Part 10.3 |

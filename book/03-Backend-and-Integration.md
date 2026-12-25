@@ -37,6 +37,7 @@ flowchart LR
 The model never touches a database or an external system directly. It asks for a **tool call**; your code executes it with your rules (Chapter 4). So the quality of the AI system is bounded by the quality of these APIs: if `get_coverage` returns wrong numbers, the best model in the world will explain wrong numbers fluently.
 
 Three principles drive everything below:
+
 1. **Contracts first.** Typed inputs and outputs. They become tool schemas for the model.
 2. **Access control in the data path.** Filter in the query, by the identity of the person the work is done for.
 3. **Assume every external call fails sometimes.** Timeouts, retries, idempotency, pagination, rate limits.
@@ -87,6 +88,7 @@ sequenceDiagram
 ```
 
 Points that trip people up:
+
 - **Dependencies run before your handler.** Authentication as a dependency means no handler can forget it.
 - **Validation is free and strict.** A body with `req_id: "X"` never reaches your code; the client gets a 422 listing the broken field. Agents can often fix their own call from that message.
 - **`response_model` filters output.** Fields not in the response model are not returned, which prevents accidental leaks of internal columns.
@@ -160,6 +162,7 @@ WHERE r.project IN (?, ?)            -- allowed projects of the caller
 A model answering this from retrieved text chunks will be wrong or incomplete; a tool that runs this query is exact. This is the most common design mistake in enterprise assistants: **using RAG for questions that are really structured queries.** Rule of thumb: counts, lists, "which ones", "how many", "is X linked to Y" → a typed tool over structured data. Explanations, rationale, "what does the spec say about" → retrieval (Chapter 5).
 
 Data basics you need at Build level:
+
 - **Joins and aggregation** (`GROUP BY`, `COUNT`, `NOT EXISTS` for "requirements without tests").
 - **Indexes** on columns you filter and join by (`project`, `req_id`). Without them, a coverage query over 100,000 links scans everything.
 - **Transactions.** A write that touches two tables (create a draft and an audit row) commits both or neither.
@@ -197,7 +200,7 @@ Two patterns:
 
 The labs use the first pattern with a trusted `X-User` header, which is acceptable only inside a closed lab network. Chapter 8 replaces it with verified tokens. Whichever pattern you use, the rule from Lab 03 holds: **authorization is enforced by code in the data path, never by instructions in a prompt.** "Only show PRJ-A data" in a system prompt is a request to the model, not a control.
 
-> **Lab harness (Hermes):** Agent harnesses that expose an OpenAI-compatible API often receive all users' requests under one API key from the chat front end. Unless the front end forwards user information and the harness passes it into tool calls, every tool call looks like the same caller. Check what your front end forwards (some can add user headers) and what the harness passes to tools and MCP servers before you rely on per-user filtering [VERIFY for your versions]. Track 4 §12 calls this the multi-user identity problem.
+> **Lab harness (Hermes):** Agent harnesses that expose an OpenAI-compatible API often receive all users' requests under one API key from the chat front end. Unless the front end forwards user information and the harness passes it into tool calls, every tool call looks like the same caller. Check what your front end forwards (some can add user headers) and what the harness passes to tools and MCP servers before you rely on per-user filtering [VERIFY for your versions]. Track 4 Section 12 calls this the multi-user identity problem.
 
 ### 3.7 Connecting to enterprise systems
 
@@ -304,6 +307,7 @@ LLM calls take seconds; agent runs can take minutes. Do not hold an HTTP request
 ### 3.9 Logging and the audit trail
 
 Log for two different readers:
+
 - **Operations logs** (debugging): request id, route, status, latency, upstream errors. Structured (JSON), no secrets, no full document contents.
 - **Audit trail** (accountability): who did what to which record, when, with which outcome. Append-only, retained per policy. In `tracehub`, every test-draft creation and every denied access writes an audit entry.
 
@@ -343,7 +347,7 @@ The model's job is then small and safe: turn a correct `ImpactReport` into a cle
 - Find the planted defects with SQL first (4 untested requirements, a dangling link, a failing ASIL C test).
 - Build the typed FastAPI service: requirements, tests, coverage, issues, test drafts; identity via `X-User`; project filtering inside every SQL query; 404 for foreign IDs; audit log for writes and denials.
 - Run the offline tests (`tests/test_tracehub.py`) and explore `/docs`.
-- **Apply at your company:** read the API docs of one real engineering system (tracker, requirements tool, test management) and write the 3-5 endpoint contract your assistant would need, plus the identity decision (service account vs user token).
+- **Apply it in a real organisation:** read the API docs of one real engineering system (tracker, requirements tool, test management) and write the 3-5 endpoint contract your assistant would need, plus the identity decision (service account vs user token).
 
 Expected result: all tests pass; `alice` cannot reach PRJ-B data through any endpoint.
 
@@ -355,7 +359,7 @@ Expected result: all tests pass; `alice` cannot reach PRJ-B data through any end
 - **ORMs and migrations** (SQLAlchemy, Alembic) map tables to classes and version schema changes. Use them in larger services; understand the SQL they generate.
 - **Caching** (in-process, Redis) for slow, read-heavy enterprise APIs; mind staleness and per-user permissions in cache keys.
 - **Frontend (TypeScript/React)** matters for FDEs who build custom UIs. Many AI projects avoid it by using an existing chat front end (Chapter 7).
-- **OAuth 2.0 / OpenID Connect in depth** (authorization code flow, PKCE, client credentials, token exchange) is in Chapter 8 and Track 10 §10.4-10.6.
+- **OAuth 2.0 / OpenID Connect in depth** (authorization code flow, PKCE, client credentials, token exchange) is in Chapter 8 and Track 10 Section 10.4-10.6.
 
 ## Common mistakes
 
@@ -388,14 +392,14 @@ If you have not built web services before, do Lab 03 slowly and read the FastAPI
 
 | Topic | Track file | Section |
 |---|---|---|
-| HTTP, REST design, FastAPI CRUD slice | `tracks/track-10-software-engineering-and-integration.md` | §7.2-7.4 |
-| FastAPI lifecycle, `def` vs `async def`, dependency injection | `tracks/track-10-software-engineering-and-integration.md` | §7.5-7.7 |
-| Auth basics | `tracks/track-10-software-engineering-and-integration.md` | §7.8 |
-| Background jobs, webhooks | `tracks/track-10-software-engineering-and-integration.md` | §7.10-7.11 |
-| Relational model, SQL, indexes, transactions | `tracks/track-10-software-engineering-and-integration.md` | §8.2-8.6 |
-| SQLAlchemy, migrations (Wider view) | `tracks/track-10-software-engineering-and-integration.md` | §8.7-8.9 |
-| Integration patterns, adapters | `tracks/track-10-software-engineering-and-integration.md` | §10.2-10.3 |
-| OAuth2/OIDC, SSO, RBAC, service accounts | `tracks/track-10-software-engineering-and-integration.md` | §10.4-10.7 |
-| Jira/Confluence/Git integration, retries, idempotency, integration tests | `tracks/track-10-software-engineering-and-integration.md` | §10.8-10.11 |
-| Secure API checklist, secrets, permission boundaries, audit logging | `tracks/track-10-software-engineering-and-integration.md` | §11.3, §11.5, §11.7-11.8 |
-| Multi-user identity in the lab harness | `tracks/track-04-hermes-and-open-webui.md` | §12 |
+| HTTP, REST design, FastAPI CRUD slice | `tracks/track-10-software-engineering-and-integration.md` | Section 7.2-7.4 |
+| FastAPI lifecycle, `def` vs `async def`, dependency injection | `tracks/track-10-software-engineering-and-integration.md` | Section 7.5-7.7 |
+| Auth basics | `tracks/track-10-software-engineering-and-integration.md` | Section 7.8 |
+| Background jobs, webhooks | `tracks/track-10-software-engineering-and-integration.md` | Section 7.10-7.11 |
+| Relational model, SQL, indexes, transactions | `tracks/track-10-software-engineering-and-integration.md` | Section 8.2-8.6 |
+| SQLAlchemy, migrations (Wider view) | `tracks/track-10-software-engineering-and-integration.md` | Section 8.7-8.9 |
+| Integration patterns, adapters | `tracks/track-10-software-engineering-and-integration.md` | Section 10.2-10.3 |
+| OAuth2/OIDC, SSO, RBAC, service accounts | `tracks/track-10-software-engineering-and-integration.md` | Section 10.4-10.7 |
+| Jira/Confluence/Git integration, retries, idempotency, integration tests | `tracks/track-10-software-engineering-and-integration.md` | Section 10.8-10.11 |
+| Secure API checklist, secrets, permission boundaries, audit logging | `tracks/track-10-software-engineering-and-integration.md` | Section 11.3, Section 11.5, Section 11.7-11.8 |
+| Multi-user identity in the lab harness | `tracks/track-04-hermes-and-open-webui.md` | Section 12 |

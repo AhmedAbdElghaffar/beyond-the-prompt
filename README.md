@@ -11,7 +11,7 @@ The website lets you pick your role and time track, shows how deep to go in each
 A time-boxed program (6, 8 or 12 weeks) for engineers who want to work, and pass interviews, as:
 
 - **AI Engineer (AIE)**
-- **AI Systems / Transformation Engineer (SYS)**, often the company's AI platform admin
+- **AI Systems / Transformation Engineer (SYS)**, often an organisation's AI platform admin
 - **Forward Deployed Engineer (FDE)**
 - **AI Product Owner / product leadership (PO)**
 
@@ -140,7 +140,7 @@ Every skill below is taught in a chapter and practised in a lab. Each group name
 - Create a new assistant for a team with its own data boundary.
 - Manage the risks of skills users can edit and of shared memory.
 - List the platform's maintenance jobs and how each can break things.
-- Apply operating lessons as patterns: cleanup jobs, mounts, backups, drift between copies.
+- Apply operating lessons as patterns: shared jobs that miss tenants, backups, logs as a data store, drift between copies.
 - Onboard a team with a checklist.
 - Say what a company needs before rolling out a chat assistant to everyone.
 
@@ -188,17 +188,17 @@ Every skill below is taught in a chapter and practised in a lab. Each group name
 - Design the operating model, including the platform admin role.
 - Build and present a 90-day AI transformation roadmap.
 
-### 11. Architecture case study: orchestrator (Ch 11, Lab 11)
-- Justify putting a central orchestrator in front of many agents, and name its costs.
-- Separate general agent roles from project context; tell roles apart from instances.
-- Choose an isolation level per project: pooled (logical) or dedicated.
-- Guarantee project isolation with context packs and signed run tokens.
+### 11. Architecture case study: multi-tenant supervisor (Ch 11, Lab 11)
+- Justify putting a supervisor agent in front of many specialist agents, and name its costs.
+- Separate generic agent definitions from tenant content; tell definitions apart from deployments.
+- Choose a tenancy model per tenant (pool, bridge or silo) from its data classification.
+- Enforce tenant isolation with a policy engine, scoped tokens and enforcement points.
 - Design the request flow end to end.
-- Design a knowledge hub, including approval for reuse across projects.
-- Onboard a project: data, steps, tests.
-- Design spikes before building, and keep a list of open questions.
+- Design retrieval with per-tenant indexes and a content-governance workflow.
+- Onboard a tenant: data, steps, tests.
+- Validate platform assumptions before building, and keep a list of open questions.
 - Analyse trade-offs and alternatives.
-- Prototype a run-token check.
+- Prototype a scoped-token check.
 
 ### 12. Interviews (Ch 12)
 - Recognize the seven interview formats and how a loop usually runs.

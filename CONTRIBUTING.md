@@ -27,11 +27,12 @@ Thank you for helping. Corrections, clearer explanations, lab fixes and new exam
 
 1. **Harness-general text, Hermes as lab.** Concepts are explained for AI harnesses and agent runtimes in general. **Hermes Agent** (Nous Research, open source) is the runtime used in the labs, introduced as "the lab harness". Its specifics stay in boxes titled `> Lab harness (Hermes):` and in the lab kit, with `[VERIFY yyyy-mm]` for version-specific facts.
 2. **Regulated engineering lens.** One box per chapter: `> Regulated engineering:` with what changes when outputs feed safety- or compliance-relevant work (traceability, verification evidence, human review, confidentiality between customers, audit, tool qualification). Keep the rest of the chapter generic.
-3. **Simulated + real ("mix both").** Each lab has a **Simulated** version (fictional company **Northwind Mobility**, synthetic data) and an **Apply at your company** variant (what to do with your own company's platform, with permission and without confidential data leaving it). Evidence labels when relevant: REAL, REAL-SANITIZED, SIMULATED, PLANNED.
+3. **Simulated + real ("mix both").** Each lab has a **Simulated** version (fictional company **Northwind Mobility**, synthetic data) and an **Apply it in a real organisation** variant (what to do with a real organisation's platform, with permission and without confidential data leaving it). Evidence labels when relevant: REAL, REAL-SANITIZED, SIMULATED, PLANNED.
 
 ## Weighting
 
 Each chapter has two content parts:
+
 - **Core** — needed by the roles marked "core" for this chapter; tied to interview and job expectations.
 - **Wider view** — shorter, lighter: flat knowledge so the reader can follow conversations (e.g. training internals, CUDA, Kubernetes, LoRA math). Aware level only.
 
@@ -53,7 +54,7 @@ The full matrix is Appendix A (role guide). A chapter's badges must match it; th
 
 ```
 # Chapter N — Title
-<role/hours/labs block from §5>
+<role/hours/labs block from Section 5>
 
 ## Why it matters for the roles      <- what each role is expected to do with this topic (short table AIE/SYS/FDE/PO)
 ## Core

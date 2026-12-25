@@ -2,9 +2,9 @@
 
 > **Fast-Track map (added 2026-12-20; see `book/`):**
 > - **Roles (see `book/Appendix-A-Role-Guide.md`):** SYS O (main track for the platform admin) · AIE U · FDE U · PO A
-> - **Must (book week 5, chapter 7):** §4 Verified Facts Sheet (4.1 Profiles, 4.2 Skills, 4.3 API server); §6 The Master Flow (6.1-6.4); §11 Capability Ownership Matrix; §12 The Multi-User Identity Problem (do Exercise 12.1).
-> - **Should:** §13 Security, Permissions & Sandboxing (week 6, chapter 8); §14 Debugging, Tracing & Logging Playbook; §8 Reference Code; §10 Deployment Reference.
-> - **Later (long-term depth):** §5 Syllabus Roadmap and §7 Subject Deep Dives (all 15 subjects); §15 Exercises, Assessments & Capstone; §2-3 identity verification and diagnostic; §9 pinned versions.
+> - **Must (book week 5, chapter 7):** Section 4 Verified Facts Sheet (4.1 Profiles, 4.2 Skills, 4.3 API server); Section 6 The Master Flow (6.1-6.4); Section 11 Capability Ownership Matrix; Section 12 The Multi-User Identity Problem (do Exercise 12.1).
+> - **Should:** Section 13 Security, Permissions & Sandboxing (week 6, chapter 8); Section 14 Debugging, Tracing & Logging Playbook; Section 8 Reference Code; Section 10 Deployment Reference.
+> - **Later (long-term depth):** Section 5 Syllabus Roadmap and Section 7 Subject Deep Dives (all 15 subjects); Section 15 Exercises, Assessments & Capstone; Section 2-3 identity verification and diagnostic; Section 9 pinned versions.
 
 ## Ultimate Reference Guide (AI Systems Engineering Program)
 
@@ -23,16 +23,16 @@
 | **[V]** | **Verified** against official docs/source pages during the 2026-12-06 research pass | Safe to rely on, but still check against *your installed version* |
 | **[K]** | **Knowledge-based** — from general engineering knowledge, *not* re-verified this session | Treat as a hypothesis; verify with the exercise listed next to it |
 | **[A]** | **Assumption / recommendation** — my engineering judgment, not a documented fact | Evaluate it, don't copy it |
-| **[?]** | **Unknown** — depends on your company's setup | Answer it by inspecting your system |
+| **[?]** | **Unknown** — depends on your platform's setup | Answer it by inspecting your system |
 
-> **Rule of this document:** Hermes Agent and Open WebUI change fast (Hermes docs show release numbers such as v0.12 and v0.20.5 in different pages [V]). Anything version-specific must be re-checked with `hermes --version`, `hermes --help`, and the official docs index (see §17).
+> **Rule of this document:** Hermes Agent and Open WebUI change fast (Hermes docs show release numbers such as v0.12 and v0.20.5 in different pages [V]). Anything version-specific must be re-checked with `hermes --version`, `hermes --help`, and the official docs index (see Section 17).
 
 ### 0.2 Reading order if you are short on time
 
-1. §1 (where this track sits) → §2 (which Hermes) → §3 (architecture) — **30 min**
-2. §6 (the one end-to-end flow) → §14 (debugging) — **the minimum to be useful at work**
-3. §5 + §7 subjects 1–15 in order, one per sitting — **the actual course**
-4. §15 (exercises/assessments) and §16 (progress record) — **keep updated**
+1. Section 1 (where this track sits) → Section 2 (which Hermes) → Section 3 (architecture) — **30 min**
+2. Section 6 (the one end-to-end flow) → Section 14 (debugging) — **the minimum to be useful at work**
+3. Section 5 + Section 7 subjects 1–15 in order, one per sitting — **the actual course**
+4. Section 15 (exercises/assessments) and Section 16 (progress record) — **keep updated**
 
 ---
 
@@ -47,10 +47,10 @@
 | 3 | AI Agent Engineering | **Strong dependency.** Generic agent loop, planning, memory, tool design. Track 4 = *how one specific implementation (Hermes) realizes it.* |
 | **4** | **Hermes & Open WebUI Engineering** | **This document.** Layers 1 and 3 in practice. |
 | 5 | Advanced RAG & Enterprise Knowledge | Open WebUI has built-in RAG; Track 5 teaches the underlying retrieval engineering and when to move RAG out of the UI. |
-| 6 | Model Specialization, Fine-Tuning, Evaluation | Evaluation methods reused to evaluate *profiles and skills* (§15). |
-| 7 | Production AI & Enterprise Architecture | Deep treatment of AuthN/Z, SSO, Docker, observability, CI/CD. Track 4 §12–§13 are the *Hermes/Open WebUI-specific slice*. |
+| 6 | Model Specialization, Fine-Tuning, Evaluation | Evaluation methods reused to evaluate *profiles and skills* (Section 15). |
+| 7 | Production AI & Enterprise Architecture | Deep treatment of AuthN/Z, SSO, Docker, observability, CI/CD. Track 4 Section 12–Section 13 are the *Hermes/Open WebUI-specific slice*. |
 | 8 | AI Harness & Desktop App | The custom desktop app must keep Open WebUI and Hermes **replaceable**. Track 4 defines the contracts (OpenAI-compatible API, ACP, MCP) the harness will integrate. |
-| 9 | Local AI Platform & Infrastructure | Replaces/augments hosted Claude with open-weight models behind a gateway. Track 4 §7.10 shows how Hermes points at *any* OpenAI-compatible endpoint. |
+| 9 | Local AI Platform & Infrastructure | Replaces/augments a hosted cloud LLM with open-weight models behind a gateway. Track 4 Section 7.10 shows how Hermes points at *any* OpenAI-compatible endpoint. |
 
 ### 1.2 The five-layer reference architecture and what Track 4 owns
 
@@ -68,7 +68,7 @@ flowchart TB
         HERMES["Hermes Agent runtime<br/>profiles · skills · tools · MCP · memory"]
     end
     subgraph L4["Layer 4 — Model Serving"]
-        CLAUDE["Hosted Claude (API only)"]
+        CLOUD["Hosted LLM (cloud provider, API only)"]
         LOCAL["Open-weight models: vLLM / Ollama / NIM (Tracks 2, 9)"]
     end
     subgraph L5["Layer 5 — Enterprise Data"]
@@ -78,10 +78,10 @@ flowchart TB
     DESK --> GW
     IDE --> GW
     GW --> HERMES
-    HERMES --> CLAUDE
+    HERMES --> CLOUD
     HERMES --> LOCAL
     HERMES --> DATA
-    OW -. "today: possibly direct (see §1.3)" .-> HERMES
+    OW -. "possibly direct (see Section 1.3)" .-> HERMES
 
     classDef t4 fill:#fff3cd,stroke:#b58900,stroke-width:2px;
     class OW,HERMES t4;
@@ -89,11 +89,11 @@ flowchart TB
 
 *Yellow = Track 4's primary subjects.*
 
-### 1.3 Honest status of **your** current setup [?]
+### 1.3 Honest status of **your** platform [?]
 
-The architecture above is the **target**. Today your company likely has Open WebUI talking **directly** to Hermes (no Layer 2 gateway). This matters for security (§13) and multi-user identity (§12). You will confirm this in the Diagnostic (§3).
+The architecture above is the **target**. A typical starting platform has the chat front end (e.g. Open WebUI) talking **directly** to the agent runtime (e.g. Hermes), with no Layer 2 gateway. This matters for security (Section 13) and multi-user identity (Section 12). You will confirm this in the Diagnostic (Section 3).
 
-> **Hosted vs. local (do not blur):** Claude is a **hosted** model — you call it over an API; its weights cannot be downloaded or run on company GPUs [V: project premise]. Open-weight models (e.g., Llama/Qwen/Mistral families — *licenses must be checked per model*) **can** run on company GPUs (Track 9). Hermes is provider-agnostic [V], so this swap is a *configuration* change in Layer 3→4, not a rewrite.
+> **Hosted vs. local (do not blur):** A hosted cloud LLM is a **hosted** model — you call it over an API; its weights cannot be downloaded or run on own GPUs [V: premise]. Open-weight models (e.g., Llama/Qwen/Mistral families — *licenses must be checked per model*) **can** run on own GPUs (Track 9). Hermes is provider-agnostic [V], so this swap is a *configuration* change in Layer 3→4, not a rewrite.
 
 ### 1.4 Automotive ↔ AI-agent analogy table (your mental bridge)
 
@@ -105,7 +105,7 @@ The architecture above is the **target**. Today your company likely has Open Web
 | Interface contract (ara::com service interface, SWC port) | **MCP server** tool schema | MCP schemas are advisory to an LLM, not compile-time enforced |
 | ComStack (PDU routing, signals) | **Gateway / API server** | Probabilistic payloads, streaming |
 | OS-Application memory protection (MPU) | **Sandbox / terminal backend / permissions** | Prompt injection can bypass *intent*, not just memory |
-| DLT/trace logs, TRACE32 | **Logs, session DB, tracing** (§14) | Must trace *reasoning + tool calls*, not only signals |
+| DLT/trace logs, TRACE32 | **Logs, session DB, tracing** (Section 14) | Must trace *reasoning + tool calls*, not only signals |
 | Software release + variant management | **Profile distributions (git + manifest)** | Release must include prompts/skills as *versioned artifacts* |
 | Functional-safety requirement traceability | **Evals + audit logs** (Track 6/7) | LLM behavior can't be proven by static analysis alone |
 
@@ -113,7 +113,7 @@ The architecture above is the **target**. Today your company likely has Open Web
 
 ## 2. Which "Hermes"? (Project Identity Verification)
 
-> **Instruction from you:** *First verify which exact Hermes project/version the company uses. Do not confuse similarly named projects.*
+> **Instruction from you:** *If your platform uses Hermes, first verify which exact Hermes project/version is in use. Do not confuse similarly named projects.*
 
 ### 2.1 Disambiguation
 
@@ -131,7 +131,7 @@ hermes --version                      # exact version → drives every "version-
 hermes --help                         # lists subcommands; docs say the CLI itself is a verification target [V]
 hermes profile list                   # confirms profiles are a first-class concept
 ls ~/.hermes/                         # base home layout
-ls ~/.hermes/profiles/<name>/         # expect config/SOUL/.env/skills/... (see §4)
+ls ~/.hermes/profiles/<name>/         # expect config/SOUL/.env/skills/... (see Section 4)
 echo "$HERMES_HOME"                   # when a profile is active, docs say resolve home from this var [V]
 ```
 
@@ -144,7 +144,7 @@ flowchart TD
     B -- Yes --> D{"hermes profile list works<br/>and ~/.hermes/profiles exists?"}
     D -- No --> E["Possibly old/forked version.<br/>Compare against docs for that version; check git tag"]
     D -- Yes --> F["Hermes Agent (Nous Research) confirmed.<br/>Record version → check docs + GitHub release notes for that version"]
-    F --> G["Next: how is Open WebUI connected? (§3.3 Diagnostic Q3)"]
+    F --> G["Next: how is Open WebUI connected? (Section 3.3 Diagnostic Q3)"]
 ```
 
 ### 2.3 Record your facts here (fill in — this is your single source of truth)
@@ -152,12 +152,12 @@ flowchart TD
 ```yaml
 # FILL IN after running the commands above
 hermes_version: "?"
-hermes_install_method: "?"        # pip / git clone / docker / company fork?
+hermes_install_method: "?"        # pip / git clone / docker / internal fork?
 hermes_is_company_fork: "?"       # if yes: where is the repo, what diverges from upstream?
 open_webui_version: "?"           # Admin Settings → About
 open_webui_deployment: "?"        # docker / pip / k8s
-connection_path: "?"              # see §6.2 (API server / ACP / Pipelines / custom)
-models_used: ["claude-?"]         # which Claude model IDs are configured
+connection_path: "?"              # see Section 6.2 (API server / ACP / Pipelines / custom)
+models_used: ["?"]                # which model IDs are configured
 profiles_in_use: ["?"]
 ```
 
@@ -183,8 +183,8 @@ Answer these in the Track 4 chat **one at a time** (the instructor asks one per 
 
 1. What exactly have you built so far (profile names, skill names, purpose)?
 2. How do you test a skill today — and how do you know it was *loaded* and *followed*?
-3. **How does Open WebUI reach Hermes in your company?** (API server on port 8642? ACP? Pipelines? custom bridge?)
-4. Which Claude model ID(s) and which provider access (direct Anthropic API / cloud provider / gateway)?
+3. **How does the chat front end reach the agent runtime on your platform?** (Hermes API server? ACP? Pipelines? custom bridge?)
+4. Which model ID(s) and which provider access (direct provider API / cloud marketplace / gateway)?
 5. How many users, and is Hermes shared by all of them or one instance per user?
 6. Where do API keys live, and who has shell access to that host?
 
@@ -212,7 +212,7 @@ By the end you can: (a) draw and defend the architecture; (b) trace one request 
 ### 4.2 Skills
 
 - Skills are **on-demand knowledge documents** with **progressive disclosure** (agent first sees a list, then loads a skill's full content when needed) [V].
-- Stored as `skills/<category>/<name>/SKILL.md` (e.g., `skills/research/arxiv/SKILL.md`) with YAML front-matter (fields seen in bundled skills include name/description/tags/related skills/homepage) [V — exact schema: verify in your version, §7.5].
+- Stored as `skills/<category>/<name>/SKILL.md` (e.g., `skills/research/arxiv/SKILL.md`) with YAML front-matter (fields seen in bundled skills include name/description/tags/related skills/homepage) [V — exact schema: verify in your version, Section 7.5].
 - Source-code responsibilities seen in the project's docs: a *skills tool* (list/view = progressive disclosure), *skill commands* (resolve skills into **slash commands**, **stacked invocations**, **session preload**), *skills sync* (bundled content → profiles; user-edited content survives updates), *skills hub* (browse/inspect/install/update), *skills guard* (security scanning of installed skills) [V — via third-party code-map of the repo].
 - **Bundled vs installed skills have different update owners** [V].
 - A **Curator** feature does background maintenance of **agent-created skills** (usage tracking, staleness, archival, LLM review) [V].
@@ -235,11 +235,11 @@ By the end you can: (a) draw and defend the architecture; (b) trace one request 
 
 Provider-agnostic with mid-workflow model switching and credential pools; MCP servers, custom tools, plugins, webhook triggers; built-in **cron** with delivery to platforms; **gateway** for messaging platforms (Telegram/Discord/Slack…); **egress credential-injection proxy** page; **bot mode** (profiles as named bots); **git worktrees** for parallel agents; native **desktop app**; docs published in LLM-friendly form (`/docs/llms.txt`, `/docs/llms-full.txt`).
 
-### 4.5 Open WebUI facts [K] (not re-verified except where marked [V] in §4.3)
+### 4.5 Open WebUI facts [K] (not re-verified except where marked [V] in Section 4.3)
 
 - Self-hosted chat UI; web frontend (SvelteKit) + Python **FastAPI** backend [K]; relational DB (SQLite default, Postgres for production), optional Redis for websocket/session scaling [K]; built-in RAG with a pluggable vector DB [K]; multi-user with roles/groups, OAuth/OIDC/LDAP login [K].
 - Connects to **Ollama** and **OpenAI-compatible** endpoints [K].
-- Extension mechanisms: **Functions** (Pipes = custom "models", Filters = pre/post-processing, Actions = UI buttons), **Tools** (Python functions the model can call), **Pipelines** (separate service speaking OpenAI-compatible API), **MCP** support (native in newer versions and/or via an `mcpo` OpenAPI proxy) [K — **verify for your version in Subject 8 (§7.8)**].
+- Extension mechanisms: **Functions** (Pipes = custom "models", Filters = pre/post-processing, Actions = UI buttons), **Tools** (Python functions the model can call), **Pipelines** (separate service speaking OpenAI-compatible API), **MCP** support (native in newer versions and/or via an `mcpo` OpenAPI proxy) [K — **verify for your version in Subject 8 (Section 7.8)**].
 - Key env vars (names from memory — verify): `WEBUI_SECRET_KEY`, `DATABASE_URL`, `OPENAI_API_BASE_URL(S)`, `OPENAI_API_KEY(S)`, `ENABLE_SIGNUP`, `ENABLE_OAUTH_SIGNUP` [K].
 
 ---
@@ -259,16 +259,16 @@ Methodology for **every** subject (from the Project instructions): **Fundamental
 | 7 | Tools & tool execution | L3 | 2, Track 3 | 1–2 | explain tool schema → call → result → next turn |
 | 8 | MCP servers & integrations | L3↔L5 | 7 | 2 | build + connect an MCP server safely |
 | 9 | Agent memory & context management | L3 | 2, Track 1 context | 1–2 | separate memory types; predict context growth |
-| 10 | Model-provider configuration | L3↔L4 | 3 | 1 | switch Claude ↔ local endpoint with a config change |
+| 10 | Model-provider configuration | L3↔L4 | 3 | 1 | switch hosted ↔ local endpoint with a config change |
 | 11 | Agent execution lifecycle | L3 | 2–10 | 1 | annotate a full session timeline |
 | 12 | Debugging, tracing, logging | cross | 11 | 1–2 | root-cause 3 seeded faults from logs |
 | 13 | Permissions, security, sandboxing | cross | 7, 8 | 2 | threat-model the deployment |
 | 14 | Extending & customizing | L1/L3 | all | 2 | write a Pipe/Filter, plugin, or custom tool |
 | 15 | Production deployment | cross | all (+Track 7) | 2 | produce a deployment design with trade-offs |
 
-**Integrated capstone (after Subject 15):** "Profile-as-a-release" project — see §15.4.
+**Integrated capstone (after Subject 15):** "Profile-as-a-release" project — see Section 15.4.
 
-**Suggested session-limit strategy:** one subject per chat turn-sequence; at the end of each, ask the instructor for the *progress handoff* (§16) and paste it into your Project notes.
+**Suggested session-limit strategy:** one subject per chat turn-sequence; at the end of each, ask the instructor for the *progress handoff* (Section 16) and paste it into your Project notes.
 
 ---
 
@@ -316,9 +316,9 @@ flowchart LR
 | **A. Hermes API server** | Open WebUI → OpenAI-compatible connection → `http://host:8642/v1` | **[V] documented** | Most likely your setup. Tools run **inside Hermes**; Open WebUI shows inline tool indicators. |
 | **B. Open Terminal + ACP** | Open WebUI "Open Terminal" → `hermes acp` | **[V] documented** | Agent works in a chosen terminal workspace; separate from path A. |
 | **C. Open WebUI Pipelines / Pipe Function** | A Python Pipe forwards to Hermes (or to the LLM and adds logic) | **[K]** | Gives you a code hook in L1 (e.g., identity injection). |
-| **D. Custom gateway (L2)** | FastAPI in front of Hermes, adds SSO/RBAC/audit | **[A] target architecture** | Needed for multi-user safety (§12). |
+| **D. Custom gateway (L2)** | FastAPI in front of Hermes, adds SSO/RBAC/audit | **[A] target architecture** | Needed for multi-user safety (Section 12). |
 
-> **Critical distinction (A):** In path A Open WebUI believes it is talking to a *model*. **Hermes**, not the LLM and not Open WebUI, executes the tools. Open WebUI's own Tools/Functions/RAG are a **second, separate** capability layer — mixing both on the same chat causes duplicated or conflicting behavior (§11).
+> **Critical distinction (A):** In path A Open WebUI believes it is talking to a *model*. **Hermes**, not the LLM and not Open WebUI, executes the tools. Open WebUI's own Tools/Functions/RAG are a **second, separate** capability layer — mixing both on the same chat causes duplicated or conflicting behavior (Section 11).
 
 ### 6.3 Sequence: normal chat turn with one tool call (path A)
 
@@ -330,7 +330,7 @@ sequenceDiagram
     participant HA as Hermes API server (L3)
     participant LP as Hermes agent loop (L3)
     participant SK as Skills index (L3)
-    participant LLM as Claude (hosted, L4)
+    participant LLM as Hosted LLM (L4)
     participant TL as Tool / MCP server (L3/L5)
 
     User->>OW: types message, presses Enter
@@ -358,6 +358,7 @@ sequenceDiagram
 ```
 
 **Read the diagram as 4 facts:**
+
 1. The **LLM never executes anything** — it emits structured *requests*; the runtime executes [K, universal].
 2. **Each iteration re-sends the growing context** (cost + latency grow with loop count) [K].
 3. **Skills are pulled on demand** (progressive disclosure), not all pasted into the prompt [V].
@@ -419,7 +420,7 @@ flowchart LR
 
 **Company application:** Open WebUI is your *employee interface for browsers*. The future desktop app (Track 8) is a **sibling** at L1 — both should speak the same OpenAI-compatible/ACP/MCP contracts to L2/L3.
 
-**Trade-offs:** fast time-to-value vs. limited control of agent UX; its own RAG/tools overlap with Hermes → decide the **single owner** of each capability (§11).
+**Trade-offs:** fast time-to-value vs. limited control of agent UX; its own RAG/tools overlap with Hermes → decide the **single owner** of each capability (Section 11).
 
 **Exercise 1.1:** Run Open WebUI locally (Docker) and map every file/folder in its data volume to a box in the diagram. **Exercise 1.2:** Create two users, two roles; show which models each can see.
 
@@ -464,15 +465,16 @@ flowchart TB
 ```
 
 **Key engineering ideas:**
+
 - **One runtime, many front-ends** → the same agent behavior from CLI, API, Slack, desktop [V: multiple surfaces documented].
 - **State is on disk per profile** (`state.db`, memory files, sessions) [V]; therefore *profile = deployment unit*.
 - **Iteration caps exist** in the runtime (docs mention multiple cap paths) [V] → long tasks may stop for runtime reasons, not "model decided".
 
-**Exercise 2.1:** Clone the source (`git clone` upstream repo) and write a one-page *code map*: entry points, loop file, tool registry, skills tool, provider layer, API server file. **Exercise 2.2:** Draw the loop as pseudocode (compare with §8.1).
+**Exercise 2.1:** Clone the source (`git clone` upstream repo) and write a one-page *code map*: entry points, loop file, tool registry, skills tool, provider layer, API server file. **Exercise 2.2:** Draw the loop as pseudocode (compare with Section 8.1).
 
 **Assessment:** State the 5 inputs to every LLM call in the loop. *(System/persona, rules, skill index, memory/context, conversation + tool results.)*
 
-**Verify:** upstream repo tree; docs "architecture"/"developer guide" pages from `llms.txt` (§17).
+**Verify:** upstream repo tree; docs "architecture"/"developer guide" pages from `llms.txt` (Section 17).
 
 ---
 
@@ -501,9 +503,9 @@ curl -N http://127.0.0.1:8642/v1/chat/completions \
   -d '{"model":"hermes-agent","stream":true,"messages":[{"role":"user","content":"Hello"}]}'
 ```
 
-**Docker networking trap [V]:** from inside the Open WebUI container, `localhost` is the container itself → use `host.docker.internal:8642` with `--add-host=host.docker.internal:host-gateway`; Hermes binds `127.0.0.1` by default so a container on a *different host* cannot reach it until you change `API_SERVER_HOST` — **and then must set a strong `API_SERVER_KEY`** (§13).
+**Docker networking trap [V]:** from inside the Open WebUI container, `localhost` is the container itself → use `host.docker.internal:8642` with `--add-host=host.docker.internal:host-gateway`; Hermes binds `127.0.0.1` by default so a container on a *different host* cannot reach it until you change `API_SERVER_HOST` — **and then must set a strong `API_SERVER_KEY`** (Section 13).
 
-**Provider side:** Open WebUI can *also* connect straight to OpenAI-compatible LLM endpoints (vLLM, Ollama…) [K]. Those connections give you a **plain chat model without an agent**. Keep them clearly named in the model list so users know "Claude (chat)" vs "Hermes (agent)".
+**Provider side:** Open WebUI can *also* connect straight to OpenAI-compatible LLM endpoints (vLLM, Ollama…) [K]. Those connections give you a **plain chat model without an agent**. Keep them clearly named in the model list so users know "Hosted LLM (chat)" vs "Hermes (agent)".
 
 **Exercise 3.1:** Run both curl tests; capture raw SSE; identify the role/delta fields. **Exercise 3.2:** Put a logging proxy (e.g., `mitmproxy` or a 30-line FastAPI) between Open WebUI and Hermes and record one full request.
 
@@ -610,6 +612,7 @@ Table first, then a 3-line summary. No code rewrite unless asked.
 ```
 
 **What makes a skill good (engineering view):**
+
 1. **Description = trigger spec.** The model sees the *name+description* first (the "index"); the body loads only if it matches. Write the description like a requirements statement: *when to use / when NOT to use.*
 2. **Deterministic steps, bounded output format.** Testable.
 3. **Explicit "never" list** and escalation rule ("ask if missing X").
@@ -641,7 +644,7 @@ flowchart LR
 
 **Three ways a skill enters context [V from repo docs]:** (1) model pulls it via the skills tool (progressive disclosure), (2) user invokes it by a **slash command** (stackable), (3) **session preload**.
 
-**"Execution" clarified:** A skill is **text**. It has no runtime. "Executing a skill" = the LLM reads it and calls **tools** accordingly. Therefore *reliability depends on the model + prompt, not on a compiler.* A skill can reference scripts, but the **terminal/file tools** run them — under the sandbox/permission policy (§13).
+**"Execution" clarified:** A skill is **text**. It has no runtime. "Executing a skill" = the LLM reads it and calls **tools** accordingly. Therefore *reliability depends on the model + prompt, not on a compiler.* A skill can reference scripts, but the **terminal/file tools** run them — under the sandbox/permission policy (Section 13).
 
 **Update ownership [V]:** bundled skills (upstream-owned) vs installed (hub) vs your own. User edits to bundled content are preserved across updates by the sync mechanism. **Policy [A]:** never edit bundled skills in place; copy → rename → own it.
 
@@ -658,6 +661,7 @@ flowchart LR
 **Goal:** Master the tool-call round trip.
 
 **Mechanics [K, universal across LLM APIs]:**
+
 1. Runtime sends **tool schemas** (name, description, JSON-Schema parameters) with the prompt.
 2. Model replies with a **structured tool-call** (name + JSON args) instead of text.
 3. Runtime **validates + authorizes + executes**, captures output (truncate!), appends a **tool-result message**.
@@ -691,7 +695,7 @@ sequenceDiagram
 
 **Design rules for tools [A]:** narrow purpose; strict JSON schema; descriptive names; idempotent when possible; clear error messages *to the model*; bounded output; side-effect tools require approval.
 
-**Exercise 7.1:** Using §8.1, implement a toy loop with two tools (`read_file`, `run_cmd`) and observe a multi-step task. **Exercise 7.2:** Disable the terminal toolset in a profile; confirm the agent now fails gracefully.
+**Exercise 7.1:** Using Section 8.1, implement a toy loop with two tools (`read_file`, `run_cmd`) and observe a multi-step task. **Exercise 7.2:** Disable the terminal toolset in a profile; confirm the agent now fails gracefully.
 
 **Assessment:** If a tool returns 2 MB of text, what breaks and where do you fix it? *(Context window/cost → truncate in the tool wrapper.)*
 
@@ -713,12 +717,12 @@ flowchart LR
     S3 --> V[("Vector DB")]
 ```
 
-**In Hermes:** MCP servers are configured per profile (`mcp.json` appears in documented profile layout [V]); Hermes *also* can act with MCP in other roles — verify in docs (§17) before assuming.
-**In Open WebUI:** has its own tool/MCP integration [K]; **do not register the same MCP server in both layers** for the same chat (duplicate tools, double audit) — pick one owner (§11).
+**In Hermes:** MCP servers are configured per profile (`mcp.json` appears in documented profile layout [V]); Hermes *also* can act with MCP in other roles — verify in docs (Section 17) before assuming.
+**In Open WebUI:** has its own tool/MCP integration [K]; **do not register the same MCP server in both layers** for the same chat (duplicate tools, double audit) — pick one owner (Section 11).
 
-**Security [A, important]:** an MCP server is *code you run with the agent's authority*. Review it like a third-party dependency; pin versions; least-privilege tokens; never give an MCP server broader Jira rights than the *requesting user* has (identity propagation, §12).
+**Security [A, important]:** an MCP server is *code you run with the agent's authority*. Review it like a third-party dependency; pin versions; least-privilege tokens; never give an MCP server broader Jira rights than the *requesting user* has (identity propagation, Section 12).
 
-**Exercise 8.1:** Build the minimal MCP server in §8.4 (e.g., `requirements_lint` tool), connect it to a test profile, call it from chat. **Exercise 8.2:** Add a *read-only* Jira MCP with a scoped token; show that a write attempt is refused by the token, not just by the prompt.
+**Exercise 8.1:** Build the minimal MCP server in Section 8.4 (e.g., `requirements_lint` tool), connect it to a test profile, call it from chat. **Exercise 8.2:** Add a *read-only* Jira MCP with a scoped token; show that a write attempt is refused by the token, not just by the prompt.
 
 **Assessment:** Why is "the prompt says don't write to Jira" insufficient? *(Prompt injection / model error; enforce with credentials/permissions.)*
 
@@ -756,14 +760,14 @@ cost_per_task  ≈ Σ over loop iterations of tokens_per_call   (it GROWS superl
 
 **Goal:** Swap models without touching skills; understand capability differences.
 
-**Facts [V]:** Hermes is provider-agnostic; works with Nous Portal, OpenRouter, OpenAI, **or any (OpenAI-compatible) endpoint**; supports mid-workflow model switching and **credential pools** that rotate across keys. Provider selection includes Anthropic [V via third-party tutorial screenshot description — verify in your `hermes setup`].
+**Facts [V]:** Hermes is provider-agnostic; works with Nous Portal, OpenRouter, OpenAI, **or any (OpenAI-compatible) endpoint**; supports mid-workflow model switching and **credential pools** that rotate across keys. Provider selection includes the major hosted vendors [verify in your `hermes setup`].
 
 **Configuration pattern (field names illustrative — verify in `config.yaml` docs):**
 
 ```yaml
 model:
-  provider: anthropic            # or: openrouter | openai | custom OpenAI-compatible
-  default: <claude-model-id>     # use an exact ID from Anthropic's docs; models change often
+  provider: <hosted-provider>    # or: openrouter | openai | custom OpenAI-compatible
+  default: <model-id>            # use an exact ID from the provider's API docs; models change often
 # Local open-weight later (Track 9):
 # model:
 #   provider: custom
@@ -771,18 +775,18 @@ model:
 #   default: <served-model-name>
 ```
 
-**What the *LLM* must provide for agents to work [K]:** reliable **tool/function calling**, long enough context, instruction-following. Small local models often fail here → **an agent profile that works on Claude may degrade badly on a weak open model.** Re-run your skill tests (Track 6 eval) after every model swap.
+**What the *LLM* must provide for agents to work [K]:** reliable **tool/function calling**, long enough context, instruction-following. Small local models often fail here → **an agent profile that works on a strong hosted model may degrade badly on a weak open model.** Re-run your skill tests (Track 6 eval) after every model swap.
 
 **Cost/latency/privacy matrix [A]:**
 
 | Option | Quality | Latency | Cost | Data leaves company? |
 |---|---|---|---|---|
-| Hosted Claude (API) | high | network | per-token | **yes** (contract/DPA matters) |
+| Hosted cloud LLM (API) | high | network | per-token | **yes** (contract/DPA matters) |
 | Gateway (L2) → hosted | high | +hop | per-token + infra | controlled/audited |
 | Local open-weight (vLLM) | model-dependent | LAN | GPU capex/opex | **no** |
 | Hybrid router | tunable | tunable | tunable | policy-based |
 
-**Exercise 10.1:** Point a test profile at a *local Ollama* model through its OpenAI-compatible endpoint; run your skill suite; record pass-rate delta vs Claude. *(Needs a machine that can run a small model; hardware sizing is Track 9.)*
+**Exercise 10.1:** Point a test profile at a *local Ollama* model through its OpenAI-compatible endpoint; run your skill suite; record pass-rate delta vs the hosted model. *(Needs a machine that can run a small model; hardware sizing is Track 9.)*
 
 **Assessment:** List what can break when swapping providers other than "answer quality". *(tool-call format, streaming fields, reasoning fields, context limit, rate limits, auth.)*
 
@@ -821,9 +825,9 @@ stateDiagram-v2
 
 ---
 
-### 7.12 Subject 12 — Debugging, Tracing, Logging  *(cross-layer)*  → see full playbook in §14
+### 7.12 Subject 12 — Debugging, Tracing, Logging  *(cross-layer)*  → see full playbook in Section 14
 
-### 7.13 Subject 13 — Permissions, Security, Sandboxing  *(cross-layer)*  → see §13
+### 7.13 Subject 13 — Permissions, Security, Sandboxing  *(cross-layer)*  → see Section 13
 
 ### 7.14 Subject 14 — Extending & Customizing  *(L1/L3)*
 
@@ -838,13 +842,13 @@ stateDiagram-v2
 
 **Decision rule [A]:** extend at the **highest-level stable interface** that works: skill → MCP server → plugin → gateway → fork. Each step down raises maintenance cost and upgrade risk.
 
-**Exercise 14.1:** Write an Open WebUI **Filter** that redacts patterns (e.g., VINs, internal hostnames) before the request goes to Hermes (skeleton in §8.5). **Exercise 14.2:** Write an MCP server (§8.4) that wraps a company REST API with read-only scopes.
+**Exercise 14.1:** Write an Open WebUI **Filter** that redacts patterns (e.g., VINs, internal hostnames) before the request goes to Hermes (skeleton in Section 8.5). **Exercise 14.2:** Write an MCP server (Section 8.4) that wraps an internal REST API with read-only scopes.
 
 ---
 
-### 7.15 Subject 15 — Production Deployment Considerations  *(cross-layer)* → see §10 and Track 7
+### 7.15 Subject 15 — Production Deployment Considerations  *(cross-layer)* → see Section 10 and Track 7
 
-Summary checklist is in §10.3; deep treatment of Docker/K8s, SSO, observability and CI/CD belongs to Track 7 and is referenced, not repeated.
+Summary checklist is in Section 10.3; deep treatment of Docker/K8s, SSO, observability and CI/CD belongs to Track 7 and is referenced, not repeated.
 
 ---
 
@@ -974,7 +978,7 @@ def test_skill_behavior(prompt, must, must_not):
             ok += 1
     assert ok / N >= 0.8, f"pass-rate {ok}/{N}"
 ```
-> **Important limit:** output matching proves *behavior*, not that the skill was *loaded*. For load-proof, inspect the session/log trace (§14).
+> **Important limit:** output matching proves *behavior*, not that the skill was *loaded*. For load-proof, inspect the session/log trace (Section 14).
 
 ### 8.4 Minimal MCP server (Python) **[K — verify SDK version & API]**
 
@@ -1132,22 +1136,22 @@ hermes gateway      # expect: [API Server] API server listening on http://127.0.
 
 ```mermaid
 flowchart TB
-    subgraph T1["Topology A — Pilot (today, likely)"]
-        U1["Users"] --> OW1["Open WebUI"] -->|"API key"| H1["ONE Hermes profile"] --> C1["Claude API"]
+    subgraph T1["Topology A — Pilot (typical start)"]
+        U1["Users"] --> OW1["Open WebUI"] -->|"API key"| H1["ONE Hermes profile"] --> C1["Hosted LLM API"]
     end
     subgraph T2["Topology B — Team separation"]
         U2["Users"] --> OW2["Open WebUI (groups)"]
         OW2 -->|"model A"| HA["Hermes profile A (team A)"]
         OW2 -->|"model B"| HB["Hermes profile B (team B)"]
-        HA --> C2["Claude"]
+        HA --> C2["Hosted LLM"]
         HB --> C2
     end
     subgraph T3["Topology C — Target (L2 gateway + local models)"]
         U3["Browser / Desktop app"] --> GWY["L2 Gateway: SSO · RBAC · audit · rate-limit"]
         GWY --> HP["Hermes pool (per-user/team sandboxes)"]
         HP --> MR["Model router"]
-        MR --> CL["Claude (hosted)"]
-        MR --> VL["vLLM on company GPUs"]
+        MR --> CL["Hosted LLM (cloud)"]
+        MR --> VL["vLLM on own GPUs"]
         HP --> MCPS["MCP servers (scoped creds)"]
         MCPS --> ENT[("Enterprise data: Jira · Confluence · repos · vector DB")]
     end
@@ -1173,7 +1177,7 @@ flowchart TB
 - [ ] Rate limits & budget caps per user/team on model spend
 - [ ] Skill/profile releases through git review + automated tests
 - [ ] Incident runbook: how to disable a tool, revoke a key, kill a runaway session
-- [ ] Data classification: what may be sent to hosted Claude vs only to local models
+- [ ] Data classification: what may be sent to the hosted cloud LLM vs only to local models
 
 ---
 
@@ -1236,7 +1240,7 @@ flowchart LR
 | **Supply chain** | malicious skill/MCP server/plugin | L3 | skills guard scanning exists [V]; code review; pin versions; allowlist sources |
 | **Data exfiltration** | agent sends confidential data to the hosted LLM or the web | L3/L4 | data classification; local model for restricted data; egress allowlist |
 | **Network exposure** | API server bound to 0.0.0.0 with weak key | L3 | keep loopback/private; strong key; TLS; firewall [V default loopback] |
-| **Cross-user leakage** | shared profile memory (see §12) | L3 | isolation strategy |
+| **Cross-user leakage** | shared profile memory (see Section 12) | L3 | isolation strategy |
 | **Log leakage** | prompts/tool outputs with secrets stored in logs | cross | redact; access control; retention |
 | **DoS / cost runaway** | infinite loops, huge contexts | L3/L4 | iteration caps [V exist], timeouts, per-user budgets |
 
@@ -1306,6 +1310,7 @@ For each request: `request_id, user, profile, model, session_id, iteration#, pro
 ### 14.5 Seeded-fault exercise (assessment for Subject 12)
 
 Have a colleague (or script) inject one fault at a time; you root-cause from logs only:
+
 1. wrong API key · 2. gateway stopped · 3. skill description made vague · 4. toolset disabled · 5. MCP server crashing at start · 6. model swapped to a weak one · 7. container networking broken.
 **Pass:** correct layer + cause for ≥ 6/7 using evidence, not guesses.
 
@@ -1324,11 +1329,11 @@ Have a colleague (or script) inject one fault at a time; you root-cause from log
 | 4 | Can implement independently and debug |
 | 5 | Can design, review others, justify trade-offs |
 
-**Advance rule:** ≥ 3 on the subject's mastery gate (§5) *and* no unresolved misconception flagged by the instructor.
+**Advance rule:** ≥ 3 on the subject's mastery gate (Section 5) *and* no unresolved misconception flagged by the instructor.
 
 ### 15.2 Quiz bank (answers deliberately omitted — answer in chat, instructor grades)
 
-1. Draw the five-layer model and place Open WebUI, Hermes, Claude, vLLM, Jira.
+1. Draw the five-layer model and place Open WebUI, Hermes, a hosted cloud LLM, vLLM, Jira.
 2. Who executes a tool call: LLM, Hermes, or Open WebUI? Prove it with a sequence diagram.
 3. Why does an agent turn cost more than a chat turn with the same user message?
 4. What is progressive disclosure and why does it matter for token cost?
@@ -1341,7 +1346,7 @@ Have a colleague (or script) inject one fault at a time; you root-cause from log
 11. Why is a system-prompt rule insufficient to protect Jira write access?
 12. What is indirect prompt injection? Give an engineering example from Jira/Confluence.
 13. Compare adding Jira via Open WebUI Tools vs Hermes MCP: pick one and justify.
-14. What breaks when you swap Claude for a small local model?
+14. What breaks when you swap the hosted model for a small local model?
 15. Which memory should hold: team coding standards / a user's preferred language / a one-off task fact?
 16. Design the log record for one agent request.
 17. How do you do a safe upgrade of Hermes in production?
@@ -1356,10 +1361,10 @@ Have a colleague (or script) inject one fault at a time; you root-cause from log
 | L3 | 3 | Captured SSE trace + annotated fields |
 | L4 | 4 | Two isolated profiles + distribution install test |
 | L5 | 5–6 | 3 skills + trigger/non-trigger test suite + load-proof from logs |
-| L6 | 7 | Toy agent loop (§8.1) + tool-failure handling |
+| L6 | 7 | Toy agent loop (Section 8.1) + tool-failure handling |
 | L7 | 8 | Requirements-lint MCP + read-only Jira MCP |
 | L8 | 9 | Context growth plot + memory-poisoning demo |
-| L9 | 10 | Claude vs local-model pass-rate comparison |
+| L9 | 10 | Hosted vs local-model pass-rate comparison |
 | L10 | 11–12 | Annotated lifecycle + 7 seeded faults solved |
 | L11 | 13 | Threat model + permission matrix for your real profiles |
 | L12 | 14 | Open WebUI Filter + gateway skeleton running |
@@ -1372,14 +1377,14 @@ Have a colleague (or script) inject one fault at a time; you root-cause from log
 ```mermaid
 flowchart LR
     DEV["Skill/SOUL author (you)"] -->|PR| GIT[("Git repo: profile distribution")]
-    GIT --> CI["CI: lint YAML/MD · run skill regression (§8.3) · secret scan"]
+    GIT --> CI["CI: lint YAML/MD · run skill regression (Section 8.3) · secret scan"]
     CI -->|pass| REL["Tag vX.Y.Z (distribution.yaml version)"]
     REL --> STG["Staging Hermes + Open WebUI"]
     STG -->|eval gate (Track 6)| PROD["Prod Hermes pool"]
     PROD --> OWUI["Open WebUI (browser)"]
     PROD -.-> DESK["Desktop app (Track 8)"]
     PROD --> MCP["MCP: requirements-lint, Jira(read), RAG (Track 5)"]
-    PROD --> LLM["Claude now / vLLM later (Tracks 2, 9)"]
+    PROD --> LLM["Hosted LLM now / vLLM later (Tracks 2, 9)"]
 ```
 
 **Acceptance criteria:** (1) profile installs from git on a clean machine without secrets; (2) ≥ 20 test prompts with ≥ 80 % pass-rate; (3) read-only Jira scope proven by a refused write; (4) request trace shows skill loads + tool calls; (5) threat model + permission matrix reviewed; (6) swap-model test documented; (7) rollback procedure (previous tag) tested.
@@ -1427,8 +1432,8 @@ flowchart LR
 
 ```text
 Resume Track 4 (Hermes & Open WebUI Engineering). Reference file attached: tracks/track-04-hermes-and-open-webui.md.
-Verified: Hermes Agent by Nous Research; <paste your §2.3 YAML>.
-Progress: <paste §16.1 rows completed>.
+Verified: Hermes Agent by Nous Research; <paste your Section 2.3 YAML>.
+Progress: <paste Section 16.1 rows completed>.
 Continue with Subject <N>. Teach one subject at a time; mark [V]/[K]/[A]/[?] on claims; re-verify anything version-specific.
 ```
 
@@ -1489,11 +1494,11 @@ Continue with Subject <N>. Teach one subject at a time; mark [V]/[K]/[A]/[?] on 
 
 ### 17.4 Immediate next steps (do these now)
 
-1. Run §2.2 commands → fill §2.3.
-2. Answer diagnostic Q3 (**how does Open WebUI reach Hermes?**) — it selects which parts of §6–§12 apply to you.
-3. Start **Subject 1** (§7.1) in the Track 4 chat.
+1. Run Section 2.2 commands → fill Section 2.3.
+2. Answer diagnostic Q3 (**how does Open WebUI reach Hermes?**) — it selects which parts of Section 6–Section 12 apply to you.
+3. Start **Subject 1** (Section 7.1) in the Track 4 chat.
 4. Run **Exercise 12.1** early (cross-user memory leak test) — it can change your architecture.
 
 ---
 
-*End of reference. Update §2.3, §16.1 and the version facts whenever your environment changes.*
+*End of reference. Update Section 2.3, Section 16.1 and the version facts whenever your environment changes.*

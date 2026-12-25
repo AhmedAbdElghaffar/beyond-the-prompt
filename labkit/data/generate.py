@@ -1,7 +1,7 @@
 """[PROTO] Generate the synthetic Northwind Mobility dataset (fictional company, fictional data).
 
 Usage:  python data/generate.py            -> writes JSON files, documents/, users.json, northwind.db
-Deterministic (seed 7). Contains planted defects listed in CONTRACT.md §4; they become eval cases.
+Deterministic (seed 7). Contains planted defects listed in CONTRACT.md Section 4; they become eval cases.
 """
 from __future__ import annotations
 

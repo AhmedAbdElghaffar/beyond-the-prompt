@@ -51,6 +51,7 @@ flowchart LR
 ```
 
 **Session structure (45-60 minutes):**
+
 1. Context: business, team, goals.
 2. Current workflow: "Walk me through the last time this happened."
 3. Pain and impact: frequency, people, time, cost of errors.
@@ -196,6 +197,7 @@ Without a baseline you cannot claim value. With one, a modest result stated hone
 A demo shows **the customer's problem being solved**, not your features.
 
 Demo script structure (10-15 minutes):
+
 1. The pain in one sentence, in the customer's words, with their number.
 2. Two real tasks end to end, with real (approved) data.
 3. The boundary: what it refuses or says it doesn't know, and why that is safe.
@@ -240,7 +242,7 @@ The handover pack: architecture and ADRs, runbook (Chapter 8), configuration and
 
 *PoC:* "For 30 historical CRs, is at least one truly affected requirement in the top 5 retrieval results for ≥ 80 % of CRs? Five days. Below 60 %: stop and fix data quality first."
 
-*Acceptance:* Q-1 to S-2 from §3, a two-week pilot with the six engineers, and the time metric against the baseline.
+*Acceptance:* Q-1 to S-2 from Section 3, a two-week pilot with the six engineers, and the time metric against the baseline.
 
 The full pack is what Lab 09 asks you to produce.
 
@@ -265,7 +267,7 @@ Run a simulated discovery with an AI tutor playing the Northwind PRJ-A group lea
 
 **Expected result:** a `docs/engagement/` folder another engineer could pick up and continue; acceptance criteria that map 1:1 to eval cases in `evals/golden/`; a tutor critique of your discovery questions with fewer than two leading questions.
 
-**Apply at your company:** run the same discovery (45 minutes) with one real internal team that has asked for AI help, using the question bank. Keep notes free of confidential details. Write only the discovery summary and acceptance criteria. Label it REAL.
+**Apply it in a real organisation:** run the same discovery (45 minutes) with one real internal team that has asked for AI help, using the question bank. Keep notes free of confidential details. Write only the discovery summary and acceptance criteria. Label it REAL.
 
 ## Wider view
 
@@ -301,21 +303,21 @@ Run a simulated discovery with an AI tutor playing the Northwind PRJ-A group lea
 
 ## If you are newer
 
-You probably haven't run a customer meeting yet. Practise with the simulated scripts in Lab 09 until asking open questions feels natural, then do the "Apply at your company" variant with a friendly internal team. Interviewers for junior FDE and AI engineer roles mostly check that you think about the problem and the user before the technology. The request-vs-need diagram is enough to show that.
+You probably haven't run a customer meeting yet. Practise with the simulated scripts in Lab 09 until asking open questions feels natural, then do the "Apply it in a real organisation" variant with a friendly internal team. Interviewers for junior FDE and AI engineer roles mostly check that you think about the problem and the user before the technology. The request-vs-need diagram is enough to show that.
 
 ## Go deeper
 
 | Topic | Track file | Section |
 |---|---|---|
-| What an FDE is, operating models | `tracks/track-12-forward-deployed-engineering.md` | §4 Topic 1 |
-| Discovery and problem definition | `tracks/track-12-forward-deployed-engineering.md` | §5 Topic 2 |
-| Requirements and scoping | `tracks/track-12-forward-deployed-engineering.md` | §6 Topic 3 |
-| Environment assessment | `tracks/track-12-forward-deployed-engineering.md` | §7 Topic 4 |
-| Architecture and ADRs | `tracks/track-12-forward-deployed-engineering.md` | §8 Topic 5 |
-| Prototyping and PoC | `tracks/track-12-forward-deployed-engineering.md` | §9 Topic 6 |
-| Customer-specific integration | `tracks/track-12-forward-deployed-engineering.md` | §10 Topic 7 |
-| AI solution delivery and acceptance | `tracks/track-12-forward-deployed-engineering.md` | §11 Topic 8 |
-| Communication and leadership | `tracks/track-12-forward-deployed-engineering.md` | §12 Topic 9 |
-| Deployment, acceptance, ownership | `tracks/track-12-forward-deployed-engineering.md` | §13 Topic 10 |
-| Simulation framework, templates | `tracks/track-12-forward-deployed-engineering.md` | §14, §15 |
-| Enterprise API integration patterns | `tracks/track-10-software-engineering-and-integration.md` | §10 (10.8-10.10) |
+| What an FDE is, operating models | `tracks/track-12-forward-deployed-engineering.md` | Section 4 Topic 1 |
+| Discovery and problem definition | `tracks/track-12-forward-deployed-engineering.md` | Section 5 Topic 2 |
+| Requirements and scoping | `tracks/track-12-forward-deployed-engineering.md` | Section 6 Topic 3 |
+| Environment assessment | `tracks/track-12-forward-deployed-engineering.md` | Section 7 Topic 4 |
+| Architecture and ADRs | `tracks/track-12-forward-deployed-engineering.md` | Section 8 Topic 5 |
+| Prototyping and PoC | `tracks/track-12-forward-deployed-engineering.md` | Section 9 Topic 6 |
+| Customer-specific integration | `tracks/track-12-forward-deployed-engineering.md` | Section 10 Topic 7 |
+| AI solution delivery and acceptance | `tracks/track-12-forward-deployed-engineering.md` | Section 11 Topic 8 |
+| Communication and leadership | `tracks/track-12-forward-deployed-engineering.md` | Section 12 Topic 9 |
+| Deployment, acceptance, ownership | `tracks/track-12-forward-deployed-engineering.md` | Section 13 Topic 10 |
+| Simulation framework, templates | `tracks/track-12-forward-deployed-engineering.md` | Section 14, Section 15 |
+| Enterprise API integration patterns | `tracks/track-10-software-engineering-and-integration.md` | Section 10 (10.8-10.10) |

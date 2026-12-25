@@ -1,7 +1,7 @@
 # [PROTO] Model gateway aliases (lab 07). Clients only ever see the alias names.
 # Swapping a model = editing this file, not the clients.
 #
-# location: "local"  -> runs inside the company network (Ollama/vLLM)
+# location: "local"  -> runs inside the internal network (Ollama/vLLM)
 #           "hosted" -> leaves the network (provider API)
 # Rule enforced in code: a request classified "confidential" may only use local backends.
 #

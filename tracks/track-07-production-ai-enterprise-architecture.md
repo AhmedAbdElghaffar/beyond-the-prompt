@@ -67,9 +67,9 @@ Embedded-engineer analogy (use it throughout):
 
 ## 0.2 Scope and honesty rules (from the project instructions)
 
-- **Hosted vs self-hosted models are different engineering problems.** Claude (hosted by Anthropic) cannot be downloaded or run on company GPUs. It is reached through an API. Open-weight models (e.g. Llama-family, Qwen-family, Mistral-family, gpt-oss-family, etc. — *verify the current list and licenses before choosing*) can run on company GPUs.
+- **Hosted vs self-hosted models are different engineering problems.** Hosted proprietary models (from cloud AI providers) cannot be downloaded or run on own GPUs. They are reached through an API. Open-weight models (e.g. Llama-family, Qwen-family, Mistral-family, gpt-oss-family, etc. — *verify the current list and licenses before choosing*) can run on own GPUs.
 - **No invented numbers.** All numbers in this document are either (a) arithmetic you can reproduce from stated formulas, or (b) clearly labeled *illustrative*. Anything version-sensitive is listed in [Appendix F](#appendix-f--what-to-verify-against-official-docs) and must be verified against official documentation before use.
-- **Current tools are not permanent.** Open WebUI, Hermes and hosted Claude are treated as *replaceable components behind interfaces*. The architecture is designed so that swapping any of them is a configuration/adapter change, not a rewrite.
+- **Tools are not permanent.** Example components such as Open WebUI, Hermes and a hosted cloud LLM are treated as *replaceable components behind interfaces*. The architecture is designed so that swapping any of them is a configuration/adapter change, not a rewrite.
 - **Educational code ≠ production code.** Code here is deliberately small and commented. Each snippet states what it omits.
 - **Hermes:** this document treats Hermes as "the agent runtime in Layer 3" and assumes it can call an OpenAI-compatible model endpoint and external tools. *Assumption — verify Hermes' actual configuration and extension points in your environment.*
 
@@ -121,7 +121,7 @@ flowchart LR
 | 2 | API Gateway & Identity | FastAPI gateway, reverse proxy, SSO/OIDC, RBAC, audit | Who are you, what may you do, how much may you use |
 | 3 | AI Orchestration | Hermes, agent runtimes, LangGraph, MCP, tools, memory, workflows | Decide *what to do* (plan, call tools, retrieve) |
 | 4 | Model Serving | Hosted LLM APIs, vLLM, Ollama, NVIDIA NIM, fine-tuned models | Turn tokens-in into tokens-out reliably |
-| 5 | Enterprise Data | Vector DB, documents, repos, Jira, Confluence | The company's knowledge and its access rules |
+| 5 | Enterprise Data | Vector DB, documents, repos, Jira, Confluence | An organisation's knowledge and its access rules |
 
 Cross-cutting planes (not layers; they touch every layer): **Security**, **Observability**, **Configuration/Secrets**, **Lifecycle (CI/CD)**, **Cost governance**.
 
@@ -185,8 +185,8 @@ flowchart TB
 
   subgraph L4[Layer 4 — Model Serving]
     MR[Model router]
-    HOSTED[Hosted LLM API - Claude]
-    VLLM[vLLM / NIM on company GPUs]
+    HOSTED[Hosted LLM API - cloud provider]
+    VLLM[vLLM / NIM on own GPUs]
     OLL[Ollama - dev/small]
     FT[Fine-tuned models]
   end
@@ -274,7 +274,7 @@ sequenceDiagram
 
 | Tier | Shape | Team size | When |
 |---|---|---|---|
-| T0 Prototype | Open WebUI + hosted Claude, one VM, docker compose | 1–3 | Now |
+| T0 Prototype | Open WebUI + hosted cloud LLM, one VM, docker compose | 1–3 | Now |
 | T1 Controlled pilot | + FastAPI gateway, SSO, audit, one vLLM node, Prometheus/Grafana | 3–6 | After pilot approval |
 | T2 Departmental platform | + multiple GPU nodes, model router, RAG service, CI/CD with eval gates, secrets manager | 5–10 | Dozens–hundreds of users |
 | T3 Enterprise platform | + Kubernetes (or equivalent), autoscaling, multi-env, DR, formal governance | Platform team | Hundreds–thousands of users, many workloads |
@@ -283,7 +283,7 @@ sequenceDiagram
 
 ## 1.6 Company application
 
-- Today you operate roughly T0 (Open WebUI + Hermes + hosted Claude). Your first architecture deliverable is the **T1 design**: insert the gateway between UIs and everything else, add SSO, central audit and metrics.
+- An example starting stack (a chat front end such as Open WebUI, an agent runtime such as Hermes, a hosted cloud LLM) is roughly T0. Your first architecture deliverable is the **T1 design**: insert the gateway between UIs and everything else, add SSO, central audit and metrics.
 - Why insert the gateway early: it is the single point where identity, quota, logging and routing are enforced. Retrofitting it after many clients exist is painful (compare: adding a central diagnostic gateway to an E/E architecture late).
 
 ## 1.7 Trade-offs
@@ -299,7 +299,7 @@ sequenceDiagram
 1. Draw the five layers and the request sequence without notes.
 2. Name three things the gateway enforces that the orchestrator must not re-implement.
 3. A user in Dept A asks a question; retrieval returns a chunk from Dept B's confidential folder. At which layer was the bug, and what is the fix?
-4. Score "Open WebUI → Claude directly" vs "Open WebUI → gateway → router → Claude/vLLM" on the eight lenses.
+4. Score "Open WebUI → hosted LLM directly" vs "Open WebUI → gateway → router → hosted LLM/vLLM" on the eight lenses.
 
 ---
 
@@ -524,7 +524,7 @@ async def test_rejects_empty_messages():
 
 ## 2.7 Company application
 
-- Expose **one** OpenAI-compatible endpoint to Open WebUI, the desktop app (Track 8) and IDE plugins. Everything else (Hermes, vLLM, Claude) sits behind it.
+- Expose **one** OpenAI-compatible endpoint to Open WebUI, the desktop app (Track 8) and IDE plugins. Everything else (Hermes, vLLM, hosted LLM) sits behind it.
 - Add a second API family later for non-chat capabilities: `/v1/agents/...`, `/v1/documents/...`, `/v1/rag/query`.
 
 ## 2.8 Trade-offs
@@ -557,7 +557,7 @@ Key terms:
 |---|---|
 | Image | Immutable layered filesystem + metadata (the "build output") |
 | Container | A running instance of an image (an isolated process group) |
-| Registry | Server storing images (private registry for company images) |
+| Registry | Server storing images (private registry for internal images) |
 | Volume | Persistent storage outside the container lifecycle |
 | Network | Virtual network connecting containers (DNS by service name) |
 | Compose | Declarative multi-container definition for a single host |
@@ -692,7 +692,7 @@ networks:
 | Topic | Guidance |
 |---|---|
 | Docker vs bare-metal services | Docker wins for reproducibility and rollback; bare-metal only for very specific performance/driver cases |
-| Docker vs Podman | Podman is a rootless-oriented alternative; choose per company policy |
+| Docker vs Podman | Podman is a rootless-oriented alternative; choose per internal policy |
 | Big "all-in-one" image | Avoid; separate images per service |
 | Compose in production | Acceptable at T0–T1 on one or two hosts with disciplined ops; limited self-healing/scheduling |
 
@@ -887,7 +887,7 @@ flowchart TB
 
 ## 5.4 Hosted vs self-hosted — the architectural distinction
 
-| Aspect | Hosted (e.g. Claude API) | Self-hosted open-weight (vLLM/NIM) |
+| Aspect | Hosted (cloud provider API) | Self-hosted open-weight (vLLM/NIM) |
 |---|---|---|
 | Weights | Not available to you | You hold weights (subject to license) |
 | Capability | Typically strongest available | Depends on chosen open model |
@@ -909,14 +909,14 @@ from enum import Enum
 class DataClass(str, Enum):
     PUBLIC = "public"
     INTERNAL = "internal"
-    CONFIDENTIAL = "confidential"      # must never leave company infrastructure
+    CONFIDENTIAL = "confidential"      # must never leave own infrastructure
     RESTRICTED = "restricted"          # e.g. export-controlled / customer-contract limited
 
 @dataclass(frozen=True)
 class Backend:
     name: str
     base_url: str
-    is_external: bool                  # True => data leaves company boundary
+    is_external: bool                  # True => data leaves internal boundary
     max_data_class: DataClass          # highest class this backend may receive
     cost_per_1m_in: float              # illustrative: fill from your own pricing/TCO
     cost_per_1m_out: float
@@ -962,7 +962,7 @@ Metrics: vLLM exposes a Prometheus `/metrics` endpoint (verify metric names for 
 
 ## 5.7 Company application
 
-- T1: one vLLM node (model chosen in Track 9) + hosted Claude for highest-capability tasks; router decides by data class and task type.
+- T1: one vLLM node (model chosen in Track 9) + hosted cloud LLM for highest-capability tasks; router decides by data class and task type.
 - Keep the **API identical** (OpenAI-compatible) behind the router so swapping vLLM ↔ NIM ↔ hosted is a config change.
 - Fine-tuned models (Track 6) are deployed as additional router backends with their own eval gates (Part 15).
 
@@ -1051,7 +1051,7 @@ flowchart LR
 ## 6.3 Capacity planning method (do this before buying hardware)
 
 1. **Define workloads:** chat, coding assistant, document processing, agents — each has different prompt/output lengths.
-2. **Measure tokens:** run a pilot on hosted Claude/small model; collect input/output token distributions per request and requests per user per hour (your gateway metrics from Part 12/13 provide this).
+2. **Measure tokens:** run a pilot on a hosted cloud LLM/small model; collect input/output token distributions per request and requests per user per hour (your gateway metrics from Part 12/13 provide this).
 3. **Peak concurrency:** `concurrent_requests ≈ requests_per_second × average_request_duration`.
 4. **Choose candidate models** and check quality against your eval set (Track 6).
 5. **Benchmark on candidate hardware** with a load tool; never rely on vendor numbers alone.
@@ -1193,7 +1193,7 @@ Rules: same image across environments; config differs by environment variables/s
 ## 7.7 Assessment (Part 7)
 
 1. Why is blue/green expensive for GPU workloads, and what is a cheaper alternative?
-2. For your company today, write the argument *for* and *against* Kubernetes using the eight lenses. What is your conclusion for T1?
+2. For your platform, write the argument *for* and *against* Kubernetes using the eight lenses. What is your conclusion for T1?
 3. Exercise: write a rollback runbook for "new vLLM version increased p95 latency 2×".
 
 ---
@@ -1387,13 +1387,14 @@ flowchart LR
 ```
 
 Rules:
+
 1. The agent never holds a long-lived all-powerful credential.
 2. Tools receive the **user's identity (or a narrowed delegation)** and enforce ACLs themselves — the model's text output is never an authorization decision.
 3. Every tool call is logged with `user_id`, `agent_id`, `tool`, `args_hash`, `decision` (Part 14).
 
 ## 8.6 SSO deployment notes
 
-- Use the company IdP (Entra ID / Okta / Keycloak etc.) — **do not build your own user database.** Keycloak is a common self-hosted option if no IdP exists (verify licensing/ops effort).
+- Use the organisation's IdP (Entra ID / Okta / Keycloak etc.) — **do not build your own user database.** Keycloak is a common self-hosted option if no IdP exists (verify licensing/ops effort).
 - Map IdP **groups → roles** centrally; avoid hardcoding user lists.
 - Enforce MFA at the IdP.
 - Session policy: short access tokens (minutes), refresh tokens with rotation, desktop tokens in the OS keychain (Windows Credential Manager / DPAPI), never plain files.
@@ -1428,7 +1429,7 @@ Rules:
 
 AI systems create **new data paths**: prompts, retrieved chunks, tool outputs, model responses, logs, embeddings, caches, fine-tuning datasets. Each path can leak data. Security work = enumerate paths, classify data, restrict flows, and prove it (audit).
 
-## 9.2 Data classification model (starter — adopt your company's official scheme)
+## 9.2 Data classification model (starter — adopt your organisation's official scheme)
 
 | Class | Examples | Allowed model backends | Logging |
 |---|---|---|---|
@@ -1554,6 +1555,7 @@ def guard_external_call(text: str, data_class: str, backend_is_external: bool) -
 A **secret** is any credential: API keys (hosted LLM, Jira, GitHub), DB passwords, signing keys, tokens. Secrets leak through Git history, images, logs, env dumps, prompts, and agent tool outputs. In agent systems there is a new leak path: **the model can be tricked into reading or echoing secrets** that are in its context or reachable by its tools.
 
 Golden rules:
+
 1. **Never put secrets in prompts, skills, agent profiles or tool descriptions.**
 2. **The model never sees a secret; the tool server uses it.** The model requests `jira.create_issue(...)`; the tool server (holding or fetching the credential) performs the call.
 3. **Least privilege + short lifetime + rotation.**
@@ -1601,6 +1603,7 @@ flowchart TB
 ```
 
 Key properties of the broker:
+
 - **Schema validation** of arguments (types, ranges, allow-listed enums).
 - **Allow-list** of tools per agent profile and per user role.
 - **Risk tiers**: read-only (auto), reversible write (log + maybe confirm), irreversible/external (human approval).
@@ -1705,6 +1708,7 @@ MCP (Model Context Protocol) standardizes how agents discover/call tools and dat
 ### The "lethal trifecta" mental model
 
 An agent is in a dangerous configuration when it simultaneously has:
+
 1. Access to **private data**,
 2. Exposure to **untrusted content**,
 3. A way to **communicate externally / take outward actions** (exfiltration channel).
@@ -2290,7 +2294,7 @@ def chain(prev_hash: str, record: dict) -> str:
 | Choice | Note |
 |---|---|
 | Log full prompts | Debuggable but risky; use per-class policy + short retention |
-| Central SIEM | Valuable if the company has one; integrate instead of building |
+| Central SIEM | Valuable if the organisation has one; integrate instead of building |
 | Hash-chain vs WORM storage | WORM/managed immutability is more robust operationally; hash-chain is a good learning model and a cheap add-on |
 
 ## 14.8 Assessment (Part 14)
@@ -2378,7 +2382,7 @@ jobs:
       - run: python -m evals.run --suite smoke --baseline artifacts/baseline.json --fail-on-regress
 ```
 
-(Equivalent concepts apply in GitLab CI, Jenkins, Azure DevOps — use what the company already operates.)
+(Equivalent concepts apply in GitLab CI, Jenkins, Azure DevOps — use what the organisation already operates.)
 
 ## 15.4 Model lifecycle
 
@@ -2848,8 +2852,8 @@ flowchart TB
   %% ---------- Layer 4 ----------
   subgraph L4[L4 — Model Serving]
     MR[Model router<br/>data-class policy, health, cost]
-    CLAUDE[Hosted Claude API]
-    VLLM[vLLM / NIM replicas<br/>company GPUs - Track 9]
+    HOSTEDLLM[Hosted cloud LLM API]
+    VLLM[vLLM / NIM replicas<br/>own GPUs - Track 9]
     FTM[Fine-tuned / specialized models - Track 6]
     EMBM[Embedding + reranker models]
   end
@@ -2891,7 +2895,7 @@ flowchart TB
   HER --> MR
   LG --> MR
   RAGS --> MR
-  MR --> CLAUDE
+  MR --> HOSTEDLLM
   MR --> VLLM
   MR --> FTM
   RAGS --> EMBM
@@ -2954,9 +2958,9 @@ Rules: the GPU zone has **no inbound from UIs and no internet**; tool zone egres
 | Layer | Recommended baseline | Key alternatives | Security | Scalability | Perf. | Availability | Maintain. | Ops complexity | Cost | Data governance |
 |---|---|---|---|---|---|---|---|---|---|---|
 | L1 UI | Open WebUI (web) + desktop app (Track 8), both behind one gateway | Custom web UI only | Medium (no secrets in client) | High (stateless) | High | High | Medium | Low | Low | Depends on gateway |
-| L2 Gateway/Identity | FastAPI gateway + company IdP (OIDC), policy module | Off-the-shelf LLM proxy; API gateway product | High if default-deny + JWT checks | High (stateless, horizontal) | High | High with ≥2 replicas | Medium | Medium | Low | High (central audit) |
+| L2 Gateway/Identity | FastAPI gateway + the organisation's IdP (OIDC), policy module | Off-the-shelf LLM proxy; API gateway product | High if default-deny + JWT checks | High (stateless, horizontal) | High | High with ≥2 replicas | Medium | Medium | Low | High (central audit) |
 | L3 Orchestration | Control plane + runtime adapters (Hermes first) + tool broker | LangGraph-only; vendor agent platforms | High with broker + sandbox | Medium–High | Medium | Medium (stateful runs → checkpoints) | Medium | Medium–High | Medium | High with per-run delegation |
-| L4 Serving | Router + hosted Claude + vLLM on company GPUs | NIM; Ollama (dev) | High (GPU zone isolated) | Medium (GPU-bound) | High w/ tuning | Medium → High with N+1 | Medium | High | High (GPU) / usage-based (hosted) | Local = strongest control |
+| L4 Serving | Router + hosted cloud LLM + vLLM on own GPUs | NIM; Ollama (dev) | High (GPU zone isolated) | Medium (GPU-bound) | High w/ tuning | Medium → High with N+1 | Medium | High | High (GPU) / usage-based (hosted) | Local = strongest control |
 | L5 Data | Postgres (+pgvector or dedicated vector DB), object store, connectors w/ ACL sync | OpenSearch hybrid; dedicated vector DB | High with ACL metadata + encryption | Medium–High | High | High w/ replication | Medium | Medium | Medium | High (classification propagated) |
 
 *(Qualitative judgments for discussion — validate with your measurements and constraints.)*
@@ -2965,7 +2969,7 @@ Rules: the GPU zone has **no inbound from UIs and no internet**; tool zone egres
 
 | Phase | Goal | Deliverables | Exit criteria (gate) |
 |---|---|---|---|
-| **P0 — Baseline & inventory** | Understand current state | Architecture as-is diagram; data/source inventory with classes and owners; threat model v1; usage baseline from Open WebUI/Claude | Signed-off data-class policy for hosted use |
+| **P0 — Baseline & inventory** | Understand current state | Architecture as-is diagram; data/source inventory with classes and owners; threat model v1; usage baseline from the chat front end/hosted LLM | Signed-off data-class policy for hosted use |
 | **P1 — Gateway + identity** | Control plane for access | FastAPI gateway (OpenAI-compatible), OIDC SSO, RBAC, request IDs, structured logs, basic metrics; Open WebUI repointed to gateway | All traffic passes the gateway; auth failures visible; default-deny verified by tests |
 | **P2 — Observability + cost** | See and measure | Prometheus/Grafana/Loki dashboards; usage events + showback; first SLOs | Dashboards used in weekly review; per-team token report |
 | **P3 — Secure tools & sandbox** | Safe agent actions | Tool broker, tool allow-lists, approval flow, sandbox runner, injection test suite in CI | Attack-success-rate tracked; no tool executes outside broker |
@@ -2978,7 +2982,7 @@ Rules: the GPU zone has **no inbound from UIs and no internet**; tool zone egres
 
 ## 18.5 End-to-end design exercise (capstone for Track 7)
 
-Produce, for the company platform, a document with:
+Produce, for the organisation platform, a document with:
 
 1. Context diagram and five-layer diagram (as in 18.1).
 2. Data inventory + classification + routing policy table.
@@ -3039,8 +3043,8 @@ Produce, for the company platform, a document with:
 1. Docker/Linux experience (Dockerfile, compose, networking, volumes, permissions).
 2. Python/FastAPI experience (async/await, Pydantic, testing).
 3. Auth experience (OAuth2/OIDC/JWT; have you integrated SSO before?).
-4. What your company currently runs in production for the AI stack (hosting, users, SSO, logging).
-5. Data-handling constraints from customers/OEMs (what may leave the company).
+4. What your platform runs in production for the AI stack (hosting, users, SSO, logging).
+5. Data-handling constraints from customers/OEMs (what may leave the organisation).
 6. Available infrastructure (servers, GPU access, Kubernetes/cloud accounts, platform/IT team support).
 
 ## A.3 Progress record (copy this table into the Track 7 chat/handoff and keep it updated)
@@ -3083,7 +3087,7 @@ Next recommended lesson: ...
 
 | Project | Tracks | Output |
 |---|---|---|
-| **P-A: Secure Chat Gateway** | 2, 4, 7 | Open WebUI → FastAPI gateway (SSO, audit, metrics) → vLLM or hosted Claude with router |
+| **P-A: Secure Chat Gateway** | 2, 4, 7 | Open WebUI → FastAPI gateway (SSO, audit, metrics) → vLLM or hosted cloud LLM with router |
 | **P-B: ACL-Aware Knowledge Assistant** | 5, 7, (3) | Confluence/Jira ingestion → ACL retrieval → cited answers → eval set in CI |
 | **P-C: Sandboxed Coding Agent** | 3, 7, 8 | Agent via adapter → broker → sandbox → patch output with approval |
 | **P-D: Model Release Pipeline** | 6, 7, 9 | Fine-tuned adapter → eval gates → registry → canary on local vLLM |
@@ -3110,7 +3114,7 @@ Next recommended lesson: ...
 | Sandboxing | `docker` (SDK) |
 | Testing | `pytest`, `pytest-asyncio`, `respx`, `hypothesis`, `locust` (load) |
 | Quality | `ruff`, `mypy`, `bandit` (security lint) |
-| LLM clients | `openai` (OpenAI-compatible clients), `anthropic` (hosted Claude SDK) |
+| LLM clients | `openai` (OpenAI-compatible clients), your cloud provider's SDK (hosted LLM) |
 | RAG/agents (Tracks 3/5) | `langgraph`, `llama-index` or equivalent, vector DB client of choice, `tiktoken`/HF `tokenizers` |
 | ML ecosystem | `transformers`, `safetensors`, `huggingface_hub`, `mlflow` (registry/tracking), `vllm` (server) |
 
@@ -3126,7 +3130,7 @@ Next recommended lesson: ...
 | Secrets | HashiCorp Vault / cloud secrets manager / K8s secrets + external-secrets |
 | Policy | OPA / Cedar-style engines (optional later) |
 | Sandboxing | Docker hardening, gVisor, Kata Containers, Firecracker |
-| CI/CD | GitHub Actions / GitLab CI / Jenkins / Azure DevOps (use company standard), `trivy`, `gitleaks`, `cosign` |
+| CI/CD | GitHub Actions / GitLab CI / Jenkins / Azure DevOps (use the in-house standard), `trivy`, `gitleaks`, `cosign` |
 | Data | PostgreSQL (+pgvector), Qdrant/Milvus/Weaviate (if needed), OpenSearch, object storage (S3-compatible/MinIO) |
 | Load testing | `locust`, `k6`, serving-engine benchmark scripts |
 
@@ -3183,6 +3187,7 @@ Next recommended lesson: ...
 ## D.1 Pre-production readiness checklist
 
 **Security & identity**
+
 - [ ] All traffic enters through the gateway; model servers unreachable from user networks
 - [ ] OIDC SSO + MFA; JWT validation tested (expired/wrong aud/iss/alg)
 - [ ] Default-deny authorization; RBAC + data-level ACLs tested
@@ -3193,12 +3198,14 @@ Next recommended lesson: ...
 - [ ] Threat model reviewed; data classes enforced by router
 
 **Data governance**
+
 - [ ] Source inventory with owners/classes; retention + deletion process tested
 - [ ] Embeddings/vector DB protected like source data
 - [ ] Logging policy (content vs metadata) approved; redaction active
 - [ ] Hosted-model use approved per data class (legal/security sign-off)
 
 **Reliability & operations**
+
 - [ ] ≥2 gateway replicas; GPU N+1 or documented fallback
 - [ ] Timeouts, retries (idempotent only), circuit breakers, load shedding in place
 - [ ] Degradation ladder implemented and tested
@@ -3207,11 +3214,13 @@ Next recommended lesson: ...
 - [ ] Game day performed
 
 **Observability & cost**
+
 - [ ] Metrics, logs, traces correlated by request_id/trace_id
 - [ ] Dashboards: golden signals, LLM serving, agents, RAG, cost, security
 - [ ] Usage events recorded; quotas enforced; showback reports
 
 **Lifecycle**
+
 - [ ] Image build once, promote across environments; pinned versions
 - [ ] Model registry + license review + checksums; safe weight formats
 - [ ] Eval gates (quality, safety, performance, cost) blocking release
@@ -3279,7 +3288,7 @@ Never rely on this document (or memory) for these; check current official source
 | NVIDIA drivers/CUDA/Container Toolkit | Driver ↔ CUDA runtime compatibility, GPU Operator/device plugin setup |
 | Open WebUI | OIDC/SSO configuration, OpenAI-compatible backend settings, RBAC features, license terms |
 | Hermes | Actual API, extension points, auth model, how skills/profiles are stored and versioned |
-| Hosted Claude API | Current models, pricing, rate limits, data retention/handling terms, enterprise/zero-retention options, SDK usage (see Anthropic's official documentation) |
+| Hosted cloud LLM API | Current models, pricing, rate limits, data retention/handling terms, enterprise/zero-retention options, SDK usage (see the provider's API docs) |
 | MCP | Current specification version, auth flow, SDK support |
 | OWASP LLM Top 10 | Current edition and categories |
 | Open-weight models | Exact license (commercial use, acceptable use), model card, safe formats, benchmark claims (treat vendor benchmarks as marketing until reproduced on your tasks) |

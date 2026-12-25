@@ -2,9 +2,9 @@
 
 > **Fast-Track map (added 2026-12-20; see `book/`):**
 > - **Roles (see `book/Appendix-A-Role-Guide.md`):** AIE B (evals), U (fine-tuning) · SYS O (evals before upgrades) · FDE B (evals) · PO L (acceptance criteria), A (fine-tuning)
-> - **Must (book weeks 4–5, chapter 6):** Module 1 (prompt vs RAG vs fine-tuning), Module 2 (when customization is justified: go/no-go checklist, cost model), Module 4 (splits, leakage, test-set size §4.5), Module 11 (model evaluation), Module 12 (LLM-as-a-Judge), Module 14 (regression testing and gates)
-> - **Should:** Module 3 (dataset quality), Module 13 (human evaluation), Module 15 (model comparison and deployment decisions), §17 (limits of fine-tuning vs RAG), §19 (licensing and data privacy), §21.1 (decision record template)
-> - **Later (long-term depth):** Modules 5–10 (SFT, LoRA math, QLoRA, PEFT, frameworks, GPU requirements: Aware level only in the book), §16 Labs 1–2, §18 (fine-tuning debugging checklist), §20 (integrated cross-track projects)
+> - **Must (book weeks 4–5, chapter 6):** Module 1 (prompt vs RAG vs fine-tuning), Module 2 (when customization is justified: go/no-go checklist, cost model), Module 4 (splits, leakage, test-set size Section 4.5), Module 11 (model evaluation), Module 12 (LLM-as-a-Judge), Module 14 (regression testing and gates)
+> - **Should:** Module 3 (dataset quality), Module 13 (human evaluation), Module 15 (model comparison and deployment decisions), Section 17 (limits of fine-tuning vs RAG), Section 19 (licensing and data privacy), Section 21.1 (decision record template)
+> - **Later (long-term depth):** Modules 5–10 (SFT, LoRA math, QLoRA, PEFT, frameworks, GPU requirements: Aware level only in the book), Section 16 Labs 1–2, Section 18 (fine-tuning debugging checklist), Section 20 (integrated cross-track projects)
 
 ## Ultimate Reference for the AI Systems Engineering Program
 
@@ -27,6 +27,7 @@
 ## Table of contents
 
 **Part 0 — Orientation**
+
 0. How to use this document · 1. Track identity and outcomes · 2. Five-layer architecture placement · 3. Relationship to other tracks · 4. Sequence, gates, progress tracker · 5. Embedded-to-AI concept mapping · 6. Diagnostic assessment
 
 **Part A — Foundations of customization**
@@ -39,9 +40,11 @@ M6 LoRA (math) · M7 QLoRA and quantization · M8 PEFT family · M9 Frameworks a
 M11 Evaluation and benchmarking · M12 LLM-as-a-Judge · M13 Human evaluation · M14 Regression testing · M15 Model comparison and deployment decisions
 
 **Part D — Labs**
+
 16. Lab overview · Lab 1 (ECU log to JSON, QLoRA) · Lab 2 (fine-tuning vs RAG for changing knowledge)
 
 **Part E — Limits, governance, integration**
+
 17. Limits of fine-tuning vs RAG · 18. Debugging checklist · 19. Licensing and data privacy · 20. Cross-track projects · 21. Templates · 22. Progress handoff · 23. Glossary · 24. References · 25. Mapping to Project Instructions
 
 ---
@@ -56,9 +59,9 @@ The document is built so that **you** can do most of the work offline and use ch
 2. Run or type the code for that module. Add your own comments.
 3. Answer the "Assessment" questions **in writing**.
 4. Paste your written answers into the Track 6 chat and say: `Assess Module N`. The instructor will grade them, find misunderstandings, and update the progress record.
-5. Do not start Module N+1 until the gate for Module N is passed (see §4 progress tracker).
+5. Do not start Module N+1 until the gate for Module N is passed (see Section 4 progress tracker).
 
-**If a session limit hits:** paste the "Progress handoff" block (§22) at the start of a new chat. It restores state in one message.
+**If a session limit hits:** paste the "Progress handoff" block (Section 22) at the start of a new chat. It restores state in one message.
 
 **Mapping to the Project rules:** each module follows the 7-step methodology — Fundamentals → Internals → Architecture → Implementation → Company application → Trade-offs → Assessment.
 
@@ -73,7 +76,7 @@ Adapt open-weight LLMs to company-specific requirements and **objectively measur
 
 | # | Outcome | Evidence of mastery |
 |---|---|---|
-| O1 | Choose between prompting, RAG and fine-tuning with a written argument | Decision record for 3 real company use cases |
+| O1 | Choose between prompting, RAG and fine-tuning with a written argument | Decision record for 3 real use cases |
 | O2 | Build a leakage-free evaluation set with a written spec | Eval spec + leakage audit script passing |
 | O3 | Prepare, validate and version a fine-tuning dataset | Dataset card + quality report |
 | O4 | Fine-tune an open-weight model with LoRA/QLoRA | Reproducible training run + adapter |
@@ -104,7 +107,7 @@ flowchart TB
     L3 --> L5
 
     T6A["TRACK 6 produces:<br/>LoRA adapters, merged models,<br/>model cards, eval reports"]
-    T6B["TRACK 6 consumes:<br/>company data as TRAINING data<br/>(governed, filtered, licensed)"]
+    T6B["TRACK 6 consumes:<br/>internal data as TRAINING data<br/>(governed, filtered, licensed)"]
     T6C["TRACK 6 evaluates:<br/>outputs of Layer 4 and Layer 3<br/>regression gates before release"]
 
     T6A -->|"deployed into"| L4
@@ -125,7 +128,7 @@ flowchart TB
 | Layer 4 ← adapters | Adapters are deployable artifacts. Serving engines load them (verify vLLM/Ollama adapter support in current docs). Versioning, rollback and compatibility with the exact base model are Layer 4 concerns. |
 | Layer 3 ↔ model behavior | Agent reliability (tool-call format, JSON validity) is often the most justified reason to fine-tune. Many "agent bugs" are model-format bugs. |
 | Layer 2 → audit | Every model version used in production must be traceable: who approved it, which data, which eval. |
-| Hosted vs local | Claude (hosted) cannot be fine-tuned by you on company GPUs and its weights cannot be downloaded. Track 6 fine-tuning applies to **open-weight** models you host. Any hosted-provider fine-tuning offering is a separate vendor feature and must be verified in that vendor's docs (`VERIFY`). |
+| Hosted vs local | Hosted proprietary models cannot be fine-tuned by you on own GPUs and their weights cannot be downloaded. Track 6 fine-tuning applies to **open-weight** models you host. Any hosted-provider fine-tuning offering is a separate vendor feature and must be verified in that vendor's docs (`VERIFY`). |
 
 ---
 
@@ -165,7 +168,7 @@ flowchart LR
 | **8. Harness/Desktop** | Provider abstraction, session logging | Local fine-tuned model as a provider; eval harness for provider switching | Desktop app development |
 | **9. Local Infra** | GPU sizing, CUDA, vLLM, multi-GPU | Training memory estimates, adapter-serving requirements | CUDA internals, cluster design |
 
-**Integrated projects** across tracks are defined in §20.
+**Integrated projects** across tracks are defined in Section 20.
 
 ---
 
@@ -203,7 +206,7 @@ Legend: `[ ]` not started, `[~]` in progress, `[x]` gate passed, `[!]` weak area
 |---|---|---|
 | Diagnostic | Q1–Q6 answered; starting point set | `[~]` |
 | M1 | Classify 5 requirements into prompt / RAG / fine-tune with justification | `[ ]` |
-| M2 | Write a go/no-go checklist and apply it to 3 company use cases | `[ ]` |
+| M2 | Write a go/no-go checklist and apply it to 3 real use cases | `[ ]` |
 | M3 | Produce a clean JSONL dataset + dataset card for Lab 1 | `[ ]` |
 | M4 | Eval spec written; leakage audit passes; compute CI width for your n | `[ ]` |
 | M5 | Explain loss masking; run manual SFT loop on a tiny model | `[ ]` |
@@ -281,7 +284,7 @@ A colleague proposes: *"Let's fine-tune an open-weight model on all our Confluen
 6. **Evaluation.** You cannot easily prove the model "knows" a document; with RAG you can test retrieval and answer separately.
 7. **Cost.** Data preparation, GPU time, evaluation and redeployment on every change.
 
-**What fine-tuning *is* good for here:** teaching the model the *behavior* — the company's answer format, terminology usage, refusal policy, citing retrieved passages, tool-call format. Behavior is stable; facts are not.
+**What fine-tuning *is* good for here:** teaching the model the *behavior* — an organisation's answer format, terminology usage, refusal policy, citing retrieved passages, tool-call format. Behavior is stable; facts are not.
 
 **Typical correct architecture:** RAG for facts + (optionally) a small fine-tune for format and style.
 </details>
@@ -389,10 +392,11 @@ flowchart LR
 
 ### 1.6 Company application
 Map to your stack:
+
 - **Open WebUI / Hermes skills and agent profiles** = prompting and tool configuration. Exhaust this lever first.
 - **Enterprise knowledge** (Confluence, Jira, code, requirements) = RAG (Track 5).
 - **Fine-tuning candidates** = structured extraction, classification/routing, house-style generation, tool-call reliability, cost reduction through a smaller local model.
-- **Claude (hosted)** is not fine-tunable on your GPUs. It remains the quality baseline and likely the LLM judge (subject to data-privacy approval, see §19).
+- **The hosted cloud LLM** is not fine-tunable on your GPUs. It remains the quality baseline and likely the LLM judge (subject to data-privacy approval, see Section 19).
 
 ### 1.7 Engineering trade-offs (summary)
 - Prompting is cheapest to change, most expensive per request at scale.
@@ -422,7 +426,7 @@ Answer every line in writing. **Fine-tune only if all "must" lines are YES.**
 | 3 | Is the remaining gap about behavior/format/style/cost, not missing or changing facts? | must |
 | 4 | Do you have (or can generate and validate) at least hundreds of high-quality examples? | must |
 | 5 | Is the task stable (spec unlikely to change monthly)? | should |
-| 6 | Are you legally allowed to use the data and the base model for this purpose (§19)? | must |
+| 6 | Are you legally allowed to use the data and the base model for this purpose (Section 19)? | must |
 | 7 | Do you have a held-out eval set that no training data touched (M4)? | must |
 | 8 | Can you serve and version the result (Layer 4)? | must |
 | 9 | Is there a plan to detect regressions after future base-model upgrades? | should |
@@ -433,7 +437,7 @@ Answer every line in writing. **Fine-tune only if all "must" lines are YES.**
 2. **Classification / routing / extraction** where a small tuned model matches a large one at a fraction of cost and latency.
 3. **House style and terminology** (report templates, tone, naming conventions).
 4. **Domain syntax** the base model handles poorly (internal DSLs, specific configuration formats). Verify with baselines first.
-5. **Distillation**: teaching a small model the behavior of a larger one on a narrow task (check output-usage license terms, §19).
+5. **Distillation**: teaching a small model the behavior of a larger one on a narrow task (check output-usage license terms, Section 19).
 6. **Latency/cost**: shorter prompts because behavior is learned.
 7. **Privacy/sovereignty**: the task must run on-premises; a small tuned local model replaces a hosted call.
 
@@ -449,6 +453,7 @@ Answer every line in writing. **Fine-tune only if all "must" lines are YES.**
 ### 2.5 Cost model (formulas, no invented prices)
 
 Let:
+
 - $C_{host}$ = per-request cost of the hosted solution (prompt + completion tokens × price).
 - $N$ = requests per month.
 - $C_{train}$ = one-time training + data + eval effort (GPU-hours × cost + engineer-hours × cost).
@@ -460,15 +465,16 @@ Break-even months $= C_{train} / S$ (valid only if $S > 0$).
 
 **Insight:** if $N$ is small, hosted prompting almost always wins. Fine-tuning for cost reduction only pays at volume or when privacy forbids hosted use.
 
-### 2.6 Failure modes of customization (preview; details in §18)
+### 2.6 Failure modes of customization (preview; details in Section 18)
 Catastrophic forgetting, overfitting, format collapse, hallucinated "knowledge", evaluation leakage creating false confidence, license violations, data leakage across permission boundaries.
 
 ### 2.7 Company application
 Draft three real candidates and run the checklist:
+
 1. Diagnostic log / DTC record → structured JSON triage.
 2. Requirement → test-case skeleton in house format.
 3. Jira ticket → component/priority routing.
-For each, write a **decision record** (template in §21.1).
+For each, write a **decision record** (template in Section 21.1).
 
 ### 2.8 Assessment
 1. Fill the checklist for one use case above, with real numbers for the baseline.
@@ -544,10 +550,11 @@ flowchart TD
 | Kind | How | Risk |
 |---|---|---|
 | **Programmatic** | Code generates inputs and **ground-truth outputs** | Distribution too clean/templated; model learns the generator, not the real task |
-| **LLM-generated (teacher)** | A stronger model writes inputs and/or outputs | Teacher errors become labels; **license terms on using outputs** (§19); style homogeneity |
+| **LLM-generated (teacher)** | A stronger model writes inputs and/or outputs | Teacher errors become labels; **license terms on using outputs** (Section 19); style homogeneity |
 | **Human-seeded + LLM-augmented** | Experts write seeds, LLM varies | Leakage if seeds and variants cross splits |
 
 **Hard rules for synthetic data:**
+
 1. **Split before you augment.** All variants of one seed live in one split (group split).
 2. Keep ground-truth *programmatic* wherever possible (the oracle is code, not an LLM).
 3. Include **realistic noise**: typos, truncated logs, mixed formats, empty fields.
@@ -683,6 +690,7 @@ For an accuracy $p$ measured on $n$ independent items, the standard error is $\s
 | 1000 | ≈ ±3.1 points |
 
 Consequences:
+
 - A 2-point improvement is **not detectable** with 100 items.
 - Comparing two models on the **same** items uses a **paired** test (McNemar or paired bootstrap), which is more powerful than comparing two independent intervals.
 - Report slices with their own n; small slices have wide intervals.
@@ -947,6 +955,7 @@ $$h = W_0 x + \frac{\alpha}{r} B (A x)$$
 Define the scale $s = \alpha / r$.
 
 **Parameter counts per adapted matrix**
+
 - Full: $d_{out}\, d_{in}$
 - LoRA: $r\,(d_{in} + d_{out})$
 
@@ -1189,6 +1198,7 @@ flowchart TD
 ```
 
 Key points:
+
 - The adapter learned to compensate **NF4 base errors**. Merging into the bf16 base and serving in bf16 changes the numerical situation slightly; merging then re-quantizing changes it again. Always re-run the evaluation suite on the **exact artifact you deploy**.
 - Do not merge into dequantized NF4 weights and call it equivalent without testing. The commonly recommended route is merging into the original 16-bit weights (`VERIFY` PEFT docs).
 
@@ -1369,6 +1379,7 @@ flowchart TD
 ### 10.2 GPU requirements — how to estimate (formulas, assumptions explicit)
 
 **Static memory (bytes):**
+
 - Base weights: $N \cdot b_w$ where $b_w$ = 2 (bf16), ≈0.52 (NF4 + double-quant; $4.13/8$).
 - Adapter (LoRA parameters $N_{lora}$): fp32 weights 4 + fp32 gradients 4 + Adam states 8 = **16 bytes per adapter parameter** (conservative).
 - Optimizer for full fine-tuning: see 6.6.
@@ -1376,6 +1387,7 @@ flowchart TD
 **Activation memory** (qualitative): grows ≈ linearly with batch size × sequence length × layers × hidden size. Reduce via smaller micro-batch (compensate with gradient accumulation), gradient checkpointing, shorter sequences, FlashAttention-class kernels (`VERIFY` support in your stack).
 
 **Compute / time estimate**
+
 - Dense transformer training FLOPs ≈ $6\,N\,D$ for full fine-tuning ($N$ params, $D$ tokens).
 - With a frozen base, weight-gradient work for the base disappears: forward ≈ $2ND$, backward through activations ≈ $2ND$ → roughly **$4ND$** (approximation; adapters and checkpointing add some).
 - Time ≈ FLOPs / (peak FLOP/s × MFU), where MFU (model FLOPs utilization) for small-batch fine-tuning is often low (assume 20–40%; this is an **assumption**, measure yours).
@@ -1422,8 +1434,8 @@ if __name__ == "__main__":
 - **VRAM size is usually the first constraint**; bandwidth and tensor-core generation affect speed.
 - bf16 needs hardware support (recent NVIDIA architectures); otherwise fp16 with loss scaling (`VERIFY` your GPU).
 - Start with a **small model (0.5–3 B)** on a single consumer or cloud GPU to validate the pipeline cheaply. Scale up only after the pipeline and evals work.
-- For company hardware planning (multi-GPU, interconnect, cluster), defer to **Track 9**.
-- Cloud rental for experiments is legitimate **only if** the data may leave the company; with synthetic data it can (decide formally).
+- For own hardware planning (multi-GPU, interconnect, cluster), defer to **Track 9**.
+- Cloud rental for experiments is legitimate **only if** the data may leave the organisation; with synthetic data it can (decide formally).
 
 ### 10.5 Experiment tracking and reproducibility
 Record for every run: base model id **and revision hash**, dataset version/hash, code commit, library versions, hyperparameters, seed, hardware, wall-clock, tokens/second, peak memory, val metrics, artifact hash. Use a simple JSON file per run if you do not have MLflow yet.
@@ -1589,7 +1601,7 @@ def cohens_kappa(labels_a, labels_b):
 **Interpretation of kappa** (common convention, not a law): <0.2 poor, 0.2–0.4 fair, 0.4–0.6 moderate, 0.6–0.8 substantial, >0.8 near-perfect. Require substantial agreement with humans on a calibration set before trusting the judge for decisions.
 
 ### 12.6 Privacy constraint for judges
-Sending company data to a hosted judge (e.g., Claude via the company's approved channel) is a **data-processing decision**, not a technical default. Confirm contractual and policy approval (§19). Alternative: a local open-weight judge (weaker, but private), validated against humans.
+Sending internal data to a hosted judge (e.g., a hosted cloud LLM via an organisation's approved channel) is a **data-processing decision**, not a technical default. Confirm contractual and policy approval (Section 19). Alternative: a local open-weight judge (weaker, but private), validated against humans.
 
 ### 12.7 When not to use a judge
 When a programmatic oracle exists (use it), when the task is safety-critical without human review, or when the judge's agreement with humans on your task has not been measured.
@@ -1649,7 +1661,7 @@ Use the same statistics as M4. A pairwise win-rate with $n$ decided comparisons 
 Cohen's kappa (two raters), Krippendorff's alpha (multiple raters, missing data). Low agreement means the task definition or guideline is ambiguous — fix the guideline before collecting more labels.
 
 ### 13.7 Privacy and ethics
-Raters see company data: apply access control, NDAs, and minimization (de-identify). Keep rater identities pseudonymous in stored data.
+Raters see internal data: apply access control, NDAs, and minimization (de-identify). Keep rater identities pseudonymous in stored data.
 
 ### 13.8 Assessment
 1. Write a 10-line guideline for rating requirement-to-test-case quality.
@@ -1714,7 +1726,7 @@ Never invent thresholds from nowhere: derive them from (a) current production pe
 # test_model_gate.py — run in CI after the eval runner has produced results.json
 import json, math, pytest
 from pathlib import Path
-from stats import wilson          # from §4.7
+from stats import wilson          # from Section 4.7
 
 R = json.loads(Path("results/candidate.json").read_text())
 B = json.loads(Path("results/baseline.json").read_text())
@@ -1760,7 +1772,7 @@ Deployment is a **multi-criteria decision**: quality, safety, cost, latency, ope
 
 | ID | Candidate | Role |
 |---|---|---|
-| C0 | Hosted model (Claude) + prompt (+ RAG) | Quality reference, fastest path |
+| C0 | Hosted cloud model + prompt (+ RAG) | Quality reference, fastest path |
 | C1 | Open-weight base + prompt (+ RAG) | Cheapest local baseline |
 | C2 | Open-weight + LoRA/QLoRA adapter | The fine-tuning hypothesis |
 | C3 | Larger open-weight + prompt | "Just use a bigger model" alternative |
@@ -1779,7 +1791,7 @@ Deployment is a **multi-criteria decision**: quality, safety, cost, latency, ope
 | Legal/licensing clarity | 0.05 | | | | |
 | **Weighted score** | 1.00 | | | | |
 
-Scores: normalize each criterion to 0–1 using stated min/max. **Hard constraints** (e.g., "data may not leave the company", "must run on 1 GPU") are pass/fail filters applied **before** weighting. Weights reflect your organization, not mine — set them with stakeholders before seeing results.
+Scores: normalize each criterion to 0–1 using stated min/max. **Hard constraints** (e.g., "data may not leave the organisation", "must run on 1 GPU") are pass/fail filters applied **before** weighting. Weights reflect your organization, not mine — set them with stakeholders before seeing results.
 
 ### 15.4 Deployment decision flow
 
@@ -1874,8 +1886,8 @@ track6/
   data/                  # generated JSONL, read-only after freezing
   src/
     gen_data.py          # synthetic generator (Lab 1)
-    audit.py             # leakage audit (§4.6)
-    stats.py             # wilson, paired_bootstrap, mcnemar_exact (§4.7)
+    audit.py             # leakage audit (Section 4.6)
+    stats.py             # wilson, paired_bootstrap, mcnemar_exact (Section 4.7)
     evaluate.py          # eval harness
     train_manual.py      # educational SFT + QLoRA loop
     train_trl.py         # same with TRL (production-style)
@@ -1911,14 +1923,14 @@ track6/
 
 (Other bits are ignored in this lab by design.)
 
-**Eval spec for Lab 1** (use §4.4 template): REQ-01 valid JSON ≥ 99%; REQ-02 exact match; REQ-03 flag accuracy; slices per template family; OOD families D and E held out from training.
+**Eval spec for Lab 1** (use Section 4.4 template): REQ-01 valid JSON ≥ 99%; REQ-02 exact match; REQ-03 flag accuracy; slices per template family; OOD families D and E held out from training.
 
 ### L1.2 Generator — `src/gen_data.py`
 
 ```python
 """
 gen_data.py — programmatic synthetic data with a ground-truth oracle.
-Design decisions (each one prevents a leakage type from §4.2):
+Design decisions (each one prevents a leakage type from Section 4.2):
   * Events are the GROUP unit. Splits are made over event_ids, then events are rendered
     into one or two log formats ("template families").
   * Families D and E appear ONLY in test_ood: tests generalization to unseen formats.
@@ -2236,7 +2248,7 @@ if __name__ == "__main__":
     main(p.parse_args())
 ```
 
-**Remember to record the run** (§10.5): base revision hash, data hashes, config, versions, peak memory, tokens/s.
+**Remember to record the run** (Section 10.5): base revision hash, data hashes, config, versions, peak memory, tokens/s.
 
 ### L1.6 Same training with TRL (production-style) — `src/train_trl.py`
 
@@ -2313,12 +2325,13 @@ print("McNemar n01, n10, p:", mcnemar_exact(a, b))
 ```
 
 **Questions to answer in your lab report**
+
 1. Did the tuned model beat the *best-prompt* baseline on ID and OOD? With what confidence?
 2. Which failure categories disappeared, which remain, which are new?
 3. What happened on the held-out families D/E relative to A/B/C? What does that say about what was learned (format, not understanding)?
 4. What is the cost of the improvement (training time, peak memory, maintenance)?
-5. Run the general-capability check (§11.5). Did it regress?
-6. Write the deployment decision record (§21.1).
+5. Run the general-capability check (Section 11.5). Did it regress?
+6. Write the deployment decision record (Section 21.1).
 
 **Hyperparameter exercises (use validation only):** rank 4 vs 16 vs 64; learning rate 5e-5 vs 2e-4 vs 5e-4; target modules attention-only vs all-linear; dataset size 200 / 1000 / 2400 (learning curve). Plot val metric vs dataset size to decide whether more data is worth generating.
 
@@ -2401,6 +2414,7 @@ flowchart TD
 **Metrics:** exact-match accuracy per evaluation, with Wilson CIs.
 
 **Expected pattern (hypothesis — your numbers decide):**
+
 - Eval A: partial or imperfect recall even on facts the model was trained on, especially on held-out phrasings.
 - Eval B: the tuned model answers with **v1** values for changed facts (stale), at a rate near its Eval A accuracy.
 - Eval C: near-perfect when the context contains the answer (limited by the model's reading ability), with **zero training**.
@@ -2445,7 +2459,7 @@ Knowledge in a fine-tuned model is **distributed, implicit, lossy and unscoped**
 | Brittleness to distribution shift | Held-out template families test this (Lab 1 OOD) |
 | Maintenance burden | Each base-model upgrade invalidates adapters |
 | Evaluation burden | Requires continuous measurement |
-| Memorization/leakage | Sensitive training content can be extracted (§19) |
+| Memorization/leakage | Sensitive training content can be extracted (Section 19) |
 | Overfitting on small data | Looks great on train, fails on novel inputs |
 | Reproducibility | Hardware, library versions, nondeterminism |
 
@@ -2466,7 +2480,7 @@ flowchart TD
 ### 17.5 Assessment
 1. Rewrite Q1's answer in your own words with at least five distinct arguments.
 2. A manager says "the model answered correctly after fine-tuning, so it knows our process." What is wrong with that inference?
-3. Name two company tasks in your ecosystem where fine-tuning is appropriate and two where it is not.
+3. Name two internal tasks in your ecosystem where fine-tuning is appropriate and two where it is not.
 
 ---
 
@@ -2479,7 +2493,7 @@ flowchart TD
 | Loss does not decrease | LR too low/high; labels all `-100`; frozen everything; wrong target modules | Count tokens with label ≠ -100; `print_trainable_parameters()` |
 | Loss NaN/inf | fp16 overflow; LR too high; bad data (empty targets) | Use bf16 if supported; lower LR; validate data |
 | Val loss ↑, train loss ↓ | Overfitting; duplicates; too many epochs/rank | Early stopping; more/diverse data; lower rank |
-| Great val, poor test | Leakage in val or distribution shift | Audit (§4.6); OOD slices |
+| Great val, poor test | Leakage in val or distribution shift | Audit (Section 4.6); OOD slices |
 | Tuned worse than baseline prompt | Weak data; wrong task fit; train on prompts | Read failures; verify masking; improve data first |
 | Valid JSON ↓ after tuning | Truncated targets in data; max_len too small | Token-length histogram; raise max_len |
 | General ability dropped | LR/epochs too high; narrow data | Lower LR; mix in general instruction data; smaller rank |
@@ -2492,7 +2506,7 @@ flowchart TD
 
 ## 19. Licensing and data privacy
 
-> **Not legal advice.** These are engineering checklists. Final decisions need your company's legal, compliance and data-protection functions. Licenses and provider terms change — `VERIFY` every item against the current text.
+> **Not legal advice.** These are engineering checklists. Final decisions need your organisation's legal, compliance and data-protection functions. Licenses and provider terms change — `VERIFY` every item against the current text.
 
 ### 19.1 Three separate legal objects
 
@@ -2524,7 +2538,7 @@ Typical license families you will meet: permissive (e.g., Apache-2.0, MIT), "com
 | **Ownership and contractual rights** | Data from OEM customers, suppliers or end clients (in your case multiple OEM and Tier-1 relationships) is typically governed by NDAs and contracts. **Assume you may NOT train on it unless a contract or written approval says so.** Same for code and specs under customer IP terms. |
 | **Personal data** | Names, emails, employee IDs, VINs linked to persons, location traces. Privacy law (e.g., GDPR where applicable) requires a legal basis, purpose limitation, minimization and the ability to honor rights such as deletion. Weights complicate deletion. |
 | **Secrets** | API keys, credentials, internal URLs in tickets/logs/code. Scrub; training can memorize and regurgitate. |
-| **Classification** | Confidential/restricted data entering weights loses access control (§17). Train only data whose most permissive audience equals the model's audience. |
+| **Classification** | Confidential/restricted data entering weights loses access control (Section 17). Train only data whose most permissive audience equals the model's audience. |
 | **Third-party documents** | Standards (ISO/AUTOSAR text), vendor docs, copyrighted material: license may forbid copying/derivative use. |
 | **Retention** | Training sets are copies of sensitive data; apply retention and access policies; log who accessed them. |
 | **Where it runs** | Cloud GPU rental sends data to a third party: needs a data-processing agreement and policy approval. On-prem GPUs avoid this (Track 9). |
@@ -2540,15 +2554,15 @@ Typical license families you will meet: permissive (e.g., Apache-2.0, MIT), "com
 | Does the open-weight model's own license restrict use of its outputs? | Check (some licenses have conditions on output use for training) |
 | Can you avoid the issue? | Prefer **programmatic synthetic data** (like Lab 1) and human-written data where possible |
 
-### 19.5 Hosted LLM as judge or teacher (Claude, etc.)
-- Treat each call as **sending data to a processor**. Confirm the company's agreement, data-retention and training-use terms for the exact product/API in use (`VERIFY` current provider terms).
+### 19.5 Hosted LLM as judge or teacher (hosted proprietary models)
+- Treat each call as **sending data to a processor**. Confirm an organisation's agreement, data-retention and training-use terms for the exact product/API in use (`VERIFY` current provider terms).
 - Use synthetic or de-identified data for judges when approvals are pending.
 - Log what was sent (audit).
 
 ### 19.6 Governance checklist before any training run
 
 ```text
-[ ] Use case approved by owner; decision record exists (§21.1)
+[ ] Use case approved by owner; decision record exists (Section 21.1)
 [ ] Base model license reviewed for this size/revision and intended use
 [ ] Every data source listed with owner, contract basis, classification
 [ ] Personal data and secrets removed or legally cleared
@@ -2593,7 +2607,7 @@ Build a small RAG over synthetic engineering documents (Track 5). Measure answer
 Take 10 tools used by a Hermes agent profile. Measure tool-call validity and argument accuracy with a prompt-only small local model. Generate synthetic tool-call data **from the tool schemas** (programmatic oracle). Fine-tune. Evaluate with schema validation and execution in a sandbox. Decide if tuning beats better tool descriptions (Track 4 skills).
 
 ### 20.4 Project Delta — "Provider switching with evaluation" (Tracks 6 + 8)
-In the desktop-app harness, add the tuned local model as a provider next to hosted Claude. Use your eval suite to compare providers per task type and route accordingly. Keep Open WebUI/Hermes replaceable: the eval harness must depend only on a provider interface (OpenAI-compatible or your own), not on a specific tool.
+In the desktop-app harness, add the tuned local model as a provider next to the hosted cloud LLM. Use your eval suite to compare providers per task type and route accordingly. Keep Open WebUI/Hermes replaceable: the eval harness must depend only on a provider interface (OpenAI-compatible or your own), not on a specific tool.
 
 ### 20.5 Dependencies for the whole program
 
@@ -2621,8 +2635,8 @@ Baseline results (with CIs): ...
 Decision: ...
 Rationale: gap type (instruction / knowledge / behavior / capability / cost)
 Risks: forgetting, leakage, licensing, maintenance
-Data rights: sources, approvals (§19.6)
-Cost estimate: training, serving, maintenance, break-even (§2.5)
+Data rights: sources, approvals (Section 19.6)
+Cost estimate: training, serving, maintenance, break-even (Section 2.5)
 Rollback plan: ...
 Review date / triggers for re-evaluation: new base model, spec change, drift
 Approvals: owner / security / legal
@@ -2706,6 +2720,7 @@ Next step requested: Assess Module __ / continue Module __ / debug __
 ## 24. References (all `VERIFY` current versions/URLs)
 
 **Papers**
+
 - Hu et al., *LoRA: Low-Rank Adaptation of Large Language Models*, arXiv:2106.09685
 - Dettmers et al., *QLoRA: Efficient Finetuning of Quantized LLMs*, arXiv:2305.14314
 - Aghajanyan et al., *Intrinsic Dimensionality Explains the Effectiveness of Language Model Fine-Tuning*, arXiv:2012.13255
@@ -2723,6 +2738,7 @@ Next step requested: Assess Module __ / continue Module __ / debug __
 - Berglund et al., *The Reversal Curse*, arXiv:2309.12288
 
 **Official documentation to consult (current versions)**
+
 - Hugging Face: Transformers, PEFT, TRL, Datasets, Accelerate (huggingface.co/docs)
 - bitsandbytes documentation
 - PyTorch (pytorch.org)
@@ -2737,15 +2753,15 @@ Next step requested: Assess Module __ / continue Module __ / debug __
 
 | Project requirement | Where satisfied |
 |---|---|
-| One subject at a time, no dumping | Modules are separate with gates (§4); use §0 loop |
-| 7-step methodology | Each module: fundamentals, internals, architecture, implementation, company application, trade-offs, assessment |
-| Five-layer architecture | §2 and per-module "company application" |
-| Do not assume ML knowledge; diagnostic first | §6 diagnostic, starting level rule |
+| One subject at a time, no dumping | Modules are separate with gates (Section 4); use Section 0 loop |
+| 7-step methodology | Each module: fundamentals, internals, architecture, implementation, real-world application, trade-offs, assessment |
+| Five-layer architecture | Section 2 and per-module "real-world application" |
+| Do not assume ML knowledge; diagnostic first | Section 6 diagnostic, starting level rule |
 | Frameworks after concepts | M5–M7 before M9 |
 | Verify facts, mark uncertainty | `VERIFY` markers; honesty notes at top |
-| Hosted vs local models distinguished | §2 table, M15 candidates, §19.5 |
-| Licensing and privacy | §19 |
-| Progress record and handoffs | §4.2, §22 |
-| Cross-track integration | §3 and §20 |
+| Hosted vs local models distinguished | Section 2 table, M15 candidates, Section 19.5 |
+| Licensing and privacy | Section 19 |
+| Progress record and handoffs | Section 4.2, Section 22 |
+| Cross-track integration | Section 3 and Section 20 |
 
 *End of document.*

@@ -3,7 +3,7 @@ title: "Labs"
 toc: false
 ---
 
-Every lab has a **Simulated** version on Northwind Mobility, a fictional supplier of embedded EV-charging and powertrain software with two confidential customer projects, and an **Apply at your company** variant. All names and data are fictional and synthetic.
+Every lab has a **Simulated** version on Northwind Mobility, a fictional supplier of embedded EV-charging and powertrain software with two confidential customer projects, and an **Apply it in a real organisation** variant. All names and data are fictional and synthetic.
 
 The instructions are on this site. The runnable code, data generator, evals and deployment files are in the `labkit/` folder of the repository: clone it as described in [Lab 00](../labkit/labs/lab-00-setup.md). Interfaces, ports and data schema: `labkit/CONTRACT.md`.
 
@@ -19,6 +19,6 @@ The instructions are on this site. The runnable code, data generator, evals and 
 | [08 Production and security](../labkit/labs/lab-08-production-security.md) | 8 | TLS proxy, identity, secrets, backups, runbook, attack tests | SYS, FDE (AIE: attack tests) |
 | [09 Engagement](../labkit/labs/lab-09-engagement.md) | 9 | Simulated delivery engagement pack | FDE, PO (SYS: internal-customer variant) |
 | [10 Portfolio and business case](../labkit/labs/lab-10-portfolio-and-business-case.md) | 10 | Use-case scoring, business case, AI policy, 90-day roadmap | PO, SYS |
-| [11 Orchestrator design](../labkit/labs/lab-11-orchestrator-design.md) | 11 | ADRs, threat model, run-token spike | SYS (AIE, FDE: design part) |
+| [11 Multi-tenant supervisor design](../labkit/labs/lab-11-orchestrator-design.md) | 11 | ADRs, threat model, scoped-token spike | SYS (AIE, FDE: design part) |
 
 Reference solutions sit in the same folder as the code (`labkit/services/`, `labkit/evals/`, `labkit/deploy/`). Try each lab before you read them. The offline test suite (`pytest` in `labkit/`) needs no model and no Docker.

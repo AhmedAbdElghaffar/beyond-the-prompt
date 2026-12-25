@@ -8,7 +8,7 @@ toc: false
 page-layout: full
 ---
 
-A time-boxed program (6, 8 or 12 weeks) for engineers who want to work, and pass interviews, as an **AI Engineer**, an **AI Systems / Transformation Engineer** (often the company's AI platform admin), a **Forward Deployed Engineer**, or an **AI Product Owner**. It fits any company adopting AI, with a lens on regulated and safety-critical engineering. Readers are expected to know Python.
+A time-boxed program (6, 8 or 12 weeks) for engineers who want to work, and pass interviews, as an **AI Engineer**, an **AI Systems / Transformation Engineer** (often an organisation's AI platform admin), a **Forward Deployed Engineer**, or an **AI Product Owner**. It fits any company adopting AI, with a lens on regulated and safety-critical engineering. Readers are expected to know Python.
 
 ## Pick your role {#pick-your-role}
 
@@ -24,7 +24,7 @@ Your choice is saved in this browser only. It sets the depth shown at the top of
 |---|---|
 | [**The book**](../book/00-How-to-Use.md) | 13 chapters and 5 appendices. Each chapter has a Core part, a Wider view, a lab, common mistakes, interview questions and pointers to go deeper. |
 | [**Study map**](study-map.qmd) | Your chapters in order, how deep to go, hours, and a week-by-week plan. |
-| [**Labs**](labs.qmd) | Hands-on work on a fictional company, Northwind Mobility, plus an "apply at your company" variant for each lab. |
+| [**Labs**](labs.qmd) | Hands-on work on a fictional company, Northwind Mobility, plus an "apply it in a real organisation" variant for each lab. |
 | [**Self-assessment**](self-assessment.qmd) | The questions for your role, with the key points of a good answer. Mark what you can do and get a gap list. |
 | [**Deep reference tracks**](../book/Appendix-C-Track-Map.md) | 13 long reference files behind the chapters, for depth after the book. |
 | [**PDF edition**](../downloads/Beyond-the-Prompt.pdf) | The whole book (chapters and appendices) as one PDF. |
