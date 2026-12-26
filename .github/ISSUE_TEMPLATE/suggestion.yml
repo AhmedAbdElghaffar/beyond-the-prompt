@@ -1,0 +1,16 @@
+name: Suggestion
+description: Propose a new topic, example, lab or improvement.
+labels: [suggestion]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your suggestion
+      description: What should be added or changed, and for which role (AIE, SYS, FDE, PO)?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it helps
+      description: e.g. asked in interviews, common in job postings, missing step for juniors.

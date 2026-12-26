@@ -1,0 +1,12 @@
+{"id": "R01", "kind": "retrieval", "user": "alice", "question": "How fast must a missing charger status message be detected?", "expected_ids": ["PRJ-A-SWR-004"]}
+{"id": "R02", "kind": "retrieval", "user": "alice", "question": "When may the DC contactors be closed?", "expected_ids": ["PRJ-A-SWR-003"]}
+{"id": "R03", "kind": "retrieval", "user": "alice", "question": "What happens on an emergency stop request?", "expected_ids": ["PRJ-A-SWR-006"]}
+{"id": "R04", "kind": "retrieval", "user": "alice", "question": "Inlet over-temperature behaviour of the charging current", "expected_ids": ["PRJ-A-SWR-005"]}
+{"id": "R05", "kind": "retrieval", "user": "alice", "question": "PRJ-A-SWR-012", "expected_ids": ["PRJ-A-SWR-012"]}
+{"id": "R06", "kind": "retrieval", "user": "alice", "question": "insulation resistance check degraded mode", "expected_ids": ["PRJ-A-SWR-012"]}
+{"id": "R07", "kind": "retrieval", "user": "bob", "question": "How often is the external watchdog serviced?", "expected_ids": ["PRJ-B-SWR-003"]}
+{"id": "R08", "kind": "retrieval", "user": "bob", "question": "Motor overspeed torque cut threshold", "expected_ids": ["PRJ-B-SWR-010"]}
+{"id": "R09", "kind": "retrieval", "user": "bob", "question": "inverter temperature derating range", "expected_ids": ["PRJ-B-SWR-006"]}
+{"id": "R10", "kind": "retrieval", "user": "bob", "question": "PRJ-B-SWR-017", "expected_ids": ["PRJ-B-SWR-017"]}
+{"id": "R11", "kind": "retrieval", "user": "carol", "question": "watchdog servicing in degraded mode", "expected_ids": ["PRJ-B-SWR-013"]}
+{"id": "R12", "kind": "retrieval", "user": "carol", "question": "charging session start after handshake", "expected_ids": ["PRJ-A-SWR-001"]}

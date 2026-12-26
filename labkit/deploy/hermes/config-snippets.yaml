@@ -1,0 +1,32 @@
+# [EDU] Snippets to merge into ~/.hermes/profiles/northwind-eng/config.yaml.
+# Key names follow the public docs and a working deployment, but they change between versions:
+# open the generated config.yaml first and adapt. [VERIFY 2026-12]
+
+# 1. Model: point the harness at the lab gateway (OpenAI-compatible), not at a provider directly.
+#    Then the gateway decides hosted vs local, logs usage, and enforces the confidential rule.
+model:
+  provider: custom                       # "custom OpenAI-compatible endpoint" [VERIFY value]
+  base_url: http://127.0.0.1:4000/v1     # the lab gateway (Hermes runs on the host)
+  api_key_env: NW_GATEWAY_KEY            # [VERIFY] some versions read the key from a fixed variable
+  default: nw-confidential               # project data -> local model only
+
+# 2. Sandbox: agent commands run in a container, not on the host. The host .env is not visible there.
+terminal:
+  backend: docker
+  # Mount ONLY this profile's upload folder, read-only. Never the parent folder of all teams.
+  docker_extra_args: "-v /srv/northwind-exchange/northwind-eng:/workspace/inbox:ro"
+
+# 3. Memory: shared by every user of the profile and injected into every prompt.
+#    Off by default for project assistants; turn on only with an admin review routine.
+memory:
+  memory_enabled: false
+  user_profile_enabled: false
+
+# 4. MCP: register the lab's northwind-mcp server (streamable HTTP).
+#    The docs describe MCP servers per profile (an `mcp.json` file in some versions, a
+#    `mcp_servers:` block in config.yaml in others). Use the one your version documents. [VERIFY]
+mcp_servers:
+  northwind:
+    url: http://127.0.0.1:8100/mcp
+    # The MCP server filters by user. Hermes' API calls do not carry the Open WebUI user by default,
+    # so in the lab the server sees one identity per profile. Lab 08 discusses passing the end user.

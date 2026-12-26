@@ -1,0 +1,7 @@
+id,use_case,users,frequency_per_week,value_V_1to5,feasibility_F_1to5,risk_R_1to5,priority_V*F*(6-R),risk_tier,decision,evidence_note,scored_by
+UC1,Requirement Q&A with sources per project,120,5,4,4,2,64,T2,Pilot now,Baseline: time-study of 10 searches (to measure),PO + data owner + quality
+UC2,Issue and meeting summaries,150,3,2,5,1,50,T1,Standard governed chat,No project needed,PO
+UC3,Requirement quality check (vague/duplicate/untestable),40,10,3,4,2,48,T2,Pilot now,Planted defects in dataset give an eval set,PO + requirements lead
+UC4,Unit-test drafts from a requirement (human reviewed),60,4,4,3,3,36,T2,After UC1,Needs eval set and reviewer capacity,PO + test lead + quality
+UC5,Customer release notes from issues,10,1,3,4,4,24,T3,Later,Customer-facing; review process needed,PO + customer manager
+UC6,Safety analysis (FMEA) text generation,15,1,5,2,5,10,T3,Not now,High risk; weak feasibility,PO + safety manager

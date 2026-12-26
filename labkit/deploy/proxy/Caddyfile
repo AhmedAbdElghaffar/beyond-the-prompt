@@ -1,0 +1,73 @@
+# [PROTO] Lab 08 reverse proxy (Caddy). The single entry point of the Northwind lab platform (fictional).
+# [VERIFY 2026-12] directive names against the Caddy docs for your version.
+#
+# NW_SITE=localhost  -> Caddy's internal CA issues a local certificate (trust it once, see lab step 3)
+# NW_SITE=ai.example.org -> automatic public certificate via ACME (needs DNS + ports 80/443 reachable)
+
+{$NW_SITE:localhost} {
+	# Local CA for localhost. Remove this line for a real domain.
+	tls internal
+
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "no-referrer"
+		X-Frame-Options "DENY"
+		-Server
+	}
+
+	request_body {
+		max_size 25MB
+	}
+
+	# Never trust identity headers sent by the client: delete them before anything else.
+	request_header -X-User
+	request_header -X-User-Token
+
+	# Every API route needs a login; the shim answers 200 + identity headers, or 401.
+	@api path /api/* /mcp /mcp/*
+	forward_auth @api identity:9000 {
+		uri /auth
+		copy_headers X-User X-User-Token
+	}
+
+	handle_path /api/tracehub/* {
+		reverse_proxy tracehub:8000
+	}
+
+	handle_path /api/agent/* {
+		# Agent runs can be long: no buffering, generous timeouts.
+		reverse_proxy agent:8300 {
+			flush_interval -1
+			transport http {
+				read_timeout 300s
+			}
+		}
+	}
+
+	handle /mcp* {
+		reverse_proxy mcp:8100 {
+			flush_interval -1
+		}
+	}
+
+	# Chat front end. Streaming (SSE) must not be buffered.
+	handle {
+		reverse_proxy open-webui:8080 {
+			flush_interval -1
+			transport http {
+				read_timeout 300s
+			}
+		}
+	}
+
+	log {
+		output file /data/access.log {
+			roll_size 20MiB
+			roll_keep 5
+		}
+		format json
+	}
+}

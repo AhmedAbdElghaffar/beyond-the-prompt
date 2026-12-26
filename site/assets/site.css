@@ -1,0 +1,39 @@
+/* Chapter progress bar */
+.chapter-progress { display: flex; align-items: center; gap: .75rem; margin: .25rem 0 1rem; font-family: var(--bs-font-sans-serif, sans-serif); }
+.chapter-progress .bar { flex: 1; height: .45rem; background: rgba(127,127,127,.2); border-radius: .25rem; overflow: hidden; max-width: 28rem; }
+.chapter-progress .bar span { display: block; height: 100%; background: var(--bs-primary, #1f5f8b); }
+.chapter-progress .label { font-size: .8rem; opacity: .75; white-space: nowrap; }
+
+/* Role banner on chapter pages */
+.role-banner:empty { display: none; }
+.role-banner { border-left: 4px solid var(--bs-primary, #1f5f8b); padding: .4rem .8rem; margin-bottom: 1.25rem; background: rgba(31,95,139,.07); font-size: .92rem; }
+.role-banner p { margin: 0; }
+.role-banner.mode-core { border-left-color: #b7791f; background: rgba(183,121,31,.08); }
+.role-banner.mode-skim { border-left-color: #888; background: rgba(127,127,127,.08); }
+
+/* Home page picker */
+.picker-label { font-weight: 600; margin: 1rem 0 .4rem; font-family: var(--bs-font-sans-serif, sans-serif); }
+.picker-row { display: flex; flex-wrap: wrap; gap: .5rem; }
+.picker-row .btn { text-align: left; }
+.picker-next { margin-top: 1rem; font-weight: 600; }
+
+/* Study map */
+.study-path li { margin-bottom: .45rem; }
+.study-path .mode-badge { font-weight: 500; background: var(--bs-primary, #1f5f8b); }
+.study-path li.mode-core .mode-badge { background: #b7791f; }
+.study-path li.mode-skim .mode-badge { background: #888; }
+.study-path .hours, .study-path .note { font-size: .85rem; opacity: .8; }
+.study-path .labs { font-size: .85rem; }
+
+/* Self-assessment */
+.assess-item { border: 1px solid rgba(127,127,127,.25); border-radius: .4rem; padding: .7rem .9rem; margin: .6rem 0; }
+.assess-item .q { margin-bottom: .35rem; }
+.assess-item .level { background: #555; font-weight: 500; }
+.assess-item .proof { font-size: .85rem; opacity: .8; margin: .3rem 0 0; }
+.assess-item .marks { display: flex; gap: .4rem; margin-top: .5rem; }
+.assess-summary { position: sticky; top: 3.5rem; z-index: 2; background: var(--bs-body-bg, #fff); padding: .5rem 0; border-bottom: 1px solid rgba(127,127,127,.2); }
+.assess-summary p { margin: 0 0 .3rem; }
+
+/* Diagrams (rendered by Mermaid in the browser) */
+pre.btp-diagram { background: none; border: 0; text-align: center; white-space: pre; }
+.chapter-meta blockquote { font-family: var(--bs-font-sans-serif, sans-serif); font-size: .9rem; }

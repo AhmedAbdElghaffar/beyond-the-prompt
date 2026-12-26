@@ -1,0 +1,27 @@
+# Build output
+/_site/
+/_build/
+/.quarto/
+/_quarto-repo.yml
+/site/data/
+/downloads/
+*_files/
+*.typ.bak
+
+# Python
+__pycache__/
+.pytest_cache/
+.venv/
+*.pyc
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+
+# Secrets (never commit)
+.env
+*.pem
+private-patterns.txt
+
+**/*.quarto_ipynb

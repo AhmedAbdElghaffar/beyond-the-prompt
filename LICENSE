@@ -1,0 +1,17 @@
+Beyond the Prompt — Engineering, Running and Leading AI in Real Organizations:
+Building Systems People Can Trust
+
+Copyright (c) 2026 Ahmed AbdElghaffar Farag
+
+The text of this work (the book in book/, the reference tracks in tracks/, the
+tutor files in tutor/, the website pages in site/, and the lab instructions,
+templates and documentation in labkit/) is licensed under the Creative Commons
+Attribution-NonCommercial-ShareAlike 4.0 International License (CC BY-NC-SA 4.0).
+
+To view a copy of this license, visit
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+Full legal code: https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
+
+The source code in labkit/ (services, data generator, evals, deployment files,
+tests and tools) and the build scripts in meta/ are licensed separately under
+the MIT License: see labkit/LICENSE.

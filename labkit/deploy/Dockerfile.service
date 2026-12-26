@@ -1,0 +1,13 @@
+# [PROTO] One image for all Python lab services; the compose `command` picks the service.
+# syntax=docker/dockerfile:1
+FROM python:3.12-slim
+# [VERIFY] pin the base image by digest for anything beyond the lab
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+WORKDIR /app
+COPY requirements.txt ./
+RUN pip install --no-cache-dir -r requirements.txt
+COPY services ./services
+COPY evals ./evals
+COPY data/generate.py ./data/generate.py
+RUN useradd --create-home --uid 10001 app && chown -R app /app
+USER app
