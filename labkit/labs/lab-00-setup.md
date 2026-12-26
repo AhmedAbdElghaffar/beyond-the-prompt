@@ -53,11 +53,12 @@
 - `docs/defects.md` lists all 11 planted defects with evidence.
 - You can explain the project boundary in one sentence.
 
-## Apply at your company
+## Apply it in a real organisation
 
-Find out, without copying anything out of the company:
+Find out, without copying anything out of the organisation:
+
 - Which AI tools are sanctioned today, and which data classes may be used with them.
-- Whether your company has data separated by customer or project, and how access is controlled today (groups, repositories, tools).
+- Whether your organisation has data separated by customer or project, and how access is controlled today (groups, repositories, tools).
 - Who owns AI decisions (IT, security, an AI team, nobody yet).
 
 Write a half-page note for yourself. It tells you which "apply" variants of later labs you can do for real.

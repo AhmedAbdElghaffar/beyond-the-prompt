@@ -44,6 +44,16 @@ def body_of(path: Path) -> str:
     return text.rstrip() + "\n"
 
 
+MAX_W_IN = 6.3   # A4 text width with 2.4 cm margins is about 6.4 in
+MAX_H_IN = 8.6   # leave room for a caption on the page
+
+
+def _fit_image(m: "re.Match") -> str:
+    path, h, w = m.group(1), float(m.group(2)), float(m.group(3))
+    scale = min(1.0, MAX_W_IN / w, MAX_H_IN / h)
+    return f'image("{path}", height: {h * scale:.2f}in, width: {w * scale:.2f}in)'
+
+
 def main() -> int:
     if OUT.exists():
         shutil.rmtree(OUT)
@@ -86,6 +96,15 @@ format:
     env = dict(os.environ, BTP_PDF="1", BTP_ROOT=str(ROOT))
     quarto = os.environ.get("QUARTO", "quarto")
     subprocess.run([quarto, "render", "book.qmd", "--to", "typst"], cwd=OUT, env=env, check=True)
+
+    # Quarto gives each diagram its natural size, so wide or tall diagrams run off the page.
+    # Shrink every image to fit the text area (keeping its proportions), then compile again.
+    typ = OUT / "book.typ"
+    source = typ.read_text(encoding="utf-8")
+    fitted = re.sub(r'image\("([^"]+)", height: ([\d.]+)in, width: ([\d.]+)in\)', _fit_image, source)
+    if fitted != source:
+        typ.write_text(fitted, encoding="utf-8")
+        subprocess.run([quarto, "typst", "compile", "book.typ", "book.pdf"], cwd=OUT, env=env, check=True)
 
     pdf = OUT / "book.pdf"
     shutil.copy(pdf, ROOT / "_build" / PDF_NAME)

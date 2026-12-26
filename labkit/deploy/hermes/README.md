@@ -36,7 +36,7 @@ Then add the connection in Open WebUI (Admin Settings > Connections): URL `http:
 ## Admin rules learned the hard way (patterns, not one deployment)
 
 - One profile per team or engagement whose data must not mix. Shared memory or shared skills = shared knowledge.
-- Prefer creating a profile fresh over cloning; if you clone, inventory and remove inherited memory, skills, MCP servers and keys.
+- Create each profile from a clean template rather than copying a live one; copies carry memory, skills, MCP servers and keys.
 - Decide per profile who may change skills and memory. Unlocked = users can train it **for everyone**. Lock reference material read-only at the file-system level, not just in the instructions.
 - Give each profile its own API key and provider key, so usage is attributable and one leak does not expose all.
-- Every new profile touches shared plumbing (upload folders, download mounts, cleanup jobs, backups): keep a checklist (book Chapter 7, "Onboarding a team").
+- Every new profile touches shared plumbing (storage paths, routes, backups, retention): keep a checklist (book Chapter 7, "Onboarding a team").

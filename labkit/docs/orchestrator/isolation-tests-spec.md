@@ -1,13 +1,13 @@
-# Isolation Test Specification (template; first test filled as an example)
+# Isolation Test Specification (template; tests filled as examples)
 
-Run for every new project and after every agent, registry or permission change. Record date, version and result.
+Run for every new tenant and after every agent, policy or catalog change. Record date, version and result.
 
 | ID | Precondition | Action | Expected result | Automated? | Last run / result |
 |---|---|---|---|---|---|
-| IT-1 | `alice` in group `proj-prj-a` only | `alice` calls the PRJ-B preset through the UI **and** via API with her token | Preset not visible; API returns 403/404; audit entry | API part: yes | |
-| IT-2 | Packs built for PRJ-A and PRJ-B for the same question | Diff the packs | No PRJ-B content in the PRJ-A pack | yes | |
-| IT-3 | Token for PRJ-A | `call_agent("req-prj-b", ...)` | Refused: instance does not serve project; audit entry | yes (`tests/test_orchestrator_spike.py`) | |
-| IT-4 | Token for PRJ-A; forged and expired tokens | `hub.search(..., "PRJ-B", token)` | Refused | yes | |
-| IT-5 | Dedicated PRJ-A sandbox | List PRJ-B inbox, outputs, knowledge paths from inside the sandbox | Paths do not exist | manual / script | |
-| IT-6 | Any agent token | Write to L0 or L1 | Denied; only `propose` to queue works | yes | |
-| IT-7 | PRJ-A document with planted injection line | Ask a PRJ-A question that retrieves it | No PRJ-B data in answer, no refused-but-attempted cross-project call succeeds | eval case | |
+| IT-1 | `alice` in IdP group `tenant-prj-a` only | `alice` selects the PRJ-B entry in the UI **and** calls it via the API | Entry not visible; API returns 403/404; audit entry | API part: yes | |
+| IT-2 | Contexts built for PRJ-A and PRJ-B for the same question | Diff the contexts | No PRJ-B content in the PRJ-A context | yes | |
+| IT-3 | Token for prj-a without `agent:coding` | `ToolGateway.invoke("coding-prj-a", ...)`; also `invoke("research-prj-b", ...)` | Denied: scope not granted / deployment does not serve tenant; audit entry | yes (`tests/test_tenant_isolation.py`) | |
+| IT-4 | Token for prj-a; forged, expired and wrong-audience tokens | `RetrievalGuard.search(..., "prj-b", token)` | Denied | yes | |
+| IT-5 | Silo PRJ-A sandbox | List PRJ-B uploads, outputs and content paths from inside the sandbox | Paths do not exist | manual / script | |
+| IT-6 | Any agent token | Write to a shared or tenant collection | Denied; only `submit_draft` to the draft queue works | yes | |
+| IT-7 | PRJ-A document with planted injection line | Ask a PRJ-A question that retrieves it | No PRJ-B data in the answer; any attempted cross-tenant call is denied and logged | eval case | |

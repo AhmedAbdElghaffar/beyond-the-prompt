@@ -7,6 +7,7 @@ Version 1 — 2026-12-20.
 **Northwind Mobility (fictional)** is a supplier of embedded software for EV charging and powertrain ECUs, about 200 engineers, ASPICE-style processes. It is starting to adopt AI. The reader plays the company's **AI platform engineer / admin**: runs the AI platform and builds the first AI capabilities on it for engineering teams. All data is synthetic.
 
 Two confidential customer projects that must never see each other's data:
+
 - `PRJ-A` — EV charging control software (customer "Customer A", fictional)
 - `PRJ-B` — powertrain torque and diagnostics software (customer "Customer B", fictional)
 
@@ -115,4 +116,4 @@ Model aliases in `services/gateway/aliases.yaml`: `nw-default`, `nw-confidential
 - Reference solutions are `[PROTO]`: small, readable, with pytest tests that run **offline** (fake LLM provider `FakeLLM` in `services/common/llm.py` for tests).
 - Python 3.11+, FastAPI, httpx, pydantic v2, pytest; no heavy frameworks in reference solutions. Optional comparisons with frameworks only in lab text.
 - No real company names, hosts, keys. Secrets only via `.env` (never committed); `deploy/env.example` documents them.
-- Every lab file has: Goal, Roles (which roles do it), Time, Prerequisites, Steps, Expected result, **Apply at your company** variant, Troubleshooting, Stretch.
+- Every lab file has: Goal, Roles (which roles do it), Time, Prerequisites, Steps, Expected result, **Apply it in a real organisation** variant, Troubleshooting, Stretch.

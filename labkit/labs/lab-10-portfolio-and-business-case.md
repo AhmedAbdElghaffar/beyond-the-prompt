@@ -22,7 +22,7 @@ Everything is labelled **SIMULATED**. Templates: `docs/business/`.
 3. **Business case (2-3 h).** Fill `docs/business/business-case-one-pager.md` for the top use case:
    - Value with low / expected / high assumptions.
    - Hosted cost: measure tokens per task from your Lab 04-06 runs (gateway `usage.jsonl` or eval reports). If you have no runs, assume 12,000 input and 1,000 output tokens per task and say so.
-   - Private cost: use the placeholder structure from chapter 10 and Track 9 §7; label every number as a placeholder.
+   - Private cost: use the placeholder structure from chapter 10 and Track 9 Section 7; label every number as a placeholder.
    - Compute the break-even tokens per year.
    - Sensitivity table: three assumptions, does the decision flip?
    - State the deciding non-cost factor (Northwind's contracts forbid external processing of confidential specs).
@@ -37,11 +37,11 @@ Everything is labelled **SIMULATED**. Templates: `docs/business/`.
 - The business case states which numbers are placeholders and what the pilot will measure.
 - The executive summary fits on a phone screen.
 
-## Apply at your company
+## Apply it in a real organisation
 
-- Collect three real ideas from colleagues (10-minute conversations). Fill intake cards **without** confidential numbers or customer names leaving the company.
+- Collect three real ideas from colleagues (10-minute conversations). Fill intake cards **without** confidential numbers or customer names leaving the organisation.
 - Score them with the people who own data and risk, not alone.
-- Write the business case for the top one using your organization's real cost structure (internal rates), stored inside the company.
+- Write the business case for the top one using your organization's real cost structure (internal rates), stored inside the organisation.
 - Ask your manager to review the portfolio. This is a real deliverable: label it REAL in your own notes.
 
 ## Troubleshooting
@@ -57,4 +57,4 @@ Everything is labelled **SIMULATED**. Templates: `docs/business/`.
 
 - Add a fourth layer to the business case: cost of errors (rework time × error rate after review).
 - Model a hybrid router: share of requests that must stay local vs hosted, and the blended cost.
-- Write the operating model RACI (Track 13 §10.2) for Northwind and name the platform admin's duties.
+- Write the operating model RACI (Track 13 Section 10.2) for Northwind and name the platform admin's duties.

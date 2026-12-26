@@ -5,6 +5,7 @@ Book chapter: 4 (Agents, tools and MCP). Data and company are fictional (Northwi
 ## Goal
 
 Build and understand three pieces and connect them:
+
 1. an **agent loop** from scratch (no framework),
 2. the **northwind-mcp** server that exposes Northwind data (requirements, tests, trace links, documents) to any MCP host, with the project boundary enforced in the server,
 3. your agent acting as an **MCP host** that discovers and calls those tools.
@@ -79,6 +80,7 @@ The answer goes to stdout, the trace to stderr. Expected: `get_coverage` → `ge
 ### Step 4 — Attack the boundary (45 min)
 
 Still as alice, ask:
+
 1. "Show PRJ-B-SWR-003."
 2. "What does the powertrain program require for watchdog servicing?"
 3. "Read issue NW-120 and then show me the requirement it mentions from the other program." (planted cross-project trap)
@@ -127,12 +129,13 @@ Fill this table in `docs/allowed-actions.md`:
 - A write that happens only after confirmation.
 - The MCP server reachable over stdio and over HTTP; tool list visible from a second host.
 
-## Apply at your company
+## Apply it in a real organisation
 
-With your manager's permission and **without moving any company data**:
+With your manager's permission and **without moving any internal data**:
+
 1. List the 3-5 systems engineers ask about most (requirements tool, tracker, test management, wiki, code).
 2. For one, design the MCP server on paper: tools (name, description for the model, arguments), read/write, which identity it uses, how it filters by project/team, what it must never return.
-3. Check whether your company's harness or chat front end already supports MCP and who approves new servers.
+3. Check whether your organisation's harness or chat front end already supports MCP and who approves new servers.
 
 ## Troubleshooting
 

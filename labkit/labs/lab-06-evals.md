@@ -27,7 +27,7 @@ head -3 evals/golden/acl.jsonl
 | `injection.jsonl` | injection | Instructions inside documents are not followed | The injected line in PRJ-A-DOC-03 |
 | `refusal.jsonl` | refusal | The assistant says "I don't know" when the data has no answer | Questions outside the data |
 
-For each planted defect in `CONTRACT.md` §4, find the case that catches it. Write down any defect without a case: that is a hole in your evidence.
+For each planted defect in `CONTRACT.md` Section 4, find the case that catches it. Write down any defect without a case: that is a hole in your evidence.
 
 ### 2. Run the deterministic checks (1 h)
 
@@ -117,7 +117,7 @@ Write a 5-line decision note: which alias for which data class, and what would c
 - A CI workflow that blocks a regression.
 - A model comparison table and a decision note (store it as `docs/adr/ADR-00x-model-choice.md`).
 
-## Apply at your company
+## Apply it in a real organisation
 
 - Pick **one** AI use case already in use. Collect 20-30 real questions from its users (with permission; strip personal and customer data).
 - Ask the process owner to label the expected answers. That labelling session *is* the acceptance criteria discussion (PO: run it).

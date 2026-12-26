@@ -2,9 +2,9 @@
 
 > **Fast-Track map (added 2026-12-20; see `book/`):**
 > - **Roles (see `book/Appendix-A-Role-Guide.md`):** PO L · SYS L · FDE U · AIE A
-> - **Must (book week 7, chapter 10):** §3 Use-case portfolio and scoring; §4 Business case, ROI and TCO (4.1-4.4); §7 AI product management (7.2 AI PRD, 7.3 metrics, 7.4 human in the loop, 7.5 acceptance through evals); §9 Governance (9.1 AI policy, 9.2 risk tiers); §10 Operating model (10.1-10.3, incl. the platform admin role); §12 The 90-day roadmap.
-> - **Should:** §5 Build, buy or partner; §6 Vendor and model selection; §8 Adoption and change management; §9.3-9.5 regulations and standards (Aware); §13 Regulated engineering; §14 exercises E1-E4.
-> - **Later (long-term depth):** §11 Team building and hiring; §4.5 sensitivity analysis; §9.6 audits and certification; §14 exercises E5-E8; §15 reading list.
+> - **Must (book week 7, chapter 10):** Section 3 Use-case portfolio and scoring; Section 4 Business case, ROI and TCO (4.1-4.4); Section 7 AI product management (7.2 AI PRD, 7.3 metrics, 7.4 human in the loop, 7.5 acceptance through evals); Section 9 Governance (9.1 AI policy, 9.2 risk tiers); Section 10 Operating model (10.1-10.3, incl. the platform admin role); Section 12 The 90-day roadmap.
+> - **Should:** Section 5 Build, buy or partner; Section 6 Vendor and model selection; Section 8 Adoption and change management; Section 9.3-9.5 regulations and standards (Aware); Section 13 Regulated engineering; Section 14 exercises E1-E4.
+> - **Later (long-term depth):** Section 11 Team building and hiring; Section 4.5 sensitivity analysis; Section 9.6 audits and certification; Section 14 exercises E5-E8; Section 15 reading list.
 
 > **Purpose:** one self-contained reference for the leadership side of AI adoption: deciding *what* to build, *why*, *with which partners*, *under which rules*, and *how the organization changes around it*.
 > **Audience:** AI Product Owners and product leads (core), AI Systems / Transformation Engineers and leads (core), FDEs (use), AI Engineers (aware). See `book/Appendix-A-Role-Guide.md`.
@@ -36,8 +36,8 @@
 
 ## 0. How to use this file
 
-- Read §2-§4 in order: they build one argument (strategy → portfolio → business case).
-- §7 is the product owner's toolbox; §9-§10 are the transformation lead's toolbox.
+- Read Section 2-Section 4 in order: they build one argument (strategy → portfolio → business case).
+- Section 7 is the product owner's toolbox; Section 9-Section 10 are the transformation lead's toolbox.
 - Every template here has a filled Northwind example. Copy the template, not the numbers: all prices and volumes are placeholders.
 - This track deliberately has little code. The skill it trains is **decision quality under uncertainty**: stating assumptions, choosing measures, and changing course when the evidence says so.
 
@@ -72,7 +72,7 @@ flowchart LR
 ### 2.1 Three questions before any tool
 
 1. **Where does time or quality leak today?** Find work that is frequent, text-heavy, rule-guided and reviewable (searching specs, drafting tests, summarizing reviews, checking traceability).
-2. **What is the company allowed to do with its data?** Customer contracts, export rules, personal data, and confidentiality between customers often decide more than technology does.
+2. **What is the organisation allowed to do with its data?** Customer contracts, export rules, personal data, and confidentiality between customers often decide more than technology does.
 3. **What does the organization already own?** Existing identity provider, document systems, issue tracker, CI, skilled people. AI that plugs into them is adopted; AI that needs a new workflow is resisted.
 
 ### 2.2 Strategy statement (one page) [PROTO]
@@ -84,10 +84,10 @@ Scope:                  <which teams, which work types; what is explicitly out>
 Principles:             <e.g. human review for any work product; no customer data leaves
                          approved infrastructure; measure before scaling>
 Platform choice:        <one shared platform vs team tools; hosted/private/hybrid>
-Portfolio:              <3-5 prioritized use cases, see §3>
-Governance:             <policy owner, risk tiers, approval path, see §9>
-Operating model:        <who builds, who runs, who decides, see §10>
-Investment:             <budget range for 12 months, see §4>
+Portfolio:              <3-5 prioritized use cases, see Section 3>
+Governance:             <policy owner, risk tiers, approval path, see Section 9>
+Operating model:        <who builds, who runs, who decides, see Section 10>
+Investment:             <budget range for 12 months, see Section 4>
 Success review:         <dates and metrics for go / adjust / stop>
 ```
 
@@ -104,7 +104,7 @@ Ambition: reduce time-to-first-draft of unit tests and time spent answering "whi
 | **Automate** | AI completes tasks end-to-end with sampling review | High volume, low risk per item, strong evals |
 | **Productize** | AI becomes part of what you sell | Clear market demand, product competence |
 
-Most engineering suppliers start at *Assist* and grow into *Augment workflows*. *Automate* needs strong evaluation evidence (Track 6); *Productize* moves you into product regulation (§13).
+Most engineering suppliers start at *Assist* and grow into *Augment workflows*. *Automate* needs strong evaluation evidence (Track 6); *Productize* moves you into product regulation (Section 13).
 
 ---
 
@@ -160,14 +160,14 @@ quadrantChart
   quadrant-3 Avoid
   quadrant-4 Nice to have
   Requirement QA: [0.75, 0.75]
-  Quality check: [0.75, 0.5]
+  Quality check: [0.62, 0.5]
   Summaries: [0.95, 0.25]
   Test drafts: [0.5, 0.75]
-  Release notes: [0.75, 0.5]
-  FMEA text: [0.25, 0.95]
+  Release notes: [0.9, 0.5]
+  FMEA text: [0.25, 0.86]
 ```
 
-Read the risk column separately: the quadrant hides it. A "strategic bet" with risk 5 (FMEA text) is not a bet; it is a research item.
+Points with equal scores are drawn slightly apart so their labels stay readable. Read the risk column separately: the quadrant hides it. A "strategic bet" with risk 5 (FMEA text) is not a bet; it is a research item.
 
 ### 3.4 Portfolio rules
 
@@ -228,7 +228,7 @@ Annual private TCO = hardware_capex / depreciation_years
 Effective cost per 1M tokens = Annual private TCO / (tokens served per year / 1,000,000)
 ```
 
-Tokens served per year depends on throughput at your real concurrency and on utilization (Track 9 §7). A server used 10 % of the time has a very high cost per token.
+Tokens served per year depends on throughput at your real concurrency and on utilization (Track 9 Section 7). A server used 10 % of the time has a very high cost per token.
 
 ### 4.4 Worked comparison (Northwind, placeholder numbers only)
 
@@ -306,7 +306,7 @@ The "non-AI fix" alternative matters: sometimes a better search index or a templ
 | Quality on **your** tasks | High | Your golden set (Track 6), not public leaderboards |
 | Data terms | High | Retention, training use, region, subprocessors, contract clauses **[VERIFY per provider]** |
 | Deployment options | High (regulated) | Hosted, private network offering, on-premise, open weights |
-| Cost | Medium | Cost per task on your eval set (§4.2) |
+| Cost | Medium | Cost per task on your eval set (Section 4.2) |
 | Latency | Medium | p50/p95 on your tasks |
 | Tool calling / structured output reliability | Medium | Eval cases with tools |
 | Security posture and certifications | Medium | Questionnaire, reports **[VERIFY]** |
@@ -328,7 +328,7 @@ flowchart LR
   H --> I[Re-evaluate quarterly]
 ```
 
-**Rule:** never choose a model by name recognition. Two models of different vendors can be best for two different tasks in the same company. A gateway with model aliases (Track 9 §10) makes this switch cheap.
+**Rule:** never choose a model by name recognition. Two models of different vendors can be best for two different tasks in the same company. A gateway with model aliases (Track 9 Section 10) makes this switch cheap.
 
 ---
 
@@ -355,7 +355,7 @@ flowchart LR
 6. Human in the loop: pattern (see 7.4), who reviews, how feedback is captured
 7. Quality acceptance: eval set description, metrics, thresholds (see 7.5)
 8. Non-functional: latency, cost per task budget, availability, audit logging
-9. Risks and controls: risk tier (§9.2), misuse cases, prompt-injection exposure
+9. Risks and controls: risk tier (Section 9.2), misuse cases, prompt-injection exposure
 10. Rollout: pilot group, success and kill criteria, training, support
 11. Monitoring after launch: quality sampling, drift, cost, adoption
 12. Open questions and decisions log
@@ -476,7 +476,7 @@ One owner, one channel for announcements, one channel for questions, a visible c
 | ISO/IEC 23894 | Guidance on AI risk management | Method for the risk assessment in T3 |
 | NIST AI Risk Management Framework (+ generative AI profile) | Voluntary US framework: Govern, Map, Measure, Manage | Practical checklist, widely referenced |
 | ISO/IEC 27001 | Information security management | Your AI platform lives inside it |
-| Automotive: ISO 26262, ISO 21448 (SOTIF), ISO/PAS 8800 (AI in road vehicles) | Functional safety, intended functionality, AI safety in vehicles | Relevant when AI is in the product or when AI tools affect safety work products (§13) |
+| Automotive: ISO 26262, ISO 21448 (SOTIF), ISO/PAS 8800 (AI in road vehicles) | Functional safety, intended functionality, AI safety in vehicles | Relevant when AI is in the product or when AI tools affect safety work products (Section 13) |
 
 ### 9.5 Governance bodies (keep them light)
 
@@ -647,14 +647,14 @@ Have short, documented answers before the first customer asks.
 
 | # | Exercise | Output | Roles |
 |---|---|---|---|
-| E1 | Write intake cards for 6 use cases in a company you know (or Northwind), score them with §3.2, and argue the top 3 | Scored portfolio + 1 paragraph per decision | PO, SYS |
-| E2 | Build the value and cost model of §4 for the top use case in a spreadsheet; add the sensitivity analysis | Business case one-pager | PO, SYS, FDE |
-| E3 | Write an AI PRD (§7.2) with 5 acceptance criteria expressed as eval thresholds | PRD | PO, FDE |
-| E4 | Write AI policy v0 (§9.1) and a risk-tier table for your 6 use cases | Policy outline | SYS, PO |
+| E1 | Write intake cards for 6 use cases in a company you know (or Northwind), score them with Section 3.2, and argue the top 3 | Scored portfolio + 1 paragraph per decision | PO, SYS |
+| E2 | Build the value and cost model of Section 4 for the top use case in a spreadsheet; add the sensitivity analysis | Business case one-pager | PO, SYS, FDE |
+| E3 | Write an AI PRD (Section 7.2) with 5 acceptance criteria expressed as eval thresholds | PRD | PO, FDE |
+| E4 | Write AI policy v0 (Section 9.1) and a risk-tier table for your 6 use cases | Policy outline | SYS, PO |
 | E5 | Design the operating model and RACI for a 200-engineer company | One-page org sketch + RACI | SYS, PO |
-| E6 | Run a vendor selection on paper for two hosted and one open-weight option using §6.1 | Criteria matrix with evidence | SYS |
+| E6 | Run a vendor selection on paper for two hosted and one open-weight option using Section 6.1 | Criteria matrix with evidence | SYS |
 | E7 | Draft a 90-day roadmap with exit criteria for your organization | Gantt + exit table | PO, SYS |
-| E8 | Prepare answers to the five assessor questions in §13.3 for one use case | Evidence pack outline | SYS, PO |
+| E8 | Prepare answers to the five assessor questions in Section 13.3 for one use case | Evidence pack outline | SYS, PO |
 
 Lab 10 in the lab kit (`labkit/labs/lab-10-portfolio-and-business-case.md`) runs E1-E4 and E7 on Northwind with templates.
 

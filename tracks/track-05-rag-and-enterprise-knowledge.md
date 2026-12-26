@@ -2,9 +2,9 @@
 
 > **Fast-Track map (added 2026-12-20; see `book/`):**
 > - **Roles (see `book/Appendix-A-Role-Guide.md`):** AIE B · SYS O · FDE B · PO A (permission policy at L)
-> - **Must (book week 4, chapter 5):** §4.1–4.4 (reference architecture, ingestion and query sequences, RAG decision flow), §5 Subjects 1–2 (why RAG, embeddings), Subject 4 (ingestion), Subject 5 (chunking and metadata), Subject 8 (hybrid search, RRF), §6 Subject 12 (retrieval evaluation), Subject 13 (grounded generation and citations), Subject 14 (permission-aware retrieval), §9 (eval harness: golden set format, regression gate)
-> - **Should:** §5 Subject 3 (vector databases, HNSW), Subjects 6–7 (semantic and keyword search), §6 Subject 9 (reranking), Subject 10 (query transformation), §11 (limits and alternatives to RAG), §12 (security and governance checklist)
-> - **Later (long-term depth):** §6 Subject 11 (orchestration, LangGraph), Subject 15 (scaling and production RAG), §7 (Track 5 capstone layout; the book's capstone replaces it), §10 (sizing formulas)
+> - **Must (book week 4, chapter 5):** Section 4.1–4.4 (reference architecture, ingestion and query sequences, RAG decision flow), Section 5 Subjects 1–2 (why RAG, embeddings), Subject 4 (ingestion), Subject 5 (chunking and metadata), Subject 8 (hybrid search, RRF), Section 6 Subject 12 (retrieval evaluation), Subject 13 (grounded generation and citations), Subject 14 (permission-aware retrieval), Section 9 (eval harness: golden set format, regression gate)
+> - **Should:** Section 5 Subject 3 (vector databases, HNSW), Subjects 6–7 (semantic and keyword search), Section 6 Subject 9 (reranking), Subject 10 (query transformation), Section 11 (limits and alternatives to RAG), Section 12 (security and governance checklist)
+> - **Later (long-term depth):** Section 6 Subject 11 (orchestration, LangGraph), Subject 15 (scaling and production RAG), Section 7 (Track 5 capstone layout; the book's capstone replaces it), Section 10 (sizing formulas)
 
 ## Master Reference (Plan + Concepts + Code + Diagrams)
 
@@ -13,7 +13,7 @@
 
 > **How to use this file.** This is the *reference*, not the lesson. Lessons happen in the Track 5 chat, one subject at a time, and each lesson maps to a numbered section below. Read the matching section before a lesson, do its exercise after, then bring your answers to the chat for assessment. Do not treat reading this file as completing a subject: per the Project rules, a subject is complete only after the assessment shows no important misunderstanding.
 
-> **Verification policy (important).** Library APIs, model names, licenses and benchmark standings change quickly. Everything here is written from stable concepts plus APIs as I know them. Items marked **[VERIFY]** must be checked against official documentation or the model card before you rely on them in company work. No benchmark numbers are given on purpose; you will produce your own numbers with your own evaluation harness (Subject 12). Hardware and memory figures are *formulas with stated assumptions*, not measurements.
+> **Verification policy (important).** Library APIs, model names, licenses and benchmark standings change quickly. Everything here is written from stable concepts plus APIs as I know them. Items marked **[VERIFY]** must be checked against official documentation or the model card before you rely on them in real work. No benchmark numbers are given on purpose; you will produce your own numbers with your own evaluation harness (Subject 12). Hardware and memory figures are *formulas with stated assumptions*, not measurements.
 
 ---
 
@@ -48,7 +48,7 @@ flowchart TB
     L1["Layer 1: Employee Interface<br/>Open WebUI, desktop app, IDE"]
     L2["Layer 2: API Gateway and Identity<br/>FastAPI, SSO, RBAC, audit"]
     L3["Layer 3: AI Orchestration<br/>Hermes, agent runtimes, MCP, workflows"]
-    L4["Layer 4: Model Serving<br/>Claude hosted, open-weight LLMs,<br/>embedding + reranker models"]
+    L4["Layer 4: Model Serving<br/>Hosted cloud LLM, open-weight LLMs,<br/>embedding + reranker models"]
     L5["Layer 5: Enterprise Data<br/>Qdrant, pgvector, documents,<br/>repos, Jira, Confluence"]
 
     L1 --> L2 --> L3
@@ -92,7 +92,7 @@ flowchart LR
 | 1 Fundamentals | **Prerequisite.** Embeddings, tokens, attention, context windows. | Track 5 re-derives only what retrieval needs (similarity geometry), nothing more. |
 | 2 LLM Deployment | **Prerequisite for self-hosting.** Serving the embedding/reranker/generator models. | Track 5 treats models as endpoints; hosting details live in Track 2 and 9. |
 | 3 Agents | **Two-way.** Agents call retrieval as a tool; advanced RAG uses agent loops (iterative retrieval). | Tool-calling mechanics stay in Track 3; Track 5 designs the *retrieval tool's contract*. |
-| 4 Hermes + Open WebUI | **Two-way.** Open WebUI ships built-in RAG features; Hermes skills may call a retrieval service. | Decision to make: use built-in RAG, bypass it, or replace it with the company service. Verify the exact versions in Track 4. **[VERIFY]** |
+| 4 Hermes + Open WebUI | **Two-way.** Open WebUI ships built-in RAG features; Hermes skills may call a retrieval service. | Decision to make: use built-in RAG, bypass it, or replace it with the organisation service. Verify the exact versions in Track 4. **[VERIFY]** |
 | 6 Fine-tuning + Eval | **Downstream.** Reuses the evaluation harness; fine-tuning embedding/reranker models. Fine-tuning is *not* a substitute for RAG when company knowledge changes. | Evaluation *methodology* for retrieval is taught here; generic LLM eval stays in Track 6. |
 | 7 Production | **Downstream.** Deployment, observability, SSO/RBAC integration, cost. | Track 5 designs RAG-specific scaling and ACL; generic platform work stays in Track 7. |
 | 8 Harness + Desktop App | **Downstream.** Desktop app needs local-file indexing and a retrieval provider interface. | Track 5 specifies the retrieval *service API*; the app UI stays in Track 8. |
@@ -100,8 +100,8 @@ flowchart LR
 
 ### 1.3 Hosted vs local model distinction (applies to every subject)
 
-- **Hosted (Claude):** generation only. Claude weights cannot be downloaded or run on company GPUs. Retrieved text is sent to the hosted API as part of the prompt, which is a **data-privacy decision** (what may leave the company boundary?).
-- **Open-weight local models:** embedding models, rerankers and optionally a generator can run on company hardware. Embeddings of sensitive text can also leak information, so treat the vector store as sensitive data, not as anonymized.
+- **Hosted (cloud provider):** generation only. Hosted proprietary model weights cannot be downloaded or run on own GPUs. Retrieved text is sent to the hosted API as part of the prompt, which is a **data-privacy decision** (what may leave the organisation boundary?).
+- **Open-weight local models:** embedding models, rerankers and optionally a generator can run on own hardware. Embeddings of sensitive text can also leak information, so treat the vector store as sensitive data, not as anonymized.
 - **Design rule:** isolate each model behind an interface (`Embedder`, `Reranker`, `Generator`) so any of them can be swapped between hosted and local without touching retrieval logic.
 
 ---
@@ -191,6 +191,7 @@ Each subject = **one chat session** ideally, structured so a session limit never
 | 5 | Assessment (5 questions) + handoff note | 20% |
 
 **Limit-safe habits**
+
 - After every subject, paste the *handoff block* (Section 13.2) into your notes.
 - If a session cuts off, start the next with the *resume prompt* (Section 13.3).
 - Keep code in a Git repo (layout in Section 7), not only in chat.
@@ -199,7 +200,7 @@ Each subject = **one chat session** ideally, structured so a session limit never
 
 | # | Subject | Deliverable | Milestone |
 |---|---|---|---|
-| 1 | Why RAG exists | Decision table: RAG vs alternatives for 5 company questions | |
+| 1 | Why RAG exists | Decision table: RAG vs alternatives for 5 typical questions | |
 | 2 | Embeddings | Script computing similarities between AUTOSAR sentences, plot of failures | |
 | 3 | Vector DBs + indexing | Same dataset in Qdrant and pgvector, flat vs HNSW timing | |
 | 4 | Ingestion + parsing | Parser for PDF/DOCX/MD/C-source with quality report | |
@@ -291,7 +292,7 @@ sequenceDiagram
     participant RS as Retrieval service
     participant ST as Store (Qdrant / pgvector)
     participant RK as Reranker
-    participant LLM as Generator (Claude hosted or local)
+    participant LLM as Generator (hosted cloud LLM or local)
 
     U->>GW: Question + token
     GW->>GW: Validate token, resolve user groups
@@ -368,6 +369,7 @@ flowchart LR
 Two phases: **offline** (index building) and **online** (query serving). Almost every production issue is in the offline phase (bad parsing, bad chunks, stale data) or in evaluation, not in the LLM call.
 
 **What RAG does *not* do**
+
 - It does not teach the model new skills or style (that is fine-tuning, Track 6).
 - It does not guarantee truth; it only gives the model evidence. Retrieval can miss, rank wrongly, or return outdated text.
 - It does not handle aggregation well ("how many requirements mention X?") because only top-k chunks are seen.
@@ -376,7 +378,7 @@ Two phases: **offline** (index building) and **online** (query serving). Almost 
 
 **Trade-offs:** RAG vs long context vs fine-tuning vs SQL (see decision flow, Section 4.4 and Section 11).
 
-**Exercise:** For these five company questions decide the best approach and justify in two lines each: (a) "What is our retry policy for ISO 15118 session setup?" (b) "How many open Jira bugs are assigned to team X?" (c) "Where is `Dcm_SetNegResponse` called in repo Y?" (d) "Summarize this 20-page spec." (e) "Rewrite my email politely."
+**Exercise:** For these five typical questions decide the best approach and justify in two lines each: (a) "What is our retry policy for ISO 15118 session setup?" (b) "How many open Jira bugs are assigned to team X?" (c) "Where is `Dcm_SetNegResponse` called in repo Y?" (d) "Summarize this 20-page spec." (e) "Rewrite my email politely."
 
 **Assessment questions:** (1) Why can RAG still hallucinate? (2) Give one task where RAG is the wrong tool and why. (3) What are the two phases and which one usually fails first in practice?
 
@@ -415,8 +417,9 @@ If vectors are **L2-normalized** (`||a|| = ||b|| = 1`), then cosine = dot produc
 | Identifiers and numbers | Embeddings are weak at exact tokens like `0x27`, `DCM_E_PENDING`, `ISO 15118-2` — motivates keyword search (Subject 7) |
 
 **Candidate models to evaluate (not recommendations without your own eval)** **[VERIFY availability, license, size]**
+
 - Open-weight: BGE-M3 (dense + sparse + multi-vector, multilingual), Qwen3-Embedding family, nomic-embed, e5-family, GTE-family.
-- Hosted: embedding APIs from various vendors (check data-privacy terms; Anthropic's own offering for embeddings should be checked in current docs).
+- Hosted: embedding APIs from various vendors (check data-privacy terms; whether your cloud LLM provider offers embeddings should be checked in its current docs).
 - Selection method: run each on *your* golden set (Subject 12). Public leaderboards (e.g. MTEB) are a starting filter only, not proof for your domain.
 
 **Architecture:** Layer 4 (model) used by Layer 5 ingestion and by the query path. The embedder is a dependency shared by offline and online paths — **the same model and version must embed documents and queries**.
@@ -494,6 +497,7 @@ flowchart TB
 ```
 
 Search: start at the entry point of the top layer, greedily move to the neighbour closest to the query, drop a layer when no neighbour improves, repeat; at layer 0 keep a candidate list of size `ef`. Typical parameters:
+
 - `M` — max links per node (memory vs recall).
 - `ef_construction` — candidate list size while building (build time vs graph quality).
 - `ef_search` — candidate list size at query time (recall vs latency). **This is the knob you tune at runtime.**
@@ -511,6 +515,7 @@ Expected search cost grows roughly logarithmically with `N` for HNSW (empirical 
 | Others to know of | Milvus, Weaviate, Elasticsearch/OpenSearch (hybrid built-in), FAISS (library, not DB) | | |
 
 **Selection heuristics (starting hypotheses, validate with your numbers):**
+
 - Corpus up to a few million chunks, strong need for SQL joins/ACL/transactions → **pgvector** is often enough.
 - Higher scale, heavy filtering with high QPS, advanced quantization, dedicated search tier → **Qdrant**.
 - Both can coexist: Postgres as the system of record (documents, ACL, chunk text), Qdrant as the search index. This is a common pattern but adds consistency work.
@@ -691,6 +696,7 @@ def parse_pdf(path: str, doc_id: str, acl_groups: list[str]) -> ParsedDoc:
 You cannot embed a whole 300-page spec as one vector (limit and dilution), and you cannot put it all in the prompt. A **chunk** is the retrieval unit. Chunk design decides what can be found and how much useful context each hit carries.
 
 **Tension:**
+
 - **Too small:** loses context ("the timeout" — which timeout?), more chunks, more noise.
 - **Too large:** vector averages many topics (diluted), wastes prompt tokens, may exceed embedder limit.
 
@@ -772,6 +778,7 @@ def chunk_by_headings(doc: ParsedDoc, max_chars: int = 1800) -> list[Chunk]:
 > **Characters vs tokens.** The example uses characters for simplicity. Production chunkers measure **tokens with the embedding model's own tokenizer**, because the limit is in tokens.
 
 **Company application**
+
 - Specs: one chunk per requirement or subsection, keep requirement ID in metadata.
 - Code: per function with `file_path`, `symbol`, `language`; separate index or `doc_type=code` filter.
 - Jira: one chunk per issue (description) + comments as child chunks.
@@ -798,6 +805,7 @@ top-k = argmax_k score(q, c)           # via ANN index
 ```
 
 Important details:
+
 1. **Query instruction/prefix** per model card. **[VERIFY]**
 2. **Top-k choice:** retrieve more than you finally use (e.g. 30-50 candidates) if a reranker follows; smaller if not.
 3. **Score thresholds:** raw cosine values are *not calibrated* across queries/models; a fixed threshold like 0.7 is fragile. Use relative scores or reranker scores plus evaluation to set cutoffs.
@@ -834,7 +842,7 @@ def answer(question: str, embedder: Embedder, store: VectorStore,
     hits = store.search_dense(qvec, k=k, user_groups=user_groups)
 
     # Number the sources so the model can cite [1], [2] ...
-    context = "\n\n".join(f"[{i+1}] ({h.meta['doc_id']} §{h.meta['section_path']})\n{h.text}"
+    context = "\n\n".join(f"[{i+1}] ({h.meta['doc_id']} Section {h.meta['section_path']})\n{h.text}"
                           for i, h in enumerate(hits))
 
     prompt = f"""You answer questions about internal engineering documents.
@@ -846,7 +854,7 @@ Sources:
 
 Question: {question}
 Answer:"""
-    return llm.generate(prompt)   # llm = hosted Claude or local model behind an interface
+    return llm.generate(prompt)   # llm = hosted cloud LLM or local model behind an interface
 ```
 
 **Company application:** first internal pilot: a single document family (e.g., one public AUTOSAR SWS + internal how-to docs) for one team.
@@ -886,6 +894,7 @@ IDF(t)  ≈ ln( (N - n_t + 0.5) / (n_t + 0.5) + 1 )   (N docs, n_t docs containi
 Key property: repeating a term gives **diminishing** returns (saturation), and long documents are penalized (length normalization).
 
 **Text analysis pipeline matters for engineering text:**
+
 - Default analyzers split `Dcm_SetNegResponse` or `0x27` in unhelpful ways, or stem technical words wrongly. Check tokenization of identifiers; consider custom tokenization (split camelCase and snake_case *and* keep the original token).
 - Stop-word lists can delete meaningful tokens ("NOT", "OFF") — check.
 
@@ -1081,6 +1090,7 @@ Latency ≈ T_retrieval + (n_candidates × T_pair) / batch_parallelism
 Stage 1 is judged by **Recall@N** (is the right chunk in the candidates?), stage 2 by **nDCG@k / MRR** (is it near the top?). If stage 1 misses the chunk, no reranker can recover it.
 
 **Reranker families [VERIFY current models, licenses, languages]**
+
 - Open-weight cross-encoders: BGE-reranker family (e.g. bge-reranker-v2-m3), Qwen3-Reranker family, Jina reranker, mixedbread reranker.
 - Hosted rerank APIs from several vendors (check data privacy).
 - LLM-as-reranker (prompt an LLM to score/order candidates): flexible, expensive, higher latency, less deterministic.
@@ -1104,6 +1114,7 @@ def rerank(query: str, hits: list[Hit], top_k: int = 8) -> list[Hit]:
 ```
 
 **Pipeline design considerations**
+
 - **Candidate count** `N`: tune with Recall@N vs latency; typical start 30-50 (hypothesis, measure).
 - **Truncation:** pairs longer than `max_length` are truncated; keep chunks small enough.
 - **Cutoff:** drop chunks below a reranker score threshold *calibrated on your golden set*; allows "no answer" behaviour.
@@ -1171,6 +1182,7 @@ def retrieve_multi(retriever, queries: list[str]) -> list[str]:
 ```
 
 **Other retrieval optimizations**
+
 - Tune `k`, candidate counts, `ef_search`, RRF weights against the golden set.
 - Metadata boosts (prefer `status=current`, newest version).
 - Embedding/reranker fine-tuning on your domain pairs (Track 6) when off-the-shelf models plateau.
@@ -1262,7 +1274,8 @@ class Pipeline:
 **LangGraph later (Track 3 overlap):** the same stages become graph nodes; conditional edges implement grading/retry loops; checkpointing gives resumability. Keep stage functions pure so they work in both.
 
 **Integration points (verify in Track 4 [VERIFY])**
-- **Open WebUI:** options are its built-in RAG, a pipeline/function/tool calling the company retrieval API, or an OpenAI-compatible endpoint that already performs RAG.
+
+- **Open WebUI:** options are its built-in RAG, a pipeline/function/tool calling the organisation retrieval API, or an OpenAI-compatible endpoint that already performs RAG.
 - **Hermes:** expose retrieval as a skill/tool/MCP server so any agent profile can call it.
 - **Desktop app (Track 8):** same retrieval service API; local-file indexing as an additional connector.
 
@@ -1304,6 +1317,7 @@ flowchart LR
 ```
 
 **Golden set construction (the hard, valuable part)**
+
 - Sources: real user questions (logs/interviews), questions written by engineers who know the docs, LLM-generated candidates **reviewed by a human**.
 - Each item: `question`, `relevant_chunk_ids` (or `relevant_doc_id + section`), `reference_answer`, `category` (identifier / paraphrase / multi-hop / unanswerable / permission-test), `difficulty`.
 - Include **unanswerable** questions (expected: abstain) and **permission-trap** questions (expected: no leakage).
@@ -1375,6 +1389,7 @@ def evaluate(pipeline_retrieve, golden: list[dict], k: int = 10) -> dict:
 LLM-as-judge caveats: judge bias, position bias, self-preference (judge model grading its own family), non-determinism. Mitigate with fixed rubric, temperature 0, a *different* judge model from the generator where possible, and **calibrate against human labels on a sample**. Frameworks such as RAGAS, TruLens, DeepEval, promptfoo, Langfuse evals exist **[VERIFY current features]**; learn the metrics first, then adopt a tool.
 
 **Harness requirements (engineering view, like a test bench)**
+
 1. Deterministic runs: pin model versions, index version, chunker version, seeds; store all in the run report.
 2. Per-query traces: retrieved IDs, scores, final context, answer, latencies.
 3. Per-category results, not only averages.
@@ -1401,6 +1416,7 @@ Grounded generation = the answer is constrained to supplied evidence and each cl
 **Internals**
 
 Prompt design elements:
+
 1. **Role + scope:** answer only from sources.
 2. **Source formatting:** numbered, with stable IDs and metadata.
 3. **Citation rule:** cite `[n]` after each claim; do not cite sources that were not provided.
@@ -1438,7 +1454,7 @@ def verify_citations(answer: str, context: list[Hit]) -> dict:
 # Responses with failed verification are regenerated once, or returned with a warning flag.
 ```
 
-**Anthropic API citations feature:** Claude's API has a native citations capability for documents supplied in the request **[VERIFY current docs]**. It is an option instead of prompt-based citation, but it applies only when generation uses hosted Claude; keep the verification step provider-neutral so local models work too.
+**Provider-native citations:** some hosted provider APIs have a native citations capability for documents supplied in the request **[VERIFY current docs]**. It is an option instead of prompt-based citation, but it applies only when generation uses that hosted provider; keep the verification step provider-neutral so local models work too.
 
 **Presentation (Layer 1):** citations as clickable links to the source document/page/section, with version and "last updated". Show retrieved-but-uncited sources on demand for transparency.
 
@@ -1510,6 +1526,7 @@ CREATE POLICY chunks_acl ON chunks
 > RLS applies to non-owner, non-bypass roles; the application must connect as a role subject to the policy and must set the variable inside the transaction **[VERIFY details in current PostgreSQL docs]**.
 
 **Leakage tests (add to the golden set, run in CI)**
+
 - For each restricted document create a question only that document can answer; assert that a user without access gets zero chunks from it and an abstention.
 - Assert that titles/snippets of restricted docs never appear in responses, logs visible to the user, or error messages.
 - Revocation test: remove user from group, wait the sync interval, confirm access is gone.
@@ -1553,7 +1570,7 @@ flowchart TB
         RS --> EMB["Embedding service (GPU/CPU)"]
         GW --> ORC["Orchestrator / agents"]
         ORC --> RS
-        ORC --> LLM["LLM: hosted Claude / local vLLM"]
+        ORC --> LLM["LLM: hosted cloud LLM / local vLLM"]
     end
     subgraph Ops["Operations plane"]
         OBS["Tracing + metrics + logs"]
@@ -1603,10 +1620,11 @@ flowchart TB
 13. **Change management:** any change to parser, chunker, embedder, reranker, prompt, or `k` triggers the harness; promote only if metrics hold (like a software release gate with regression tests).
 
 **Company application — staged adoption (suggestion)**
+
 - Stage 1: one team, one document family, pgvector or Qdrant single node, hosted generation, no reranker.
 - Stage 2: hybrid + reranker, golden set + CI gate, SSO-based ACL.
 - Stage 3: more connectors (Confluence, Jira, repos), freshness SLOs, observability.
-- Stage 4: local embedding/reranker on company GPUs (Tracks 2 and 9), optional local generator for sensitive data, multi-project isolation.
+- Stage 4: local embedding/reranker on own GPUs (Tracks 2 and 9), optional local generator for sensitive data, multi-project isolation.
 
 **Trade-offs summary (use for architecture review):**
 
@@ -1619,7 +1637,7 @@ flowchart TB
 | Reranker | Skip | Cross-encoder | Measured nDCG gain vs latency |
 | Orchestration | Linear pipeline | Agentic loop | Query complexity |
 
-**Exercise (Milestone D):** write a 3-page architecture decision record for the company: chosen store(s), ingestion design, versioning/blue-green plan, ACL model, failure table, and a sizing estimate using Section 10 formulas with assumptions listed.
+**Exercise (Milestone D):** write a 3-page architecture decision record for the organisation: chosen store(s), ingestion design, versioning/blue-green plan, ACL model, failure table, and a sizing estimate using Section 10 formulas with assumptions listed.
 
 **Assessment:** (1) Why can't you mix vectors from two embedding models in one index? (2) Describe a safe embedding-model upgrade. (3) What is the degraded behaviour if the reranker fails, and how is it visible to the user?
 
@@ -1632,7 +1650,7 @@ flowchart TB
 | Data | Use | Caution |
 |---|---|---|
 | Public AUTOSAR specification PDFs | Spec-style parsing and Q&A | Check the AUTOSAR license/terms before redistributing or sending to hosted services **[VERIFY]** |
-| Public open-source repositories (e.g. Eclipse S-CORE, Linux kernel docs, other embedded OSS) | Code and Markdown corpus | Check each license |
+| Public open-source repositories (e.g. Linux kernel docs, Zephyr RTOS, other embedded OSS) | Code and Markdown corpus | Check each license |
 | Synthetic documents (LLM-generated, then reviewed) | Permission tests, near-miss tests, anything with fake "confidential" markers | Mark clearly as synthetic |
 | Standards such as ISO texts | Do **not** ingest copyrighted purchased standards into shared systems | Licensing |
 | Real company/OEM material | **Not for experiments** until data classification and hosted-API rules are confirmed | Contractual/NDA |
@@ -1733,7 +1751,7 @@ All version numbers intentionally omitted. **Pin versions in `pyproject.toml` af
 | Code parsing | `tree-sitter` + language grammars (C, C++, Python) | Function-level chunks |
 | Tokenizer-aware chunking | `tiktoken` (OpenAI tokenizers) or the embedder's own tokenizer | Use the embedder's tokenizer for limits |
 | Rerank | `sentence-transformers` `CrossEncoder` | Or hosted rerank APIs |
-| LLM clients | `anthropic` SDK (hosted Claude); `openai` SDK against OpenAI-compatible local servers (vLLM/Ollama) | Hide behind `Generator` interface |
+| LLM clients | your cloud provider's SDK (hosted LLM); `openai` SDK against OpenAI-compatible local servers (vLLM/Ollama) | Hide behind `Generator` interface |
 | Orchestration (later) | `langgraph` | Only after explicit pipeline works |
 | API service | `fastapi`, `uvicorn`, `pydantic` | Track 7 for hardening |
 | Evaluation | `numpy`, `pandas`, `pytest`; optional `ragas`, `deepeval`, `promptfoo`, `langfuse` | Learn metrics first |
@@ -1756,7 +1774,7 @@ pdfplumber
 python-docx
 beautifulsoup4
 rank-bm25
-anthropic
+# plus your cloud provider's SDK
 fastapi
 uvicorn
 pydantic
@@ -1884,6 +1902,7 @@ plus payload/metadata, sparse vectors, inverted index (FTS), WAL, replicas
 ```
 
 **Capacity planning checklist**
+
 - Memory for vectors + graph + page cache headroom (2x raw as a conservative starting assumption to validate).
 - Replicas multiply storage (e.g. replication factor 2 = 2x).
 - Embedding throughput (docs/hour) = measured on your hardware; ingestion backfill time = N_chunks / measured throughput.
@@ -1915,7 +1934,7 @@ plus payload/metadata, sparse vectors, inverted index (FTS), WAL, replicas
 
 ### 11.2 Alternatives and when to prefer them
 
-| Alternative | Prefer when | Example in this company |
+| Alternative | Prefer when | Example in an organisation |
 |---|---|---|
 | **Long-context prompting** (with prompt caching where available) | Small, stable corpus that fits the context; need holistic reasoning | Analyzing one 30-page spec end to end |
 | **SQL / API lookup (tool use)** | Answer is a record, count, or status | Jira counts, requirement status, build results |
@@ -1934,13 +1953,15 @@ plus payload/metadata, sparse vectors, inverted index (FTS), WAL, replicas
 ## 12. Security and Governance Checklist
 
 **Data**
+
 - [ ] Data classification of every source is known before indexing.
-- [ ] Decision documented: which content may be sent to hosted Claude, which must stay local.
+- [ ] Decision documented: which content may be sent to the hosted cloud LLM, which must stay local.
 - [ ] Hosted-API terms (retention, training use, region) reviewed for the plan in use **[VERIFY with official docs and legal]**.
 - [ ] Customer/OEM/project separation modelled as hard partitions where required.
 - [ ] Vector store and backups treated as sensitive data (embeddings can leak information).
 
 **Access**
+
 - [ ] Identity comes from SSO token validated at the gateway; retrieval service never trusts caller-provided groups.
 - [ ] ACL filter inside the store query (every prefetch branch / every SQL CTE).
 - [ ] Revocation SLA defined and tested.
@@ -1948,12 +1969,14 @@ plus payload/metadata, sparse vectors, inverted index (FTS), WAL, replicas
 - [ ] Row-level security or equivalent as defense in depth.
 
 **Content safety**
+
 - [ ] Prompt marks retrieved text as untrusted data.
 - [ ] Tools reachable from RAG flows follow least privilege (a retrieved document must never be able to trigger privileged actions).
 - [ ] Output citation verification enabled.
 - [ ] PII/secret scanning at ingestion (API keys, credentials in repos).
 
 **Operations**
+
 - [ ] Audit log: user, time, query, returned chunk IDs, doc versions.
 - [ ] Retention and deletion policy; ability to purge a document from index, caches, and logs.
 - [ ] Degraded-mode behaviours defined and visible in the UI.
@@ -2006,7 +2029,7 @@ Next subject: <number + name>
 Continue Track 5 (Advanced RAG and Enterprise Knowledge Systems) per the project instructions.
 Here is my handoff block: <paste>.
 Teach the next subject only: fundamentals, internals, architecture, implementation,
-company application, trade-offs, assessment. Do not advance if I show misunderstandings.
+real-world application, trade-offs, assessment. Do not advance if I show misunderstandings.
 Keep answers concise and avoid repeating earlier material.
 ```
 
@@ -2034,10 +2057,10 @@ what each track owns, and one integrated exercise.
 | IP-5: Secure enterprise RAG | 5 + 7 | SSO, RBAC, audit, CI gate, observability |
 | IP-6: Desktop retrieval provider | 5 + 8 | Local-file connector and retrieval provider interface for the desktop app |
 
-### 13.5 Open questions to resolve with the company (assumptions not yet verified)
+### 13.5 Open questions to resolve with the organisation (assumptions not yet verified)
 
 1. Exact Open WebUI and Hermes versions and their extension mechanisms (resolve in Track 4).
-2. Data classification rules: what may go to hosted Claude? Any region/retention constraints?
+2. Data classification rules: what may go to the hosted cloud LLM? Any region/retention constraints?
 3. Which sources first (Confluence, Jira, repos, file shares)? Estimated document counts and languages?
 4. Are OEM/customer separation requirements contractual? Which projects must be isolated?
 5. Is GPU hardware available now for embedding/reranker experiments, or CPU only?
@@ -2056,7 +2079,7 @@ Status: **question 1 asked, not yet answered.** Answer in the Track 5 chat; the 
 | 2 | Explain what happens when you send a prompt to an LLM: tokens, context window, what limits how much you can include. | Context limits, cost |
 | 3 | How comfortable are you with Python (classes, virtualenv, pip) and Docker/Compose? | Exercise feasibility |
 | 4 | Have you used a database with indexes (SQL or otherwise) or any search system? Describe. | Index/FTS intuition |
-| 5 | What have you built or configured so far with Open WebUI/Hermes (profiles, skills), and does any of it involve document knowledge? | Company context |
+| 5 | What have you built or configured so far with a chat front end or agent runtime (agents, skills), and does any of it involve document knowledge? | Work context |
 | 6 | Which document families would you most want to query first, and roughly how many/in which languages? | Example data selection |
 
 After the diagnostic, the instructor will state your starting point (which subjects to compress or expand) and begin Subject 1.
@@ -2094,4 +2117,4 @@ After the diagnostic, the instructor will state your starting point (which subje
 
 ---
 
-*End of reference. Update Section 13 after every subject. Verify all items marked **[VERIFY]** against official documentation before applying them to company systems.*
+*End of reference. Update Section 13 after every subject. Verify all items marked **[VERIFY]** against official documentation before applying them to internal systems.*

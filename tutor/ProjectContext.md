@@ -17,13 +17,13 @@ Software engineers who want to move into an AI role within 1 to 3 months:
 | Code | Role family | What the job is about |
 |---|---|---|
 | AIE | AI Engineer | Building AI features: prompts, agents, retrieval, evals, backend integration |
-| SYS | AI Systems / Transformation Engineer | Running and growing the company's AI platform: front end, agent harness, models, identity, security, onboarding of teams, governance. Often the company's **AI platform admin** |
+| SYS | AI Systems / Transformation Engineer | Running and growing an organisation's AI platform: front end, agent harness, models, identity, security, onboarding of teams, governance. Often an organisation's **AI platform admin** |
 | FDE | Forward Deployed Engineer | Owning a customer's (or internal team's) problem end to end: discovery, build, integration, deployment, value |
 | PO | AI Product Owner / product leadership | Choosing, shaping and accepting AI use cases; business case, metrics, adoption |
 
 The topic-by-role matrix (depth per topic) is in `book/Appendix-A-Role-Guide.md`.
 
-## 3. A typical company AI platform (what the learner will run or build on)
+## 3. A typical internal AI platform (what the learner will run or build on)
 
 Most companies adopting AI start with something like this, and the lab platform reproduces it:
 
@@ -33,9 +33,9 @@ Most companies adopting AI start with something like this, and the lab platform 
 - **Enterprise data access:** documents, requirements tools, issue trackers and code, reached through retrieval and MCP servers, with access boundaries between teams and customers.
 - **Operations:** single sign-on, per-team folders for uploads and downloads, backups, cleanup jobs, logs, key rotation.
 
-Typical real-world lessons (taught as anonymized patterns in the book): users who can change shared skills or memory can change behaviour for everyone; cloned agent instances inherit memory and skills from their source; a "Stop" button in the front end may not stop the agent run; a routine cleanup job can delete a directory that another container uses as a mount point; reference material must be made read-only to the agent.
+Typical operating lessons for shared agent platforms (well-known patterns, taught in Chapter 7): shared writable memory or skills change behaviour for everyone; new instances should come from a clean template, not a copy of a live one; client-side cancel may not stop a server-side run; shared jobs such as backups must cover every tenant; agents need read-only access to reference material.
 
-## 4. Long-term company AI vision (typical)
+## 4. Long-term organisational AI vision (typical)
 
 - Company-owned GPU servers and private open-weight models next to hosted providers (hybrid routing by data classification).
 - Agents and reusable skills per team, orchestrated centrally (see the case study in Chapter 11).
@@ -96,9 +96,9 @@ Learners are evaluated on demonstrated capability (working labs, real outcomes),
 - an eval suite with regression gates;
 - the platform: chat front end, Hermes agent instances, model gateway with a confidential-data rule, local model;
 - a secured deployment with SSO notes, backups and a runbook;
-- a simulated delivery engagement, a use-case portfolio and business case, and an orchestrator design.
+- a simulated delivery engagement, a use-case portfolio and business case, and a multi-tenant supervisor design.
 
-Each lab also has an "apply at your company" variant. Contract: `labkit/CONTRACT.md`.
+Each lab also has an "apply it in a real organisation" variant. Contract: `labkit/CONTRACT.md`.
 
 ## 9. Evidence labels
 

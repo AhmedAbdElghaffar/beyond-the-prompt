@@ -37,7 +37,7 @@ Facts you reveal only when asked:
   CSV export available today. Specs are Markdown/Word documents on a file share. Tests and trace
   links are in a test-management export.
 - Data is confidential to Customer A (an OEM, fictional). The contract forbids sending it to external
-  cloud services without written approval. Internal data may use the company's approved hosted model.
+  cloud services without written approval. Internal data may use an organisation's approved hosted model.
 - There is no GPU server; one engineering workstation with a GPU could be used for a pilot.
 - The PRJ-B team (different customer) must never see PRJ-A data.
 - Quality manager must approve anything whose output enters controlled work products (review records).
@@ -49,9 +49,9 @@ Facts you reveal only when asked:
 ```
 
 ### Steps
-1. **Discovery session (45 min).** Run it with the question bank from Chapter 9 §2. Take notes directly in `docs/engagement/01-discovery-notes.md` (copy to `docs/engagement/e1/`). End with a summary back to the "customer" and agreed next steps, then write `END SESSION` and save the tutor's critique in the same file.
+1. **Discovery session (45 min).** Run it with the question bank from Chapter 9 Section 2. Take notes directly in `docs/engagement/01-discovery-notes.md` (copy to `docs/engagement/e1/`). End with a summary back to the "customer" and agreed next steps, then write `END SESSION` and save the tutor's critique in the same file.
    - Target: you uncover at least 8 of the 11 hidden facts, and the critique marks no more than 2 questions as leading.
-2. **Request vs need (20 min).** Write the request-vs-need chain (Chapter 9 §2 diagram) and the triage result ("is AI needed?") with a reason.
+2. **Request vs need (20 min).** Write the request-vs-need chain (Chapter 9 Section 2 diagram) and the triage result ("is AI needed?") with a reason.
 3. **Requirements spec (90 min).** Fill `02-requirements-spec.md`: functional requirements, AI quality requirements as measured thresholds, security (S-1 cross-project, S-2 injection), performance/cost, process requirement for the quality manager, explicit out-of-scope list, traceability table. **Every quality and security requirement must point to eval cases** in `evals/golden/` (create the case files if Lab 06 did not, with `kind` `answer`, `acl`, `injection`, `refusal`).
 4. **Environment assessment and ADRs (90 min).** Fill `03-environment-assessment.md`. Write three ADRs from `04-adr-template.md`: (a) model route for confidential data (local through `nw-confidential` vs approved private endpoint), (b) RAG + tracehub tools via MCP vs fine-tuning, (c) where project access is enforced.
 5. **PoC (2 h).** Fill `05-poc-plan.md` with a falsifiable criterion. Then actually run it on the lab: write 15 synthetic "change requests" against PRJ-A (each one sentence, with the IDs of truly affected requirements as ground truth), call the retrieval service or the `search_requirements` MCP tool as alice, and compute top-5 hit rate. Record the result and the go / pivot / stop decision in the plan.
@@ -90,8 +90,8 @@ Facts you reveal only when asked:
 - `docs/engagement/e2/` with discovery notes, recommendation and ADR.
 - Your own short reflection (5 lines): which hidden facts you missed and which question would have found them.
 
-## Apply at your company
-Pick one internal team that has asked for AI help (or one you know has a painful workflow). With their agreement, run a 45-minute discovery using the question bank, without recording confidential content. Produce only `01-discovery-notes.md` (sanitized) and a draft of section 5 of the requirements spec (measurable acceptance criteria). Share it with the team for correction. Label it REAL. For SYS readers: frame it as onboarding that team onto the company AI platform, and add the environment assessment.
+## Apply it in a real organisation
+Pick one internal team that has asked for AI help (or one you know has a painful workflow). With their agreement, run a 45-minute discovery using the question bank, without recording confidential content. Produce only `01-discovery-notes.md` (sanitized) and a draft of section 5 of the requirements spec (measurable acceptance criteria). Share it with the team for correction. Label it REAL. For SYS readers: frame it as onboarding that team onto the organisation AI platform, and add the environment assessment.
 
 ## Troubleshooting
 | Problem | Fix |

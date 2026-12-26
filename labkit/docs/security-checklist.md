@@ -2,7 +2,7 @@
 
 > System: <name> · Reviewer(s): <names/roles> · Date: <date> · Version/tag: <tag>
 > Mark each item **yes / no / n.a.**, add evidence (file, report, screenshot) and, for every "no", an owner and a date.
-> An honest "no" with an owner is better than a "yes" nobody can prove. Source: Book Chapter 8 §13.
+> An honest "no" with an owner is better than a "yes" nobody can prove. Source: Book Chapter 8 Section 13.
 
 | # | Item | Status | Evidence | Owner / due (if no) |
 |---|---|---|---|---|
@@ -31,7 +31,7 @@
 | E1 | Memory setting decided per agent and enforced | | | |
 | E2 | User skill creation/editing decided per agent; user-made skills versioned and reviewed | | | |
 | E3 | Reference data read-only for the agent at file-system level | | | |
-| E4 | Cloned agents checked for inherited memory, skills, keys, connectors | | | |
+| E4 | New agents built from a clean template; no personal tokens or copied memory in their configuration | | | |
 | **F** | **Secrets and supply chain** | | | |
 | F1 | No secrets in Git, images, prompts or chat; secret files 600; one key per consumer | | | |
 | F2 | Rotation procedure written and tested; exposed keys rotated; old backups with old keys removed | | | |
@@ -40,7 +40,7 @@
 | G1 | Logs, metrics, traces, audit trail in place; prompt/answer logging policy decided | | | |
 | G2 | Alerts on errors, latency, cost, quota | | | |
 | G3 | Backups of DB, index, harness state, front-end DB; restore tested (date) | | | |
-| G4 | Maintenance jobs reviewed for every tenant and mount point; tested on fake data | | | |
+| G4 | Scheduled jobs (backup, retention, key rotation) read targets from the tenant registry; tested on fake data | | | |
 | G5 | Runbook current; rollback tested including config, prompts, aliases | | | |
 | **H** | **Evaluation and governance** | | | |
 | H1 | Eval suite includes cross-tenant leak, injection, exfiltration, refusal cases | | | |

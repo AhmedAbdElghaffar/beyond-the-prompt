@@ -6,7 +6,7 @@ The content is the same in every track. What changes is the hours per week and h
 
 | Track | Hours/week | Weeks | Total | Pattern |
 |---|---|---|---|---|
-| **Intensive** | 20-22 | 6 | ~125 h | Some weeks hold two chapters. Core labs + "apply at your company" variants |
+| **Intensive** | 20-22 | 6 | ~125 h | Some weeks hold two chapters. Core labs + "apply it in a real organisation" variants |
 | **Standard** | 15 | 8 | ~120 h | One chapter per week. Core labs; variants where time allows |
 | **Relaxed** | 10 | 12 | ~120 h | One chapter every 1.5 weeks. Same labs, more buffer, one catch-up week |
 
@@ -71,6 +71,7 @@ Chapter numbers in **bold** are full for the role; others follow the role guide 
 ## B.5 Combining two roles
 
 Take the calendar of the more technical role and add the other role's **full** chapters in the weeks where the first role only skims:
+
 - **AIE + FDE:** AIE calendar; in weeks 6-7 replace "7/8 Core" with **9** and Lab 09.
 - **SYS + PO:** SYS calendar; add the PO items of chapter 9 in week 5-6 and use Lab 10 as shared work.
 - **FDE + PO:** FDE calendar; make chapter 10 full in week 8 and Lab 10 part of the engagement pack.

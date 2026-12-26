@@ -65,6 +65,7 @@ A typical debugging path: answer wrong → was the right chunk retrieved? If not
 A golden set is a versioned file of cases with what "right" means for each. It is the most valuable artifact in an AI project, more valuable than the prompt.
 
 **Sources of good cases**, in order of value:
+
 1. Real questions from real users (with permission, cleaned of personal and customer data).
 2. **Known defects and incidents.** Every bug becomes a case so it never returns.
 3. Edge cases from the domain expert ("what about a requirement that references a deleted one?").
@@ -162,6 +163,7 @@ flowchart LR
 ```
 
 Rules that keep the gate honest:
+
 - **Zero tolerance** for security and policy kinds. One leak fails the build.
 - **Baselines only move up.** Lowering a threshold is a documented decision, not a flag.
 - **Run on every trigger, not just code changes.** In an AI system a model update or an edited shared skill is a release. Platform admins (SYS) should gate alias and skill changes exactly like code.
@@ -288,7 +290,7 @@ The Northwind assistant drafts GTest skeletons and answers coverage questions. A
 4. Use the gate and baseline; add the CI workflow.
 5. Compare two aliases on quality, latency and cost; write the model-choice ADR.
 
-Expected result: reports per alias, calibration numbers before/after, a gate that fails on a planted leak, and a decision note. **Apply at your company:** label 20-30 real questions of one live use case with its process owner, and run them on every change.
+Expected result: reports per alias, calibration numbers before/after, a gate that fails on a planted leak, and a decision note. **Apply it in a real organisation:** label 20-30 real questions of one live use case with its process owner, and run them on every change.
 
 ## Wider view
 
@@ -340,7 +342,7 @@ Start with the deterministic checks and the retrieval metric; they need no theor
 | Human evaluation | `tracks/track-06-fine-tuning-and-evaluation.md` | Module 13 |
 | Regression testing and gates | `tracks/track-06-fine-tuning-and-evaluation.md` | Module 14 |
 | LoRA, QLoRA, PEFT (later) | `tracks/track-06-fine-tuning-and-evaluation.md` | Modules 5-10 |
-| Retrieval evaluation | `tracks/track-05-rag-and-enterprise-knowledge.md` | Subject 12, §9 |
-| Agent evaluation | `tracks/track-03-ai-agent-engineering.md` | §18 Subject 14 |
+| Retrieval evaluation | `tracks/track-05-rag-and-enterprise-knowledge.md` | Subject 12, Section 9 |
+| Agent evaluation | `tracks/track-03-ai-agent-engineering.md` | Section 18 Subject 14 |
 | Monitoring and cost management | `tracks/track-07-production-ai-enterprise-architecture.md` | Parts 12-13 |
 | Prompt/skill lifecycle in CI/CD | `tracks/track-07-production-ai-enterprise-architecture.md` | Part 15 |

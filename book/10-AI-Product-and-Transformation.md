@@ -2,7 +2,7 @@
 
 > **Roles and depth:** AIE A · SYS L · FDE U · PO L
 > **Hours:** AIE 2 · SYS 10 · FDE 5 · PO 14
-> **Labs:** Lab 10 (PO, SYS, FDE) · Lab 10 "apply at your company" variant (all)
+> **Labs:** Lab 10 (PO, SYS, FDE) · Lab 10 "apply it in a real organisation" variant (all)
 
 ## Why it matters for the roles
 
@@ -102,7 +102,7 @@ A GPU server used 10 % of the time has a high cost per token. Utilization and th
 Break-even tokens per year = Annual private TCO / blended hosted price per token
 ```
 
-Then add the deciding factor that numbers often miss: **data rules**. If some work may not leave the company network, a private or hybrid setup is a requirement, not an optimization.
+Then add the deciding factor that numbers often miss: **data rules**. If some work may not leave the internal network, a private or hybrid setup is a requirement, not an optimization.
 
 **Sensitivity analysis.** Change one assumption at a time (minutes saved ±50 %, adoption 0.2-0.7, prices ±50 %) and show which one flips the decision. A business case that shows where it breaks is trusted more than one with a single confident number.
 
@@ -305,13 +305,13 @@ Hosted model cost at 960 tasks/month, about 12k input and 1k output tokens per t
 4. Write the AI PRD section "acceptance through evals" with thresholds that Lab 06's eval runner can check.
 5. Draft the 90-day roadmap with exit criteria.
 
-**Expected result:** a `docs/business/` folder with a scored portfolio, a one-page business case, a policy outline, acceptance criteria and a roadmap, all labelled SIMULATED. **Apply at your company:** do the same for three real use cases in your organization, without confidential numbers leaving it, and present the portfolio to your manager.
+**Expected result:** a `docs/business/` folder with a scored portfolio, a one-page business case, a policy outline, acceptance criteria and a roadmap, all labelled SIMULATED. **Apply it in a real organisation:** do the same for three real use cases in your organization, without confidential numbers leaving it, and present the portfolio to your manager.
 
 ## Wider view
 
 - **Portfolio theory for AI:** treat use cases like experiments with options value: small bets, fast evidence, expand winners. Stage-gate funding fits this better than annual project budgets.
 - **Funding models:** central budget (fast, low cost awareness), chargeback per usage (cost awareness, discourages experiments), hybrid (central platform, team-funded use cases; needs usage attribution from the gateway).
-- **Hiring sequence** for a company of about 200 engineers: platform/AI systems engineer first, then AI engineer, then a product owner (often an existing engineering lead part-time), plus rotating internal deployment engineers. Details in Track 13 §11.
+- **Hiring sequence** for a company of about 200 engineers: platform/AI systems engineer first, then AI engineer, then a product owner (often an existing engineering lead part-time), plus rotating internal deployment engineers. Details in Track 13 Section 11.
 - **Productizing AI** brings product safety and regulation: in automotive, for example, ISO 26262, ISO 21448 (SOTIF) and ISO/PAS 8800 for AI in road vehicles **[VERIFY 2026-12]**. That needs specialists and is beyond this chapter.
 - **Measuring productivity is hard.** Self-reported time savings are optimistic. Combine telemetry (tasks completed), sampled time studies and outcome metrics (review findings, cycle time).
 
@@ -346,14 +346,14 @@ You don't need management experience to use this chapter. Start with the scoring
 
 | Topic | Track file | Section |
 |---|---|---|
-| Strategy statement and positions | `tracks/track-13-ai-product-leadership.md` | §2 |
-| Use-case scoring and portfolio rules | `tracks/track-13-ai-product-leadership.md` | §3 |
-| Business case, TCO, sensitivity | `tracks/track-13-ai-product-leadership.md` | §4 |
-| Build/buy/partner, vendor selection | `tracks/track-13-ai-product-leadership.md` | §5, §6 |
-| AI PRD, metrics, human in the loop | `tracks/track-13-ai-product-leadership.md` | §7 |
-| Policy, risk tiers, regulations | `tracks/track-13-ai-product-leadership.md` | §9 |
-| Operating model, platform admin, hiring | `tracks/track-13-ai-product-leadership.md` | §10, §11 |
-| Private inference cost inputs | `tracks/track-09-local-ai-infrastructure.md` | §7, §17 |
+| Strategy statement and positions | `tracks/track-13-ai-product-leadership.md` | Section 2 |
+| Use-case scoring and portfolio rules | `tracks/track-13-ai-product-leadership.md` | Section 3 |
+| Business case, TCO, sensitivity | `tracks/track-13-ai-product-leadership.md` | Section 4 |
+| Build/buy/partner, vendor selection | `tracks/track-13-ai-product-leadership.md` | Section 5, Section 6 |
+| AI PRD, metrics, human in the loop | `tracks/track-13-ai-product-leadership.md` | Section 7 |
+| Policy, risk tiers, regulations | `tracks/track-13-ai-product-leadership.md` | Section 9 |
+| Operating model, platform admin, hiring | `tracks/track-13-ai-product-leadership.md` | Section 10, Section 11 |
+| Private inference cost inputs | `tracks/track-09-local-ai-infrastructure.md` | Section 7, Section 17 |
 | Cost management mechanics | `tracks/track-07-production-ai-enterprise-architecture.md` | Part 13 |
 | Eval design behind acceptance | `tracks/track-06-fine-tuning-and-evaluation.md` | Modules 11, 12, 14 |
-| Discovery with internal users | `tracks/track-12-forward-deployed-engineering.md` | §5 Topic 2 |
+| Discovery with internal users | `tracks/track-12-forward-deployed-engineering.md` | Section 5 Topic 2 |

@@ -2,9 +2,9 @@
 
 > **Fast-Track map (added 2026-12-20; see `book/`):**
 > - **Roles (see `book/Appendix-A-Role-Guide.md`):** SYS O · FDE U · AIE U · PO –
-> - **Must (book week 6, chapter 8):** §5 Module 1 Linux (5.5 permissions, 5.6 users/sudo, 5.10 systemd, 5.11 logs, 5.12 SSH); §6 Module 2 (6.7 TLS, 6.9-6.10 reverse proxy, 6.12 troubleshooting ladder); §7 Module 3 (7.7 Dockerfile, 7.9 volumes, 7.12 Compose, 7.14 image security); §9 Module 5 (9.3 pipeline flow, 9.6 CI example, 9.7-9.8 releases and rollback); §12 Module 8 (12.5 secrets).
-> - **Should:** §11 Module 7 (11.2 three pillars, 11.6 SLOs, 11.9 backup/DR); §13 Module 9 (13.4 Open WebUI compose, 13.11 classification-aware routing); §15 Troubleshooting Playbook (15.4 runbook template); §17.5 post-mortem template; §14 Projects 4, 5, 6, 9.
-> - **Later (long-term depth):** §8 Module 4 Cloud; §9.11 Terraform; §10 Module 6 Kubernetes; §6.3-6.4 subnetting/TCP depth; §14 Projects 7, 8, 10; §19 analogy map (read once, useful).
+> - **Must (book week 6, chapter 8):** Section 5 Module 1 Linux (5.5 permissions, 5.6 users/sudo, 5.10 systemd, 5.11 logs, 5.12 SSH); Section 6 Module 2 (6.7 TLS, 6.9-6.10 reverse proxy, 6.12 troubleshooting ladder); Section 7 Module 3 (7.7 Dockerfile, 7.9 volumes, 7.12 Compose, 7.14 image security); Section 9 Module 5 (9.3 pipeline flow, 9.6 CI example, 9.7-9.8 releases and rollback); Section 12 Module 8 (12.5 secrets).
+> - **Should:** Section 11 Module 7 (11.2 three pillars, 11.6 SLOs, 11.9 backup/DR); Section 13 Module 9 (13.4 Open WebUI compose, 13.11 classification-aware routing); Section 15 Troubleshooting Playbook (15.4 runbook template); Section 17.5 post-mortem template; Section 14 Projects 4, 5, 6, 9.
+> - **Later (long-term depth):** Section 8 Module 4 Cloud; Section 9.11 Terraform; Section 10 Module 6 Kubernetes; Section 6.3-6.4 subnetting/TCP depth; Section 14 Projects 7, 8, 10; Section 19 analogy map (read once, useful).
 
 ## Master Reference (Self-Contained Study Guide + Lab Manual)
 
@@ -15,7 +15,7 @@
 ### Verification status (read this first)
 - Concepts, protocols, commands and file formats here are stable engineering fundamentals.
 - **Product versions, image tags, action versions, provider versions, pricing, licences and Open WebUI / Hermes specifics were NOT verified against live documentation while writing this file.** Every such item is marked `⚠ VERIFY`. Before using one in a real deployment, check the official docs listed in Section 16.
-- The exact **Hermes** implementation/version in your company must be established before any Hermes-specific recommendation (per the main project rules). Nothing here assumes a Hermes version.
+- If your platform uses an agent runtime such as **Hermes**, establish its exact version before any version-specific recommendation. Nothing here assumes a Hermes version.
 - Code samples are **educational prototypes**, not production-hardened. Section 0.3 explains the three maturity labels used.
 
 ---
@@ -851,7 +851,7 @@ mtr host                              # traceroute + loss over time (if installe
 2. Explain "connection refused" versus "timed out" with a likely cause for each.
 3. What does a reverse proxy do on a TLS request, step by step?
 4. Why can a request work with the IP but fail with the hostname?
-5. What must change if your company proxy inspects TLS and a container tool fails?
+5. What must change if your organisation proxy inspects TLS and a container tool fails?
 
 ---
 
@@ -1314,7 +1314,7 @@ Study conceptually first; **do not assume service names map one-to-one.** Use th
 | Secrets | Secrets Manager / SSM | Key Vault | Secret Manager | rotation, access model |
 | Monitoring | CloudWatch | Azure Monitor | Cloud Monitoring | integration, cost |
 
-**Selection criteria for the primary practice platform:** free-tier or credits available to you, your company/customer's likely platform (FDE relevance), quality of docs, region availability in or near Egypt/EU, GPU instance access, how well Terraform support and your target employers align. Decide *after* conceptual study, and record the decision in Section 17.
+**Selection criteria for the primary practice platform:** free-tier or credits available to you, your organisation/customer's likely platform (FDE relevance), quality of docs, region availability in or near Egypt/EU, GPU instance access, how well Terraform support and your target employers align. Decide *after* conceptual study, and record the decision in Section 17.
 
 ### 8.6 Cost management basics
 - Tag everything (owner, project, env, expiry).
@@ -1987,7 +1987,7 @@ gunzip -c backup_2026-12-08.sql.gz | docker compose exec -T db psql -U postgres 
 ## 12. Module 8 — Security and Enterprise Operations
 
 ### 12.1 Why it exists
-Infrastructure that works but is insecure is a liability, especially when AI systems touch company code, documents, and employee PCs. FDEs deploy into customer environments with security review, audit requirements, and restricted networks.
+Infrastructure that works but is insecure is a liability, especially when AI systems touch internal code, documents, and employee PCs. FDEs deploy into customer environments with security review, audit requirements, and restricted networks.
 Embedded analogy: Functional safety/cybersecurity thinking (ISO 26262 / ISO 21434 mindset, TARA) ↔ threat modeling for infrastructure.
 
 ### 12.2 Defense in depth
@@ -2057,14 +2057,14 @@ Inventory → scan (OS packages, images, dependencies, IaC) → prioritize (expl
 What to log: authentication events, privilege use, configuration changes, deployments, secret access, data access to sensitive stores, admin actions, AI tool invocations (who/what/when/inputs summary/outcome). Properties: tamper-resistant (ship off-host), time-synchronized (NTP), retained per policy, searchable, privacy-aware (do not log full prompts containing sensitive data without a policy decision).
 
 ### 12.10 Compliance considerations (awareness level)
-Frameworks that customers mention: ISO 27001, SOC 2, GDPR (data protection, residency, DPIA), sector rules (automotive: TISAX; ISO/SAE 21434 for vehicle cybersecurity), customer-specific security questionnaires. FDE skill: map your deployment to controls (access control, logging, encryption, backup, change management, vendor management), know where data goes (**especially when prompts leave the company boundary to a hosted LLM provider**), and say clearly what you cannot attest. Legal/compliance decisions belong to the customer's compliance owners; you provide technical facts. ⚠ VERIFY current framework requirements with official sources.
+Frameworks that customers mention: ISO 27001, SOC 2, GDPR (data protection, residency, DPIA), sector rules (automotive: TISAX; ISO/SAE 21434 for vehicle cybersecurity), customer-specific security questionnaires. FDE skill: map your deployment to controls (access control, logging, encryption, backup, change management, vendor management), know where data goes (**especially when prompts leave the organisation boundary to a hosted LLM provider**), and say clearly what you cannot attest. Legal/compliance decisions belong to the customer's compliance owners; you provide technical facts. ⚠ VERIFY current framework requirements with official sources.
 
 ### 12.11 Threat modeling (STRIDE quick method)
 For each data flow: **S**poofing, **T**ampering, **R**epudiation, **I**nformation disclosure, **D**enial of service, **E**levation of privilege. AI-specific additions: prompt injection through retrieved documents or tool outputs, over-permissioned tools, data leakage across users/tenants in RAG, model/weights tampering, poisoned dependencies, unbounded cost/DoS via long prompts, secrets in prompts/logs.
 
 ### 12.12 Module 8 drills
 - **8.A** Audit a Compose file: list five security flaws (published DB port, secrets in YAML, root user, `latest` tag, docker.sock mount) and fix them.
-- **8.B** Threat-model "Open WebUI + hosted Claude + internal RAG" with STRIDE; list top 5 risks and mitigations.
+- **8.B** Threat-model an example stack "Open WebUI + hosted cloud LLM + internal RAG" with STRIDE; list top 5 risks and mitigations.
 - **8.C** A contractor needs temporary production access. Design the approval, scope, expiry, and audit.
 - **8.D** Certificate expires Friday night. Design detection and automation so it never reaches that point.
 
@@ -2087,13 +2087,13 @@ flowchart LR
         ORCH["Orchestration, tools, memory, MCP clients"]
     end
     subgraph MODEL["Model serving: GPU or hosted API"]
-        H["Hosted API (Claude via provider)"]
-        O["Open-weight model on company GPUs"]
+        H["Hosted API (cloud provider)"]
+        O["Open-weight model on own GPUs"]
     end
     ORCH -->|"HTTPS API"| H
     ORCH -->|"internal HTTP API"| O
 ```
-Claude's proprietary weights are not available for ordinary self-hosting; it is consumed through supported hosted services. Private deployment applies to **open-weight models whose licences permit your use** (⚠ VERIFY each model's licence and deployment restrictions). The runtime and UI are separate deployable services from the model server.
+Proprietary hosted models' weights are not available for ordinary self-hosting; they are consumed through supported hosted services. Private deployment applies to **open-weight models whose licences permit your use** (⚠ VERIFY each model's licence and deployment restrictions). The runtime and UI are separate deployable services from the model server.
 
 ### 13.2 Reference deployment topology
 ```mermaid
@@ -2113,7 +2113,7 @@ flowchart TB
     OBS -.-> INF
     OBS -.-> AG
 ```
-This is a **logical** architecture; it is not a prescription. Actual composition depends on what Hermes and Open WebUI versions in your company support ⚠ must be established.
+This is a **logical** architecture; it is not a prescription. Actual composition depends on what the runtime and front-end versions on your platform support (e.g. Hermes, Open WebUI) ⚠ must be established.
 
 ### 13.3 Request flow (chat completion)
 ```mermaid
@@ -2194,6 +2194,7 @@ flowchart TB
     NOTE["CUDA libs in the image must be compatible with the host driver"]
 ```
 Checklist:
+
 1. Host has a supported NVIDIA driver (`nvidia-smi` works on the host).
 2. NVIDIA Container Toolkit installed and configured for your container runtime ⚠ VERIFY official instructions.
 3. Run test: `docker run --rm --gpus all <cuda-base-image> nvidia-smi` ⚠ VERIFY image/tag.
@@ -2250,7 +2251,7 @@ flowchart LR
     CUI --> GPU
     CUI --> EXTLLM
 ```
-Key concerns: latency and bandwidth across the link, data residency/classification rules (what may leave the company), consistent identity across both sides, unified monitoring, one deployment pipeline that can target both, DR across sites, and offline behavior when the link fails.
+Key concerns: latency and bandwidth across the link, data residency/classification rules (what may leave the organisation), consistent identity across both sides, unified monitoring, one deployment pipeline that can target both, DR across sites, and offline behavior when the link fails.
 
 ### 13.11 Data-classification-aware routing (decision aid)
 ```mermaid
@@ -2425,7 +2426,7 @@ I (the mentor) give you a symptom and logs/outputs on request; you must ask for 
 | Nginx / Caddy / Traefik | nginx.org/en/docs, caddyserver.com/docs, doc.traefik.io |
 | AWS / Azure / GCP | docs.aws.amazon.com, learn.microsoft.com/azure, cloud.google.com/docs |
 | NVIDIA Container Toolkit | docs.nvidia.com (Container Toolkit section) |
-| Open WebUI | official project documentation for the **exact version your company uses** |
+| Open WebUI | official project documentation for the **exact version your platform uses** |
 | Hermes | **establish the exact implementation and version first** |
 | Security | OWASP, CIS Benchmarks, NIST publications |
 
@@ -2528,7 +2529,7 @@ Customer-risk lessons: <proxy/TLS inspection, egress limits, access control>
 Deployment architecture patterns, SLO/DR templates, audit requirements, segmentation model.
 
 ## Track 11 → Track 4 handoff
-Verified deployment facts for Open WebUI/Hermes (only confirmed ones), persistence/proxy/streaming lessons.
+Deployment facts for your platform's chat front end and agent runtime (only confirmed ones), persistence/proxy/streaming lessons.
 ```
 Note: handoffs are text you copy; no external file or chat is updated automatically.
 
@@ -2647,6 +2648,6 @@ Use these analogies to learn faster; do not let them hide the differences. When 
 - When a session ends mid-topic, write the "Next recommended subject" line before closing.
 
 ## Appendix C — Portfolio and FDE evidence
-Keep a clear separation: **simulated/lab projects** versus **real company or customer work.** Describe lab projects honestly as lab/simulated. Strong artifacts: the repo with CI/CD and IaC, runbooks, architecture diagrams with trade-off notes, the Project 10 design document, incident drill write-ups.
+Keep a clear separation: **simulated/lab projects** versus **real employer or customer work.** Describe lab projects honestly as lab/simulated. Strong artifacts: the repo with CI/CD and IaC, runbooks, architecture diagrams with trade-off notes, the Project 10 design document, incident drill write-ups.
 
 *End of Track 11 Master Reference.*

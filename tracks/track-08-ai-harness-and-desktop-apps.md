@@ -1,15 +1,15 @@
 # Track 8 — AI Harness Engineering & Desktop Application Development
 
 > **Fast-Track map (added 2026-12-20; see `book/`):**
-> - **Roles (see `book/Appendix-A-Role-Guide.md`):** all roles A in the book; SYS/AIE build depth later if the company builds a desktop assistant
-> - **Must (book week 5, chapter 7, Aware level):** §2 Core Concepts (2.1 definitions, 2.2 embedded analogies, 2.3 four principles).
-> - **Should:** §5.1 Canonical event schema and §5.6 Permission model; §6.1-6.2 and §6.8 (tool call, approval, cancel sequences); §8.3-8.4 (path jail, prompt-injection posture; week 6, chapter 8).
-> - **Later (long-term depth):** building the desktop harness: §3-4 architecture and technology decisions, §7 data model, §9-12 runtime/errors/packaging/testing, §13 the 24 subjects, §14 the 12 build increments, §17 open questions.
+> - **Roles (see `book/Appendix-A-Role-Guide.md`):** all roles A in the book; SYS/AIE build depth later if an organisation builds a desktop assistant
+> - **Must (book week 5, chapter 7, Aware level):** Section 2 Core Concepts (2.1 definitions, 2.2 embedded analogies, 2.3 four principles).
+> - **Should:** Section 5.1 Canonical event schema and Section 5.6 Permission model; Section 6.1-6.2 and Section 6.8 (tool call, approval, cancel sequences); Section 8.3-8.4 (path jail, prompt-injection posture; week 6, chapter 8).
+> - **Later (long-term depth):** building the desktop harness: Section 3-4 architecture and technology decisions, Section 7 data model, Section 9-12 runtime/errors/packaging/testing, Section 13 the 24 subjects, Section 14 the 12 build increments, Section 17 open questions.
 
 ## Ultimate Reference (v1.0 — 2026-12-06)
 
 > Audience: engineers following the AI roles program · Project: AI Systems Engineering · Track 8 of 9
-> Purpose: one self-contained reference for designing and building the company's desktop AI assistant and its harness, so you can continue in any chat without losing the plan.
+> Purpose: one self-contained reference for designing and building a desktop AI assistant for an organisation and its harness, so you can continue in any chat without losing the plan.
 
 ---
 
@@ -19,25 +19,26 @@
 
 | Mark | Meaning |
 |---|---|
-| ✅ | Verified against current sources on 2026-12-06 (source listed in §0.2) |
+| ✅ | Verified against current sources on 2026-12-06 (source listed in Section 0.2) |
 | 🟡 | Established engineering knowledge, **not re-verified today**. Check the official docs before relying on it |
 | ⚠️ | My recommendation or assumption. Challenge it |
 
 **Reading order:**
-1. §1–§4 once, to understand scope, concepts and architecture.
-2. §5–§12 as the design reference (contracts, sequences, data, security).
-3. §13 (curriculum) and §14 (build increments) as the working plan, one at a time.
-4. §15–§17 for cross-track links, progress tracking and open questions.
 
-**Code in this document** is *educational skeleton code*. It shows structure and concepts, is heavily commented, and is **not production-ready**. Library APIs change. Before running any snippet, check the library's current docs (§0.2 links, §18).
+1. Section 1–Section 4 once, to understand scope, concepts and architecture.
+2. Section 5–Section 12 as the design reference (contracts, sequences, data, security).
+3. Section 13 (curriculum) and Section 14 (build increments) as the working plan, one at a time.
+4. Section 15–Section 17 for cross-track links, progress tracking and open questions.
+
+**Code in this document** is *educational skeleton code*. It shows structure and concepts, is heavily commented, and is **not production-ready**. Library APIs change. Before running any snippet, check the library's current docs (Section 0.2 links, Section 18).
 
 ### 0.1 Ground rules (from the main project)
 
 - One subject at a time. Do not advance with unresolved misunderstandings.
 - Teach fundamentals before frameworks. Say what a framework abstracts away and what it does not.
 - No invented benchmarks or specs. Hardware or performance numbers must state assumptions.
-- Open WebUI, Hermes and Claude are **initial integrations, not permanent dependencies**.
-- Claude is *hosted inference*. Its weights cannot be self-hosted. Local company models are open-weight models served by vLLM/Ollama/NIM (Track 9).
+- Example integrations such as Open WebUI, Hermes and a hosted cloud LLM are **initial integrations, not permanent dependencies**.
+- A hosted cloud LLM is *hosted inference*. Its weights cannot be self-hosted. Local organisation-hosted models are open-weight models served by vLLM/Ollama/NIM (Track 9).
 
 ### 0.2 Verification ledger (what was checked today)
 
@@ -45,16 +46,16 @@
 |---|---|---|---|
 | 1 | Latest stable MCP spec revision is **2026-07-28**. Stateless core: the `initialize/initialized` exchange and the `Mcp-Session-Id` header are retired. Each request carries protocol version, client info and capabilities in `_meta`. HTTP requests carry `Mcp-Method` (and `Mcp-Name` for tools/call, resources/read, prompts/get) headers so gateways can route/authorize. Multi Round-Trip Requests (MRTR) replace server-initiated mid-call requests over the stateless core. Dynamic Client Registration is deprecated in favor of Client ID Metadata Documents (CIMD). | ✅ | blog.modelcontextprotocol.io/posts/2026-07-28 |
 | 2 | Extensions framework: MCP Apps and Tasks ship as extensions. One third-party guide (Microsoft, as of 2026-11-26) lists MCP Apps as *stable* and Tasks as *beta*. Maturity of Tasks differs by source, so check the spec site. Next revisions are targeted for 2027-03-30 and 2027-09-28 (March/September cadence). | ✅ (status of Tasks ⚠️ varies by source) | microsoft.github.io/mcp-azure-security-guide/whats-new |
-| 3 | Open WebUI: `POST /api/chat/completions` is OpenAI-compatible, supports streaming, and can run server-side tools via `tool_ids` (including configured MCP tool servers). `GET /api/models` lists models. `POST /api/v1/messages` is Anthropic-Messages-compatible. File and knowledge endpoints exist (`/api/v1/files/`, `/api/v1/knowledge/{id}/file/add`). API keys inherit the creating user's permissions. Swagger `/docs` and `/openapi.json` are only served when `ENV=dev` (the Docker image sets `prod`). The docs themselves say the API changes often. | ✅ | docs.openwebui.com/reference/api-endpoints |
+| 3 | Open WebUI: `POST /api/chat/completions` is OpenAI-compatible, supports streaming, and can run server-side tools via `tool_ids` (including configured MCP tool servers). `GET /api/models` lists models. `POST /api/v1/messages` is compatible with a vendor-native messages API. File and knowledge endpoints exist (`/api/v1/files/`, `/api/v1/knowledge/{id}/file/add`). API keys inherit the creating user's permissions. Swagger `/docs` and `/openapi.json` are only served when `ENV=dev` (the Docker image sets `prod`). The docs themselves say the API changes often. | ✅ | docs.openwebui.com/reference/api-endpoints |
 | 4 | Open WebUI **chat-history/conversation CRUD endpoints** (for synchronization) | 🟡 **Not verified**. Inspect the OpenAPI schema of *your* instance (enable `ENV=dev` on a test deployment) before designing sync | — |
-| 5 | Hermes Agent (Nous Research): open source (MIT), Python, runs as CLI, TUI, native **Electron** desktop app, web dashboard, messaging gateways, and an **ACP server for IDEs**. Supports profiles (`~/.hermes/profiles/<name>/` with isolated config, sessions, skills, memory), skills compatible with the agentskills.io open standard, MCP integration, `hermes proxy` (OpenAI-compatible local proxy for OAuth providers), `hermes dashboard`. Config in `~/.hermes/config.yaml`, secrets in `~/.hermes/.env`. Full docs map: `hermes-agent.nousresearch.com/docs/llms.txt` | ✅ — **assumes your company's "Hermes agent environment" is this project** (⚠️ confirm) | hermes-agent.nousresearch.com/docs |
+| 5 | Hermes Agent (Nous Research): open source (MIT), Python, runs as CLI, TUI, native **Electron** desktop app, web dashboard, messaging gateways, and an **ACP server for IDEs**. Supports profiles (`~/.hermes/profiles/<name>/` with isolated config, sessions, skills, memory), skills compatible with the agentskills.io open standard, MCP integration, `hermes proxy` (OpenAI-compatible local proxy for OAuth providers), `hermes dashboard`. Config in `~/.hermes/config.yaml`, secrets in `~/.hermes/.env`. Full docs map: `hermes-agent.nousresearch.com/docs/llms.txt` | ✅ — **assumes the "Hermes agent environment" in your platform, if any, is this project** (⚠️ confirm) | hermes-agent.nousresearch.com/docs |
 | 6 | Hermes programmatic HTTP/RPC API for third-party apps | 🟡 **Not verified**. Candidates: ACP, CLI one-shot (`hermes chat -q`), `hermes proxy`. Read `llms.txt` before choosing | — |
 | 7 | Tauri 2.x (2.11 shipped July 2026 per a secondary source). Electron 44 stable on 2026-08-25 per one secondary source, while another secondary source still lists "34.x". **Sources conflict**, so check electronjs.org/releases. Size/RAM/startup "benchmarks" in blogs are indicative only. We did not measure them | ✅ existence/versions (⚠️ conflicting) | tech-insider.org, dev.to comparisons |
 | 8 | Tauri has a built-in *sidecar* pattern for bundling an external binary (e.g. a Python harness) | ✅ (secondary source) | dev.to/gethopp |
 | 9 | Electron security baseline (`contextIsolation`, no `nodeIntegration`, `sandbox`, CSP, narrow IPC) | 🟡 | electronjs.org/docs/latest/tutorial/security |
-| 10 | Anthropic Python SDK streaming (`client.messages.stream`), tool-use message format | 🟡 | docs.claude.com |
+| 10 | Cloud provider Python SDK streaming, tool-use message format | 🟡 | the provider's API docs |
 
-**Rule:** anything marked 🟡 or ⚠️ becomes a *verification task* at the start of the lesson that uses it (§17).
+**Rule:** anything marked 🟡 or ⚠️ becomes a *verification task* at the start of the lesson that uses it (Section 17).
 
 ---
 
@@ -65,7 +66,7 @@ Build a **general-purpose AI desktop assistant** (not only a coding assistant) t
 
 - Runs on a user's PC (Windows first, others later).
 - Offers chat, multiple conversations, and isolated workspaces/projects.
-- Talks to hosted LLMs first (Claude), local company open-weight models later.
+- Talks to hosted cloud LLMs first, local open-weight models later.
 - Integrates agent runtimes (Hermes first, replaceable), tools, skills and MCP servers.
 - Reads/creates/edits files and runs approved commands **only with explicit permission**.
 - Connects to Open WebUI where technically supported, giving a consistent experience between browser and desktop.
@@ -89,7 +90,7 @@ Track 8 owns: **application engineering, harness engineering, integration archit
 | Layer | Track 8 involvement |
 |---|---|
 | 1. Employee Interface | **Primary.** The desktop app is a Layer-1 client. Open WebUI is another Layer-1 client |
-| 2. API Gateway & Identity | Desktop app is a *client* of the company gateway (later). Locally, the harness has its own small authenticated API |
+| 2. API Gateway & Identity | Desktop app is a *client* of the organisation gateway (later). Locally, the harness has its own small authenticated API |
 | 3. AI Orchestration | **Primary.** The harness is a local orchestrator. Hermes and others are pluggable runtimes behind adapters |
 | 4. Model Serving | Consumed through the provider abstraction (hosted now, local later) |
 | 5. Enterprise Data | Consumed through tools/MCP/RAG connectors with permissions |
@@ -104,7 +105,7 @@ Track 8 owns: **application engineering, harness engineering, integration archit
 |---|---|---|
 | **LLM** | A function: token sequence in → next-token distribution out. Stateless. Cannot touch your PC | Not an agent, not a product |
 | **Model API / provider** | A network service that hosts an LLM behind an HTTP API with its own message/tool schema | Not your application logic |
-| **Agent runtime** | Software that runs a loop: call model → parse tool calls → execute tools → feed results back → repeat. Examples: Hermes, Claude Code's loop, LangGraph graphs | Not a UI; not necessarily secure |
+| **Agent runtime** | Software that runs a loop: call model → parse tool calls → execute tools → feed results back → repeat. Examples: Hermes, commercial coding agents' loops, LangGraph graphs | Not a UI; not necessarily secure |
 | **Orchestration engine** | Coordinates multiple steps/agents/workflows (branching, retries, state) | A harness may embed one, but they are different things |
 | **AI harness** | The *runtime environment around the model* that gives an agent a safe, observable, controllable body: provider abstraction, tool registry, permission engine, sandbox, context builder, session persistence, event streaming, cancellation, logging | Not the model; not the UI |
 | **Desktop application** | The user-facing shell: windows, rendering, OS integration, approvals UI, installer, updater | Should contain as little *agent logic* as possible |
@@ -124,14 +125,14 @@ Track 8 owns: **application engineering, harness engineering, integration archit
 | Watchdog | **Run timeouts, heartbeats, kill switch** | Bounded execution |
 | SIL/HIL test benches, recorded bus traces | **Fake provider + recorded transcripts (golden runs)** | Deterministic regression tests for a non-deterministic component |
 | ARXML / declarative configuration | **Declarative config (tool manifests, policies, profiles)** | Behavior changes without code changes |
-| Requirements ↔ tests traceability | **Increment acceptance criteria ↔ automated tests** (§14) | You already think this way |
+| Requirements ↔ tests traceability | **Increment acceptance criteria ↔ automated tests** (Section 14) | You already think this way |
 
 > The model's output is **untrusted input**, like a message received from the CAN bus: validate it, bound it, never execute it blindly.
 
 ### 2.3 The four architectural principles of this track
 
-1. **One canonical event stream.** Everything (provider chunks, tool calls, permissions, errors) is normalized into one internal event schema (§5.1). UI, logs, persistence and replay all consume that same stream.
-2. **Ports and adapters (hexagonal).** Core logic depends on *interfaces* (provider port, runtime port, tool port, store port). Claude, Open WebUI, Hermes, SQLite, Windows are *adapters* behind those ports.
+1. **One canonical event stream.** Everything (provider chunks, tool calls, permissions, errors) is normalized into one internal event schema (Section 5.1). UI, logs, persistence and replay all consume that same stream.
+2. **Ports and adapters (hexagonal).** Core logic depends on *interfaces* (provider port, runtime port, tool port, store port). Hosted LLMs, Open WebUI, Hermes, SQLite, Windows are *adapters* behind those ports.
 3. **Deny by default, approve explicitly, bind approvals to exact actions.** Policy is data, not scattered `if` statements.
 4. **Local-first, replayable, observable.** Append-only logs and a local database are the source of truth. Anything can be replayed offline against a fake provider.
 
@@ -162,7 +163,7 @@ flowchart TB
   end
 
   subgraph PORTS["Adapters"]
-    PROV["Provider adapters<br/>Anthropic, OpenAI-compatible, local"]
+    PROV["Provider adapters<br/>Hosted vendor-native, OpenAI-compatible, local"]
     RT["Agent runtime adapters<br/>native loop, Hermes, others"]
     FS["Filesystem adapter"]
     TERM["Terminal and sandbox adapter"]
@@ -179,7 +180,7 @@ flowchart TB
   end
 
   subgraph L4["Layer 4 - Model serving"]
-    CLAUDE["Claude hosted API"]
+    HOSTEDLLM["Hosted cloud LLM API"]
     LOCAL["Open-weight models<br/>vLLM, Ollama, NIM"]
   end
 
@@ -201,7 +202,7 @@ flowchart TB
   TOOLS --> SKILLS
   RUN --> STORE
   PROV --> SECR
-  PROV --> CLAUDE
+  PROV --> HOSTEDLLM
   PROV --> LOCAL
   PROV -.->|"later via gateway"| GW
   RT --> HERMES
@@ -237,8 +238,8 @@ Design rules for this process model:
 
 - The **shell** is small and boring: window management, OS dialogs, starting/stopping the harness, auto-update. No agent logic.
 - The **harness is a separate process** with a localhost API. This is the single most important decision: it makes the UI replaceable (Electron ↔ Tauri ↔ web), lets the harness be tested without a UI, and lets a future company-hosted harness reuse the same API.
-- The harness binds to `127.0.0.1` on a random port with a **per-launch bearer token** generated by the shell (§8.2). Never bind to `0.0.0.0`.
-- **Children of the harness (MCP servers, commands) are the dangerous part.** Treat each as a potentially hostile partition (§8).
+- The harness binds to `127.0.0.1` on a random port with a **per-launch bearer token** generated by the shell (Section 8.2). Never bind to `0.0.0.0`.
+- **Children of the harness (MCP servers, commands) are the dangerous part.** Treat each as a potentially hostile partition (Section 8).
 
 ### 3.3 Responsibility allocation
 
@@ -255,7 +256,7 @@ Design rules for this process model:
 | Local persistence (conversations, runs, audit) | | ✅ | |
 | Secrets retrieval at call time | | ✅ (via OS store) | |
 | MCP client lifecycle | | ✅ | |
-| Model inference | | | Claude API / vLLM / Ollama / NIM |
+| Model inference | | | Hosted LLM API / vLLM / Ollama / NIM |
 | Company SSO, RBAC, central audit | | thin client | Gateway / IdP (Track 7) |
 | Enterprise knowledge (RAG), Jira, Confluence | | via tools/MCP | Track 5 systems |
 | Hermes agent loop (when delegated) | | adapter | Hermes process |
@@ -268,9 +269,9 @@ Design rules for this process model:
 |---|---|---|
 | **Open WebUI** | Delete `OpenWebUISyncAdapter` and its provider entry. Import conversations once if desired | Local conversation store, UI, harness core |
 | **Hermes** | Delete `HermesAdapter`. Use `NativeRuntime`. Skills stay if they use the open skill format | `AgentRuntime` port, event schema, permission engine |
-| **Claude hosted API** | Point provider config at an OpenAI-compatible local endpoint (vLLM/Ollama) | Provider port; only prompt tuning/tool-format quirks change |
+| **Hosted cloud LLM API** | Point provider config at an OpenAI-compatible local endpoint (vLLM/Ollama) | Provider port; only prompt tuning/tool-format quirks change |
 | **Electron** (→ Tauri or web) | Rewrite shell + preload only | The entire harness and most of the UI code |
-| **Python harness** (→ another language) | Reimplement the local API contract (§5.4) | UI, contract tests (they define correctness) |
+| **Python harness** (→ another language) | Reimplement the local API contract (Section 5.4) | UI, contract tests (they define correctness) |
 | **SQLite** | Reimplement the `Store` port | Schema semantics |
 
 > Test of good architecture: *each row above must be a one-folder change.* If it is not, a boundary leaked.
@@ -295,18 +296,19 @@ Design rules for this process model:
 **⚠️ Recommendation (default, challengeable):** **Electron + React + TypeScript for the shell/UI, Python for the harness as a separate sidecar process.**
 
 Reasoning:
+
 - You are not yet a JS/TS/Python developer (to be assessed). One extra language (Rust) on top is a large learning tax for an *optional* size benefit.
-- Because the harness is a separate process behind an HTTP contract, **switching to Tauri later is a shell-only rewrite** (§3.4).
+- Because the harness is a separate process behind an HTTP contract, **switching to Tauri later is a shell-only rewrite** (Section 3.4).
 - Python has the richest agent/MCP/provider SDK ecosystem, and Hermes is Python, so adapters are natural.
 - Tauri is the right call if installer size/RAM become hard requirements *and* a Rust-capable engineer exists. Revisit at Increment 12.
 
-**Decision point:** the formal decision is made in Lesson 3 after your diagnostic (§13). The above is the starting hypothesis.
+**Decision point:** the formal decision is made in Lesson 3 after your diagnostic (Section 13). The above is the starting hypothesis.
 
 ### 4.2 Decision matrix: harness language
 
 | Option | Pros | Cons | Verdict |
 |---|---|---|---|
-| **Python (FastAPI)** | Best AI SDKs (Anthropic, OpenAI, official `mcp`), Hermes interop, fast iteration, aligns with Tracks 3–7 | Packaging a sidecar is more work; GIL (mostly irrelevant, work is I/O bound) | ⚠️ **Default** |
+| **Python (FastAPI)** | Best AI SDKs (cloud provider SDKs, OpenAI, official `mcp`), Hermes interop, fast iteration, aligns with Tracks 3–7 | Packaging a sidecar is more work; GIL (mostly irrelevant, work is I/O bound) | ⚠️ **Default** |
 | TypeScript/Node | One language end-to-end with Electron; strong MCP SDK | Weaker for local-model/ML tooling; shares process-isolation habits with the UI | Valid alternative |
 | Rust | Performance, memory safety, single binary | Highest learning cost; thinner AI SDK ecosystem | Later, for hot paths only |
 | C++ | You know it | Wrong tool for this domain | No |
@@ -321,7 +323,7 @@ Reasoning:
 | Build/package | `electron-builder`, `electron-updater` | 🟡 NSIS installer, auto-update |
 | Bundler | `vite` (+ `electron-vite` or similar) | |
 | UI | `react`, `typescript` | |
-| State | `zustand` (or Redux Toolkit) | Event-sourced chat state (§9) |
+| State | `zustand` (or Redux Toolkit) | Event-sourced chat state (Section 9) |
 | Server-state | `@tanstack/react-query` | Non-streaming REST |
 | Styling | `tailwindcss`, `shadcn/ui` (Radix) | |
 | Markdown | `react-markdown`, `remark-gfm`, `rehype-sanitize` | **Sanitize**: model output is untrusted |
@@ -339,7 +341,7 @@ Reasoning:
 | Schemas | `pydantic` v2 | Events, tools, config |
 | SSE | `sse-starlette` (or hand-rolled `StreamingResponse`) | |
 | HTTP client | `httpx` | Async, streaming |
-| Anthropic | `anthropic` | Hosted Claude |
+| Hosted provider | your cloud provider's SDK | Hosted cloud LLM |
 | OpenAI-compatible | `openai` | Works for Open WebUI, vLLM, Ollama, NIM (all expose OpenAI-style endpoints ⚠️ verify per server) |
 | MCP | `mcp` (official Python SDK) | ⚠️ API is evolving with the 2026-07-28 spec. Verify |
 | Persistence | `sqlite3`/`aiosqlite`, optionally `sqlalchemy` | Start with plain SQL |
@@ -467,7 +469,7 @@ from pydantic import BaseModel
 class ToolSpec(BaseModel):
     name: str
     description: str
-    input_schema: dict          # JSON Schema. Both Anthropic and OpenAI-style APIs accept this shape (wrapped differently)
+    input_schema: dict          # JSON Schema. Both vendor-native and OpenAI-style APIs accept this shape (wrapped differently)
 
 class Msg(BaseModel):
     role: Literal["system", "user", "assistant", "tool"]
@@ -495,9 +497,10 @@ class Provider(Protocol):
 ```
 
 **Provider facts you must know:**
-- *Hosted Claude* = Anthropic Messages API (own schema: content blocks, `tool_use`/`tool_result`). 🟡
-- *OpenAI-compatible* servers (Open WebUI `/api/chat/completions` ✅, vLLM, Ollama, NIM) use the Chat Completions schema (`tool_calls`, `role: "tool"`). Open WebUI also exposes an Anthropic-compatible `/api/v1/messages` ✅.
-- Therefore **two adapter families** cover almost everything: `AnthropicProvider` and `OpenAICompatProvider`. Switching to local models (Track 9) = a new `base_url`, not a new architecture. ⚠️ Local models vary a lot in tool-calling quality. Capabilities flags and evals (Track 6) are needed.
+
+- *Hosted cloud LLM* = a vendor-native messages API (own schema: content blocks, `tool_use`/`tool_result`). 🟡
+- *OpenAI-compatible* servers (Open WebUI `/api/chat/completions` ✅, vLLM, Ollama, NIM) use the Chat Completions schema (`tool_calls`, `role: "tool"`). Open WebUI also exposes a vendor-native-compatible `/api/v1/messages` ✅.
+- Therefore **two adapter families** cover almost everything: `HostedProvider` and `OpenAICompatProvider`. Switching to local models (Track 9) = a new `base_url`, not a new architecture. ⚠️ Local models vary a lot in tool-calling quality. Capabilities flags and evals (Track 6) are needed.
 
 ### 5.3 Agent runtime port (Layer 3 abstraction)
 
@@ -520,6 +523,7 @@ class AgentRuntime(Protocol):
 ```
 
 **The permission bridge is the crux.** If an external runtime (Hermes) executes tools *itself*, our permission engine is bypassed unless:
+
 1. the runtime *delegates approval requests to us* (protocol support required, ⚠️ verify ACP/Hermes), **or**
 2. we run the runtime inside our sandbox with a restricted workspace and credentials (defense in depth), **or** both.
 
@@ -543,9 +547,9 @@ class AgentRuntime(Protocol):
 | `GET /v1/skills` | Skills catalog |
 | `GET /v1/audit?run_id=` | Audit trail |
 
-Why **start run + separate SSE** instead of one streaming POST: reconnection, multiple viewers, background runs, cancel and permission calls all need a stable `run_id` handle. This also generalizes to background and long-running tasks (§9.4).
+Why **start run + separate SSE** instead of one streaming POST: reconnection, multiple viewers, background runs, cancel and permission calls all need a stable `run_id` handle. This also generalizes to background and long-running tasks (Section 9.4).
 
-Every request carries `Authorization: Bearer <launch-token>` and is validated with a constant-time compare. Requests with unexpected `Origin` headers are rejected (§8.2).
+Every request carries `Authorization: Bearer <launch-token>` and is validated with a constant-time compare. Requests with unexpected `Origin` headers are rejected (Section 8.2).
 
 ### 5.5 Tool port
 
@@ -945,7 +949,7 @@ CREATE TABLE external_link (                     -- Open WebUI / other systems
 | **Renderer compromise (XSS)** | Malicious markdown/HTML from the model | Sanitize, CSP, `contextIsolation`, no Node in renderer (8.2) |
 | **Secret leakage** | API key in logs, in model context, in files | OS credential store, redaction, never send secrets to the model (8.7) |
 | **Supply chain** | Malicious npm/pip package or MCP server | Lockfiles, pinned versions, `npm audit`/`pip-audit`, signed releases |
-| **Auto-update hijack** | Attacker serves a malicious update | Code-signed installers, HTTPS, signature verification (§11) |
+| **Auto-update hijack** | Attacker serves a malicious update | Code-signed installers, HTTPS, signature verification (Section 11) |
 | **Resource exhaustion** | Infinite tool loop, huge outputs | Iteration caps, timeouts, output caps, token budgets |
 
 Wider enterprise security (SSO, RBAC, secrets management, gateway policies) belongs to Track 7. This track implements the **endpoint-side** controls.
@@ -1085,7 +1089,7 @@ You cannot reliably *filter* injection. You **limit blast radius**:
 | **WSL2 distro** as execution environment | Linux userland isolation from Windows files (if not mounted) | Medium | Great for dev tooling; mount only workspace |
 | **Docker/Podman container** per workspace | Filesystem + network namespaces | Medium | Needs container runtime on every PC (enterprise friction) |
 | Windows Sandbox / Hyper-V VM | Strongest, heavy | High | Edition and virtualization requirements 🟡 |
-| Remote sandbox (company server) | Strongest operationally | High | Fits Track 7/9 long-term |
+| Remote sandbox (internal server) | Strongest operationally | High | Fits Track 7/9 long-term |
 
 ⚠️ **Recommended progression:** approval + argv-only + allowlist + Job Object (Increment 7) → WSL2 or container option (Increment 11) → evaluate AppContainer/remote sandboxes.
 
@@ -1094,7 +1098,7 @@ You cannot reliably *filter* injection. You **limit blast radius**:
 | Level | Meaning | Default policy |
 |---|---|---|
 | `builtin` | Shipped with app, reviewed | Per-tool policy |
-| `company_approved` | Listed in company registry, version-pinned | Ask for side-effecting tools |
+| `company_approved` | Listed in internal registry, version-pinned | Ask for side-effecting tools |
 | `user_added` | User installed | Ask for **everything**, show source, warn |
 | `untrusted` | Unknown origin | Disabled by default |
 
@@ -1156,25 +1160,26 @@ def build_context(conv, workspace, tools, limit_tokens, reserve_for_output=4096)
 ```
 
 Key engineering points:
+
 - **Tool results are the usual context-killers.** Truncate (head + tail), summarize or write large outputs to a file and give the model a reference.
 - **Pairing invariant:** every `tool_use` must be followed by its `tool_result` in history (providers reject broken pairs). Compaction must never split a pair.
 - **Prompt caching** (provider feature) rewards a *stable prefix*: keep system prompt, instructions, tools ordered and unchanging. 🟡 Verify the current provider docs.
 - **Untrusted labeling:** wrap tool/file/web content in clear delimiters (`<tool_result untrusted>…</tool_result>`) so the model can distinguish data from instructions. This reduces, not eliminates, injection risk.
-- **Instruction files:** support a project-level instruction file per workspace (the pattern used by Claude Code and Hermes-style agents). Keep the *format* simple Markdown so it is portable.
+- **Instruction files:** support a project-level instruction file per workspace (the pattern used by commercial coding agents and Hermes-style agents). Keep the *format* simple Markdown so it is portable.
 
 ### 9.2 Skills (reusable capabilities)
 
 - A **skill** = a folder with a `SKILL.md` (frontmatter: name, description; body: instructions) plus optional scripts/resources. Hermes states compatibility with the **agentskills.io** open standard ✅, so adopt that format to keep skills portable between your harness and Hermes. ⚠️ Read the standard before implementing.
 - **Progressive disclosure:** the prompt contains only the *index* (name + description). The model asks to load a skill (via a `skill.load` tool) and only then the full body enters context. This saves tokens.
 - Skills that include executable scripts are **code**: they go through the same permission and sandbox path as any command.
-- Where skills live: `<workspace>/.skills/`, user-level directory, company registry (Track 4/7 own authoring and governance).
+- Where skills live: `<workspace>/.skills/`, user-level directory, internal registry (Track 4/7 own authoring and governance).
 
 ### 9.3 Streaming
 
 | Concern | Design |
 |---|---|
 | Transport | Harness → UI: **SSE** over HTTP (simple, auto-framed, one-directional). UI → Harness: normal POSTs. WebSocket is an alternative if you need bidirectional streams, but SSE + POST is simpler and proxy-friendly |
-| Auth on SSE | Browser `EventSource` cannot set headers. Use `fetch()` + `ReadableStream` and parse SSE manually (code in §14, Increment 1) |
+| Auth on SSE | Browser `EventSource` cannot set headers. Use `fetch()` + `ReadableStream` and parse SSE manually (code in Section 14, Increment 1) |
 | Backpressure | Bounded queues. Coalesce text deltas (e.g. flush every 30–50 ms) so the UI is not flooded |
 | Resume | Events have `seq`. Client reconnects with `Last-Event-ID`. Harness replays from the event log |
 | Partial results | Persist partial assistant text on cancel/crash and mark `incomplete=1` |
@@ -1259,7 +1264,7 @@ Checklist 🟡 (verify tooling docs at implementation time):
 4. **Auto-update:** `electron-updater` against an internal HTTPS location. Signed, versioned, with staged rollout and rollback. Enterprise alternative: distribute via Intune/SCCM (MSI) and disable self-update.
 5. **Versioning:** SemVer for app, **separate protocol version** for the harness API (UI and harness must negotiate). DB migrations forward-only and tested.
 6. **Crash handling:** shell watches the harness. On crash, restart and show a recoverable state.
-7. **Telemetry:** opt-in, no content by default, company policy decides (Track 7).
+7. **Telemetry:** opt-in, no content by default, internal policy decides (Track 7).
 8. **Cross-platform later:** keep paths, shells and credential stores behind adapters from day one.
 9. **Enterprise config:** policy via a managed config file or registry key so IT can pin allowed providers, MCP servers and update channel.
 
@@ -1289,15 +1294,15 @@ Checklist 🟡 (verify tooling docs at implementation time):
 - [ ] Harness crash → UI recovers; interrupted runs marked incomplete.
 - [ ] DB migration from N-1 tested. Backup/restore works.
 - [ ] Installer signed, upgrade and uninstall tested on a clean VM.
-- [ ] Threat model (§8.1) reviewed with a security engineer (Track 7 owner).
-- [ ] Provider swap (Claude → local OpenAI-compatible) works without code change.
+- [ ] Threat model (Section 8.1) reviewed with a security engineer (Track 7 owner).
+- [ ] Provider swap (hosted → local OpenAI-compatible) works without code change.
 - [ ] Documented limits: which features are unavailable per provider capability.
 
 ---
 
 ## 13. Curriculum: The 24 Subjects
 
-> **Format of every lesson (methodology from the main project):** fundamentals → internals → architecture (where in the five layers) → implementation → company application → trade-offs → assessment.
+> **Format of every lesson (methodology from the main project):** fundamentals → internals → architecture (where in the five layers) → implementation → real-world application → trade-offs → assessment.
 > **Rule:** one subject per session. Do not advance if the assessment shows a gap.
 
 ### 13.0 Phase 0 — Prerequisites check (diagnostic, before Lesson 1)
@@ -1316,34 +1321,34 @@ Diagnostic order (one question at a time, per the project rules): Python → JS/
 
 ### 13.1 Subjects, objectives, exercises and assessment
 
-Legend for "Build": the increment (§14) the lesson feeds. "Refs": other tracks.
+Legend for "Build": the increment (Section 14) the lesson feeds. "Refs": other tracks.
 
 | # | Subject | Core ideas to master | Exercise | Assessment (you must be able to…) | Build | Refs |
 |---|---|---|---|---|---|---|
-| 1 | **What is an AI harness** | LLM vs agent runtime vs orchestration vs harness vs app (§2) | Classify Claude Desktop, Claude Code, Open WebUI, Hermes, LangGraph into the layers | Explain why model output is untrusted input; draw the 4-way distinction | — | T1, T3 |
-| 2 | **Architecture of modern AI desktop apps** | Process model, hexagonal design, canonical events, responsibility allocation (§3) | Decompose a competitor app into components from public behavior | Defend where approval *UI* vs approval *policy* belong | — | T7 |
-| 3 | **Desktop technologies and framework selection** | Electron vs Tauri vs native, IPC, sidecar, renderer/main split (§4) | Hello-world shell spawning a trivial sidecar | Produce a written decision record with criteria and trade-offs | 1 | — |
+| 1 | **What is an AI harness** | LLM vs agent runtime vs orchestration vs harness vs app (Section 2) | Classify vendor desktop chat apps, commercial coding agents, Open WebUI, Hermes, LangGraph into the layers | Explain why model output is untrusted input; draw the 4-way distinction | — | T1, T3 |
+| 2 | **Architecture of modern AI desktop apps** | Process model, hexagonal design, canonical events, responsibility allocation (Section 3) | Decompose a competitor app into components from public behavior | Defend where approval *UI* vs approval *policy* belong | — | T7 |
+| 3 | **Desktop technologies and framework selection** | Electron vs Tauri vs native, IPC, sidecar, renderer/main split (Section 4) | Hello-world shell spawning a trivial sidecar | Produce a written decision record with criteria and trade-offs | 1 | — |
 | 4 | **Frontend architecture & chat UI** | Event-sourced UI state, streaming render, markdown safety, virtualization | Build chat UI against a fake event stream | Explain why UI state is a reducer over events; demonstrate XSS-safe markdown | 1 | — |
 | 5 | **Backend architecture & local services** | FastAPI, async I/O, run lifecycle, SSE, localhost security | Harness skeleton: health, create run, stream fake events | Explain run vs request, why POST+SSE, why random port + token | 1–2 | T7 |
-| 6 | **Model-provider abstraction & API integration** | Provider port, vendor schema differences, streaming normalization, capabilities | Anthropic + OpenAI-compatible adapters behind one port | Add a third provider (stub) without touching the run loop | 2, 10 | T1, T9 |
-| 7 | **Secure API-key & credential management** | OS credential store, write-only secrets, redaction, token lifetimes | Store/retrieve Claude key via `keyring`; log-scrubber test | Show where a key could leak and the control for each | 2 | T7 |
-| 8 | **Conversations, sessions, workspaces, projects** | Data model (§7), event log, migrations, WAL, isolation boundaries | Implement store + migrations + replay | Explain workspace = security boundary, not just a folder | 3 | — |
+| 6 | **Model-provider abstraction & API integration** | Provider port, vendor schema differences, streaming normalization, capabilities | Hosted vendor-native + OpenAI-compatible adapters behind one port | Add a third provider (stub) without touching the run loop | 2, 10 | T1, T9 |
+| 7 | **Secure API-key & credential management** | OS credential store, write-only secrets, redaction, token lifetimes | Store/retrieve hosted-provider key via `keyring`; log-scrubber test | Show where a key could leak and the control for each | 2 | T7 |
+| 8 | **Conversations, sessions, workspaces, projects** | Data model (Section 7), event log, migrations, WAL, isolation boundaries | Implement store + migrations + replay | Explain workspace = security boundary, not just a folder | 3 | — |
 | 9 | **Open WebUI API integration & sync** | Provider mode, knowledge/files, sync design (append-only import, mapping table, conflict policy) | Provider adapter for Open WebUI + import of a chat via **verified** endpoint list | Explain which integration modes are verified vs assumed; design conflict handling | 8 | T4, T5 |
 | 10 | **Hermes & external runtime integration** | Runtime port, ACP vs CLI vs proxy, permission bridge, translating native events | Native runtime first; then a Hermes adapter spike | Explain why external runtimes can bypass your policy and two mitigations | 4, 9 | T3, T4 |
-| 11 | **Tool calling & execution architecture** | Tool schema, loop, preview/run split, parallel calls, error-as-data | Implement registry + 3 tools (echo, time, fs.read) | Trace one tool call through §6.1 from memory | 5 | T3 |
+| 11 | **Tool calling & execution architecture** | Tool schema, loop, preview/run split, parallel calls, error-as-data | Implement registry + 3 tools (echo, time, fs.read) | Trace one tool call through Section 6.1 from memory | 5 | T3 |
 | 12 | **MCP client & server integration** | MCP roles (host/client/server), transports, capabilities, spec 2026-07-28 changes, trust levels | Connect a reference MCP server; register its tools; then write a tiny MCP server | Explain stateless MCP and what changed vs older sessions ✅; list MCP trust risks | 5 | T3, T7 |
 | 13 | **Skills & reusable capability management** | Skill format, progressive disclosure, loading, security of scripts | Load skills from folder; implement `skill.load` | Explain why skill index ≠ skill body in context | 9 | T4 |
-| 14 | **Local filesystem access & permission models** | Capability tuples, modes, deny-wins evaluation (§5.6), path jail (§8.3) | Policy engine + path guard + traversal test corpus | Break your own jail (red-team), then fix | 6 | T7 |
+| 14 | **Local filesystem access & permission models** | Capability tuples, modes, deny-wins evaluation (Section 5.6), path jail (Section 8.3) | Policy engine + path guard + traversal test corpus | Break your own jail (red-team), then fix | 6 | T7 |
 | 15 | **File read/edit/create/search** | Atomic writes, diffs, encoding/newlines, ignore rules, search (glob/grep), undo | `fs.read/write/edit/search` with diff preview | Explain edit strategies (whole-file vs patch vs str-replace) and failure modes | 6 | — |
 | 16 | **Controlled command execution & terminal** | argv vs shell, env allowlist, timeouts, output caps, PTY vs pipes, process trees | `shell.run` with streaming and kill | Show a command-injection attempt and why it fails | 7 | — |
-| 17 | **Sandboxing & process isolation** | Job Objects, AppContainer, WSL2, containers, remote sandbox (§8.5) | Job Object kill-on-close + WSL2 execution backend | Compare options by isolation/cost/UX in a decision record | 7, 11 | T7, T9 |
-| 18 | **Streaming & async task execution** | asyncio, queues, backpressure, resume, cancellation (§9.3) | Cancel mid-stream and mid-tool; reconnect with `Last-Event-ID` | Explain cooperative vs forced cancellation; demonstrate no zombie processes | 1–2, 7 | — |
-| 19 | **Background tasks & long-running workflows** | Run state machine (§9.4), persistence, resumption, notifications | Background run that survives UI close; resume after harness restart | Explain idempotency and what to persist after each step | 11 | T3, T7 |
-| 20 | **Context construction & history management** | Token budgeting, compaction, pair invariant, caching, untrusted labeling (§9.1) | Context builder with compaction + tests | Show a case where naive truncation breaks tool pairs | 3, 5 | T1, T5 |
-| 21 | **Error handling, logging, debugging** | Error taxonomy, retries, structured logs, audit, replay (§10) | Retry/backoff; diagnostics export; replay tool | Diagnose a seeded failure from logs only | all | T7 |
-| 22 | **Security & authorization boundaries** | Threat model (§8.1), trust zones, injection posture, trifecta rule | Write a threat model for *your* app; run red-team scenarios | Present top-5 risks and the control and test for each | 11 | T7 |
-| 23 | **Packaging, installation, updates, distribution** | Sidecar bundling, signing, updater, migrations, enterprise deployment (§11) | Signed(or test-signed) installer + update from a local server | Execute install → upgrade → uninstall on a clean VM | 12 | T7 |
-| 24 | **Testing & production readiness** | Test pyramid, fake provider, contract tests, evals, readiness gate (§12) | Reach readiness checklist for current increment | Pass the checklist review; defend any unchecked items | 12 | T6, T7 |
+| 17 | **Sandboxing & process isolation** | Job Objects, AppContainer, WSL2, containers, remote sandbox (Section 8.5) | Job Object kill-on-close + WSL2 execution backend | Compare options by isolation/cost/UX in a decision record | 7, 11 | T7, T9 |
+| 18 | **Streaming & async task execution** | asyncio, queues, backpressure, resume, cancellation (Section 9.3) | Cancel mid-stream and mid-tool; reconnect with `Last-Event-ID` | Explain cooperative vs forced cancellation; demonstrate no zombie processes | 1–2, 7 | — |
+| 19 | **Background tasks & long-running workflows** | Run state machine (Section 9.4), persistence, resumption, notifications | Background run that survives UI close; resume after harness restart | Explain idempotency and what to persist after each step | 11 | T3, T7 |
+| 20 | **Context construction & history management** | Token budgeting, compaction, pair invariant, caching, untrusted labeling (Section 9.1) | Context builder with compaction + tests | Show a case where naive truncation breaks tool pairs | 3, 5 | T1, T5 |
+| 21 | **Error handling, logging, debugging** | Error taxonomy, retries, structured logs, audit, replay (Section 10) | Retry/backoff; diagnostics export; replay tool | Diagnose a seeded failure from logs only | all | T7 |
+| 22 | **Security & authorization boundaries** | Threat model (Section 8.1), trust zones, injection posture, trifecta rule | Write a threat model for *your* app; run red-team scenarios | Present top-5 risks and the control and test for each | 11 | T7 |
+| 23 | **Packaging, installation, updates, distribution** | Sidecar bundling, signing, updater, migrations, enterprise deployment (Section 11) | Signed(or test-signed) installer + update from a local server | Execute install → upgrade → uninstall on a clean VM | 12 | T7 |
+| 24 | **Testing & production readiness** | Test pyramid, fake provider, contract tests, evals, readiness gate (Section 12) | Reach readiness checklist for current increment | Pass the checklist review; defend any unchecked items | 12 | T6, T7 |
 
 ### 13.2 Suggested sequence and pacing
 
@@ -1374,6 +1379,7 @@ flowchart LR
 ```
 
 Notes:
+
 - Lessons are **taught in the order shown**, not strictly 1→24. Lessons 18 and 20–21 are introduced lightly early and deepened later (spiral curriculum).
 - Security (L22) is **applied continuously** from L5 on, with the formal deep-dive late.
 - Integration lessons (L9, L10) come *after* the native loop exists, so adapters have something to be compared against.
@@ -1396,7 +1402,7 @@ ai-desktop/
 │  └─ harness/                  # Python sidecar
 │     ├─ harness/api/           # FastAPI routes, auth guard, SSE
 │     ├─ harness/core/          # events, run manager, agent loop, context builder
-│     ├─ harness/providers/     # base.py, anthropic.py, openai_compat.py, fake.py
+│     ├─ harness/providers/     # base.py, hosted.py, openai_compat.py, fake.py
 │     ├─ harness/runtimes/      # base.py, native.py, hermes_cli.py, hermes_acp.py
 │     ├─ harness/tools/         # registry, pathguard, fs.py, shell.py, skills.py
 │     ├─ harness/mcp/           # manager.py
@@ -1433,6 +1439,7 @@ Verification: facts checked (with links and dates)
 **Components:** Electron shell, React chat UI, FastAPI harness, fake provider, SSE streaming.
 
 **Build steps**
+
 1. Harness: `/v1/health`, `POST /v1/conversations/{id}/runs`, `GET /v1/runs/{id}/events`.
 2. Fake provider that streams "Hello, world" token by token with delays.
 3. Shell: spawn harness, pass token, expose connection info via preload.
@@ -1595,6 +1602,7 @@ export function reduce(state: ChatState, ev: HarnessEvent): ChatState {
 ```
 
 **Pitfalls**
+
 - **CORS:** a renderer served from `file://`/custom protocol calling `http://127.0.0.1:PORT` is cross-origin. Add `CORSMiddleware` with an **explicit** origin list (never `*`), allowing the `Authorization` and `Last-Event-ID` headers.
 - Print the ready JSON line **only after** the socket is bound. Bind port `0` and report the actual port.
 - Render markdown with sanitization from the very first increment.
@@ -1605,11 +1613,11 @@ export function reduce(state: ChatState, ev: HarnessEvent): ChatState {
 
 ---
 
-### Increment 2 — Connect to a hosted LLM API (Claude)
+### Increment 2 — Connect to a hosted LLM API (cloud provider)
 
 **Goal:** replace the fake provider with real streaming, keep the UI untouched (proof of the port).
 
-**Components:** `AnthropicProvider`, `OpenAICompatProvider`, secret storage, error mapping.
+**Components:** `HostedProvider`, `OpenAICompatProvider`, secret storage, error mapping.
 
 **Internal neutral message blocks** (history is stored provider-neutral; adapters translate):
 
@@ -1621,12 +1629,12 @@ export function reduce(state: ChatState, ev: HarnessEvent): ChatState {
 ```
 
 ```python
-# harness/providers/anthropic.py   (educational skeleton, verify against current SDK docs)
-import anthropic
+# harness/providers/hosted.py   (educational skeleton, verify against current SDK docs)
+import vendor_sdk  # your cloud provider's SDK
 from .base import ChatRequest, PText, PToolCall, PUsage, PStop
 
-class AnthropicProvider:
-    name = "anthropic"
+class HostedProvider:
+    name = "hosted"
     # Capabilities are per-model facts: verify (docs) before trusting these numbers.
     capabilities = {"tools": True, "vision": True, "streaming_tool_args": False}
 
@@ -1634,8 +1642,8 @@ class AnthropicProvider:
         self._get_key = get_api_key
 
     @staticmethod
-    def _to_anthropic(messages):
-        """Translate neutral history -> Anthropic Messages format."""
+    def _to_vendor(messages):
+        """Translate neutral history -> vendor-native messages format."""
         out = []
         for m in messages:
             if m.role == "user":
@@ -1649,17 +1657,17 @@ class AnthropicProvider:
                         blocks.append({"type": "tool_use", "id": b["id"], "name": b["name"], "input": b["args"]})
                 out.append({"role": "assistant", "content": blocks})
             elif m.role == "tool":
-                # Anthropic expects tool results inside a USER message
+                # This vendor schema expects tool results inside a USER message
                 out.append({"role": "user", "content": [
                     {"type": "tool_result", "tool_use_id": b["call_id"], "content": b["content"],
                      "is_error": not b["ok"]} for b in m.content]})
         return out
 
     async def stream(self, req: ChatRequest):
-        client = anthropic.AsyncAnthropic(api_key=self._get_key())
+        client = vendor_sdk.AsyncClient(api_key=self._get_key())
         system = "\n\n".join(m.content for m in req.messages if m.role == "system")
         kwargs = dict(model=req.model, max_tokens=req.max_tokens, system=system,
-                      messages=self._to_anthropic([m for m in req.messages if m.role != "system"]))
+                      messages=self._to_vendor([m for m in req.messages if m.role != "system"]))
         if req.tools:
             kwargs["tools"] = [{"name": t.name, "description": t.description, "input_schema": t.input_schema}
                                for t in req.tools]
@@ -1715,7 +1723,7 @@ class OpenAICompatProvider:
         yield PStop(reason="tool_use" if acc else "end_turn")
 ```
 
-**Pitfalls:** key retrieval via `keyring` at call time. Map vendor errors → stable codes (`provider.rate_limited` etc.). Honor `Retry-After`. Model names change: never hard-code them, so make them configuration, and list current ones from the provider's documented model list. (Per Anthropic's own product notes, current API model strings include `claude-sonnet-5-5`, `claude-opus-5-5`, `claude-haiku-5-5` ⚠️ verify at build time.)
+**Pitfalls:** key retrieval via `keyring` at call time. Map vendor errors → stable codes (`provider.rate_limited` etc.). Honor `Retry-After`. Model names change: never hard-code them, so make them configuration, and list current ones from the provider's documented model list. (Read current model strings from the provider's docs ⚠️ verify at build time.)
 
 **Acceptance tests:** (1) Recorded-response contract tests produce identical canonical events for both providers. (2) Invalid API key → `provider.auth_failed`, no secret in logs. (3) 429 → retry with backoff visible in events. (4) Cancel closes the HTTP stream (verify the connection actually closes).
 
@@ -1725,7 +1733,7 @@ class OpenAICompatProvider:
 
 **Goal:** durable state, multiple conversations, workspace as an isolation boundary.
 
-**Components:** SQLite store (§7), migrations, event persistence, context builder (§9.1), sidebar UI.
+**Components:** SQLite store (Section 7), migrations, event persistence, context builder (Section 9.1), sidebar UI.
 
 **Skeleton — store essentials:**
 
@@ -1740,7 +1748,7 @@ def connect(path):
     return db
 
 MIGRATIONS = [  # forward-only. Never edit an applied migration: append a new one.
-    "CREATE TABLE workspace(...)", "CREATE TABLE conversation(...)",  # see §7.2
+    "CREATE TABLE workspace(...)", "CREATE TABLE conversation(...)",  # see Section 7.2
 ]
 
 def migrate(db):
@@ -1946,7 +1954,7 @@ class PolicyEngine:
     def evaluate(self, tool, args, ws) -> Decision:
         # 1) Enterprise/admin deny rules win over everything (deny-wins ordering)
         if self.enterprise.denies(tool.meta.name, args):
-            return Decision("deny", "blocked by company policy")
+            return Decision("deny", "blocked by internal policy")
         # 2) Workspace mode gates
         if ws.mode == "locked":
             return Decision("deny", "workspace is locked")
@@ -2116,10 +2124,10 @@ Conflict policy options:
    b) Append-only merge by message id, last-writer-wins per message
    c) Full bidirectional with tombstones            <- complex. Only if truly needed
 Identity:  Open WebUI API keys inherit the user's permissions ✅ => the desktop app sees exactly what that user sees. Good.
-Auth:      company SSO strategy decides how keys are issued (Track 7).
+Auth:      the SSO strategy decides how keys are issued (Track 7).
 ```
 
-**Acceptance tests:** model list loads from Open WebUI; a chat streams through it; (8c) an imported conversation renders identically in the sidebar and is read-only; removing the Open WebUI provider leaves all other features intact (replaceability test, §3.4).
+**Acceptance tests:** model list loads from Open WebUI; a chat streams through it; (8c) an imported conversation renders identically in the sidebar and is read-only; removing the Open WebUI provider leaves all other features intact (replaceability test, Section 3.4).
 
 ---
 
@@ -2127,9 +2135,10 @@ Auth:      company SSO strategy decides how keys are issued (Track 7).
 
 **Goal:** surface Hermes agent profiles and skills in the desktop app **without** coupling the app to Hermes internals.
 
-**Facts to build on:** profiles = isolated instances with their own config/sessions/skills/memory under `~/.hermes/profiles/<name>/` ✅; skills compatible with the agentskills.io standard ✅; Hermes ships its own desktop app and dashboard ✅ (so decide what your app adds: unified UX across runtimes, company policy, Open WebUI + local files in one place).
+**Facts to build on:** profiles = isolated instances with their own config/sessions/skills/memory under `~/.hermes/profiles/<name>/` ✅; skills compatible with the agentskills.io standard ✅; Hermes ships its own desktop app and dashboard ✅ (so decide what your app adds: unified UX across runtimes, internal policy, Open WebUI + local files in one place).
 
 **Design:**
+
 - `AgentRuntime.list_profiles()` / `list_skills()` implemented by the Hermes adapter (reading profile dirs or calling Hermes, whichever the verified transport supports).
 - UI shows a **runtime + profile** picker per conversation; capabilities differ by runtime and the UI must reflect that honestly (e.g. "tools run inside Hermes").
 - Native-harness skill loader reads the same open-standard skill folders, so skills are shared.
@@ -2146,9 +2155,9 @@ Auth:      company SSO strategy decides how keys are issued (Track 7).
 ```yaml
 # config/providers.yaml (declarative, validated by pydantic at load)
 providers:
-  claude:
-    kind: anthropic
-    secret: anthropic_api_key          # name in OS credential store
+  hosted:
+    kind: hosted
+    secret: cloud_llm_api_key          # name in OS credential store
     models: ["<from provider list endpoint>"]       # do not hard-code; fetch/refresh
   openwebui:
     kind: openai_compat
@@ -2163,27 +2172,29 @@ policy:
   data_classification:                 # route by data sensitivity (ties to Track 7 governance)
     confidential: [local-vllm]         # confidential workspaces may ONLY use company-hosted models
     internal:     [local-vllm, openwebui]
-    public:       [claude, openwebui, local-vllm]
+    public:       [hosted, openwebui, local-vllm]
 ```
 
 **Hard problems:**
+
 - **History portability:** neutral blocks make it possible. Tool-call formats differ, so translate at the adapter.
 - **Capability gaps:** a local model without reliable tool calling → disable tools or use a prompt-based fallback (⚠️ lower reliability); show the user.
 - **Context window differences:** the context builder reads the provider capability (`max_context`) and compacts accordingly.
 - **Data routing is a security feature:** a workspace's classification restricts allowed providers. Enforce in the harness, not the UI.
 - **Evaluation:** a model swap is a *behavior change*. Run your eval set (Track 6) before declaring a local model acceptable.
 
-**Acceptance tests:** switch Claude → fake local mid-conversation, continue; confidential workspace refuses to call a hosted provider (negative test); capability downgrade is visible in UI.
+**Acceptance tests:** switch hosted → fake local mid-conversation, continue; confidential workspace refuses to call a hosted provider (negative test); capability downgrade is visible in UI.
 
 ---
 
 ### Increment 11 — Project isolation and security controls
 
-**Goal:** make the workspace a real security boundary and close the §8.1 threat list.
+**Goal:** make the workspace a real security boundary and close the Section 8.1 threat list.
 
 **Deliverables:**
+
 1. Per-workspace: root jail, permission mode, allowed providers, allowed MCP servers, allowed commands, secret scope.
-2. Sandboxed execution backend selectable per workspace (Job Object → WSL2/container) (§8.5).
+2. Sandboxed execution backend selectable per workspace (Job Object → WSL2/container) (Section 8.5).
 3. Audit log viewer; export; tamper-evident hash chain (each record includes hash of previous).
 4. Egress allowlist for network-capable tools.
 5. **Red-team week:** run the injection and traversal scenario suite; fix; document residual risk.
@@ -2195,7 +2206,7 @@ policy:
 
 ### Increment 12 — Packaging and distribution
 
-**Goal:** a signed installer, an auto-update path, a clean-machine install test. See §11 for the pipeline and checklist, §12.2 for the readiness gate.
+**Goal:** a signed installer, an auto-update path, a clean-machine install test. See Section 11 for the pipeline and checklist, Section 12.2 for the readiness gate.
 
 **Deliverables:** reproducible build script, installer, signed binaries (or documented test-signing), update feed, migration test N-1→N, uninstall test, crash-recovery test, enterprise deployment note (silent install flags, policy file location), release checklist, **decision record revisiting Electron vs Tauri** with measured numbers *from your own build* (never quote blog benchmarks as your result).
 
@@ -2252,7 +2263,7 @@ flowchart TB
 | **T6 Evaluation/Fine-tuning** | Eval methods to gate provider swaps → Inc 10 | Real traces (replayable event logs) as eval data |
 | **T7 Production/Enterprise** | SSO, RBAC, gateway, secrets, observability, deployment policy → Inc 7, 11, 12 | Endpoint-side controls, audit format, packaging constraints |
 | **T9 Local Infrastructure** | Local model endpoints, capability measurements, hardware sizing → Inc 10, IP-3 | Concrete client requirements (concurrency, context length, tool-calling needs) that drive model and serving choices |
-| **Main project** | Five-layer model, company objectives, accuracy rules | Progress records, ADRs |
+| **Main project** | Five-layer model, organisational objectives, accuracy rules | Progress records, ADRs |
 
 ### 15.3 Interface agreements with other chats (copy these into the respective track chats when relevant)
 
@@ -2301,7 +2312,7 @@ Scale: ⬜ not started · 🟨 taught · 🟩 demonstrated (exercise + assessmen
 | Inc | Deliverable | Code done | Tests pass | ADR written | Demo |
 |---|---|---|---|---|---|
 | 1 | Basic chat desktop app | ⬜ | ⬜ | ⬜ | ⬜ |
-| 2 | Hosted LLM (Claude) | ⬜ | ⬜ | ⬜ | ⬜ |
+| 2 | Hosted LLM (cloud provider) | ⬜ | ⬜ | ⬜ | ⬜ |
 | 3 | Conversations/workspaces | ⬜ | ⬜ | ⬜ | ⬜ |
 | 4 | Agent runtime port (+Hermes spike) | ⬜ | ⬜ | ⬜ | ⬜ |
 | 5 | Tools + MCP | ⬜ | ⬜ | ⬜ | ⬜ |
@@ -2323,7 +2334,7 @@ Current increment: Inc __  status: (design / implementing / testing / done)
 Demonstrated competencies: L__, L__ ...
 Weak areas to revisit: ...
 Decisions made (ADR ids): ADR-001 shell=Electron, ADR-002 harness=Python ...
-Open verification tasks: (from §17)
+Open verification tasks: (from Section 17)
 Repo state: branch ___, last green test run ___
 Next recommended step: ...
 Questions for other tracks: T9: ___  T7: ___  T4: ___
@@ -2332,9 +2343,10 @@ Questions for other tracks: T9: ___  T7: ___  T4: ___
 ### 16.4 Cadence and session-limit strategy
 
 Because sessions have limits:
-1. **Keep this document as the source of truth.** Do not re-explain it in chat. Say "Lesson N from §13" and the chat can start immediately.
-2. Each session = **one lesson + one small coding step** (≈ one subsection of §14). End with the handoff block (§16.3).
-3. Prefer asking for **"review my code against §X"** over asking for more generation.
+
+1. **Keep this document as the source of truth.** Do not re-explain it in chat. Say "Lesson N from Section 13" and the chat can start immediately.
+2. Each session = **one lesson + one small coding step** (≈ one subsection of Section 14). End with the handoff block (Section 16.3).
+3. Prefer asking for **"review my code against Section X"** over asking for more generation.
 4. Commit after every green test run. Chat is for understanding, the repo is the memory.
 
 ---
@@ -2345,26 +2357,26 @@ Because sessions have limits:
 
 | ID | Before lesson | Task |
 |---|---|---|
-| V1 | L3 | Read electronjs.org release page and Tauri docs. Record current stable versions and support policy. Resolve the Electron version discrepancy noted in §0.2 |
-| V2 | L3 | Read the official Electron security checklist. Update §8.2 |
-| V3 | L6 | Check Anthropic SDK streaming + tool-use docs, current model list, prompt caching, token counting API |
+| V1 | L3 | Read electronjs.org release page and Tauri docs. Record current stable versions and support policy. Resolve the Electron version discrepancy noted in Section 0.2 |
+| V2 | L3 | Read the official Electron security checklist. Update Section 8.2 |
+| V3 | L6 | Check cloud provider SDK streaming + tool-use docs, current model list, prompt caching, token counting API |
 | V4 | L9 | Enable `ENV=dev` on a **test** Open WebUI, open `/docs` and `/openapi.json`. List the real chat/conversation endpoints and their auth |
 | V5 | L10 | Read `hermes-agent.nousresearch.com/docs/llms.txt`. Identify supported programmatic transports (ACP? proxy? HTTP?). Confirm profile selection mechanism |
 | V6 | L10 | Read the ACP (Agent Client Protocol) spec: sessions, permission requests, file system and terminal delegation |
 | V7 | L12 | Read the MCP **2026-07-28** spec and changelog. Check the Python SDK version supports it and how `initialize` removal affects client code |
 | V8 | L13 | Read agentskills.io standard. Confirm Hermes skill format compatibility |
-| V9 | L17 | Check Windows Job Object / AppContainer APIs, WSL2 restrictions in the company's managed devices |
+| V9 | L17 | Check Windows Job Object / AppContainer APIs, WSL2 restrictions in an organisation's managed devices |
 | V10 | L23 | Check current Windows code-signing options and costs, `electron-updater` behavior, enterprise deployment constraints (Intune/AV policies) |
-| V11 | L16 | Verify with IT: which interpreters/tools may run on company PCs, EDR/AV interaction with spawned processes |
-| V12 | L10 | Confirm Hermes == the company's "Hermes agent environment" (§0.2 #5 assumption) |
+| V11 | L16 | Verify with IT: which interpreters/tools may run on managed PCs, EDR/AV interaction with spawned processes |
+| V12 | L10 | If your platform uses Hermes, confirm it is the "Hermes agent environment" assumed in Section 0.2 #5 |
 
-### 17.2 Open questions (to resolve with the company)
+### 17.2 Open questions (to resolve with the organisation)
 
 1. Target OS list and Windows version baseline? macOS/Linux timeline?
 2. Are employee PCs managed (Intune, EDR)? Admin rights? Can users install unsigned tools?
 3. Is Open WebUI authenticated via SSO? How are API keys issued to desktop users?
-4. Which data classifications may leave the company network (decides provider routing)?
-5. Is a company gateway planned (Layer 2) that the desktop app must talk to instead of provider APIs directly?
+4. Which data classifications may leave the internal network (decides provider routing)?
+5. Is a internal gateway planned (Layer 2) that the desktop app must talk to instead of provider APIs directly?
 6. Which MCP servers are approved? Who maintains the registry?
 7. Offline requirements? (affects local models and sync design)
 8. Telemetry policy and audit retention requirements?
@@ -2375,9 +2387,9 @@ Because sessions have limits:
 
 | Risk | Likelihood | Impact | Mitigation |
 |---|---|---|---|
-| Scope explosion (building "Claude Desktop" in full) | High | High | Strict increments, acceptance gates, defer polish |
+| Scope explosion (building a full vendor desktop chat app) | High | High | Strict increments, acceptance gates, defer polish |
 | Spec/API churn (MCP, Open WebUI, SDKs) | High | Medium | Adapters, pinned versions, contract tests, V-tasks |
-| Security incident via tools/MCP/prompt injection | Medium | High | §8, Inc 11, red-team, default-deny |
+| Security incident via tools/MCP/prompt injection | Medium | High | Section 8, Inc 11, red-team, default-deny |
 | Learning-curve stack (TS + Python + Electron + async) at once | High | Medium | Phase 0 assessment, bridge mini-lessons, one concept per lesson |
 | Hermes integration blocked by lack of API | Medium | Medium | Native runtime first, CLI fallback, ACP route |
 | Local models too weak at tool calling | Medium | Medium | Capability flags, evals (T6), hybrid routing |
@@ -2401,7 +2413,7 @@ Open-source options already cover parts of this scope (e.g. Hermes ships its own
 - Hermes Agent docs: `https://hermes-agent.nousresearch.com/docs/` (index for LLMs: `/docs/llms.txt`, full: `/docs/llms-full.txt`)
 - Hermes Agent repository (Nous Research): `https://github.com/NousResearch/hermes-agent`
 - Tauri vs Electron comparisons (secondary sources, treat numbers as indicative): `https://tech-insider.org/tauri-vs-electron-desktop-app-framework-2026/`, `https://dev.to/gethopp/tauri-vs-electron-performance-bundle-size-and-the-real-trade-offs-1el4`
-- 🟡 Not re-verified today, look up: Electron docs (`electronjs.org/docs`), Electron security checklist, Tauri docs (`tauri.app`), Anthropic docs (`docs.claude.com`), FastAPI docs, `agentskills.io`, Agent Client Protocol spec, Windows Job Objects docs (Microsoft Learn), WSL docs.
+- 🟡 Not re-verified today, look up: Electron docs (`electronjs.org/docs`), Electron security checklist, Tauri docs (`tauri.app`), the provider's API docs, FastAPI docs, `agentskills.io`, Agent Client Protocol spec, Windows Job Objects docs (Microsoft Learn), WSL docs.
 
 ### 18.2 Glossary
 
@@ -2409,7 +2421,7 @@ Open-source options already cover parts of this scope (e.g. Hermes ships its own
 |---|---|
 | **Harness** | Runtime that gives a model a controlled body: tools, permissions, sandbox, context, persistence, events |
 | **Agent loop** | Repeat: call model → execute requested tools → feed results back → until done |
-| **Provider** | Service hosting a model behind an API (Claude API, vLLM server, Open WebUI) |
+| **Provider** | Service hosting a model behind an API (hosted LLM API, vLLM server, Open WebUI) |
 | **Adapter / Port** | Port = interface the core depends on. Adapter = implementation for a specific system |
 | **Run** | One execution of the agent loop in response to a user message |
 | **Event** | Normalized record of something that happened in a run |
@@ -2435,17 +2447,17 @@ Open-source options already cover parts of this scope (e.g. Hermes ships its own
 ### 18.3 Starter prompts for Track 8 chats (copy/paste, saves session budget)
 
 ```
-Start Lesson <N> (<subject>) from my Track 8 reference (§13). Do the verification tasks listed in §17 for this lesson first.
+Start Lesson <N> (<subject>) from my Track 8 reference (Section 13). Do the verification tasks listed in Section 17 for this lesson first.
 Then teach: fundamentals -> internals -> architecture -> one small implementation -> trade-offs -> assessment.
 Ask me assessment questions one at a time. Do not advance if I'm weak.
 ```
 
 ```
-Review my code for Increment <N> against §14 acceptance tests and §8 security. List defects by severity. Do not rewrite everything.
+Review my code for Increment <N> against Section 14 acceptance tests and Section 8 security. List defects by severity. Do not rewrite everything.
 ```
 
 ```
-Write the decision record (ADR) for <decision> using the template in §14.0. Include verified facts with dates, and mark assumptions.
+Write the decision record (ADR) for <decision> using the template in Section 14.0. Include verified facts with dates, and mark assumptions.
 ```
 
 ```
@@ -2460,4 +2472,4 @@ Red-team my Increment <N>. Give me 10 attack scenarios (traversal, injection, re
 
 ---
 
-*End of document. First action when you resume: run the Phase 0 diagnostic (§13.0), starting with Python and TypeScript experience, then begin Lesson 1.*
+*End of document. First action when you resume: run the Phase 0 diagnostic (Section 13.0), starting with Python and TypeScript experience, then begin Lesson 1.*

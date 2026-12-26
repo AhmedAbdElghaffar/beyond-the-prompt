@@ -60,7 +60,7 @@ local function to_repo_path(p)
   local first = p:match("^([^/]+)/")
   if first and ROOT_DIRS[first] then return normalize(p) end
   if ROOT_FILES[p] then return p end
-  if exists("book/" .. p) and p:match("%.md$") then return "book/" .. p end
+  if not p:find("..", 1, true) and exists("book/" .. p) and p:match("%.md$") then return "book/" .. p end
   if cur_dir ~= "" then
     local cand = normalize(cur_dir .. "/" .. p)
     if cand:find("*", 1, true) or exists(cand) or exists(cand .. "/.") then return cand end
@@ -71,6 +71,7 @@ end
 local function is_page(rel)
   return rel:match("^book/[^/]+%.md$") or rel:match("^labkit/labs/[^/]+%.md$")
       or rel:match("^tracks/[^/]+%.md$") or rel:match("^tutor/[^/]+%.md$")
+      or rel:match("^site/[^/]+%.qmd$")
 end
 
 local function relative_from_current(rel)
@@ -90,7 +91,7 @@ local function url_for(rel, anchor)
     return GH_TREE .. dir
   end
   if is_page(rel) and not rel:find("README") then
-    local html = rel:gsub("%.md$", ".html")
+    local html = rel:gsub("%.q?md$", ".html")
     if is_pdf then return SITE .. html .. anchor end
     return relative_from_current(html) .. anchor
   end

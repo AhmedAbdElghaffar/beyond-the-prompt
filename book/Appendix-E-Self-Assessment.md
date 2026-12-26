@@ -139,15 +139,15 @@ How to use it: filter the rows by your role code, answer aloud or in writing, th
 | E10-06 | PO | L | Write an AI-specific product requirement for one feature. | user and job ; acceptance on eval set ; human-in-the-loop design ; failure behaviour ; data and privacy needs ; metrics | Lab 10 |
 | E10-07 | PO, SYS | L | Present a 90-day AI transformation roadmap. | discovery and inventory ; platform baseline ; first use cases ; governance ; metrics and review points | Lab 10 |
 
-## Chapter 11 — Case Study: A Central Orchestrator with Project Isolation
+## Chapter 11 — Case Study: A Multi-Tenant Supervisor Architecture
 
 | ID | Roles | Level | Question or task | A good answer contains | Proof |
 |---|---|---|---|---|---|
-| E11-01 | SYS | L | Why put a central orchestrator in front of many agents, and what does it cost? | one entry point ; reuse of agents and knowledge ; consistent policy ; more complexity ; single point of failure ; harder debugging | Lab 11 |
-| E11-02 | SYS, AIE | L | How do you guarantee project isolation when one orchestrator serves all projects? | identity and project decided by deterministic code ; signed run context ; agents and knowledge verify it ; dedicated vs pooled isolation levels | Lab 11 |
-| E11-03 | SYS, FDE | U | When do you give a customer dedicated agents instead of pooled ones? | confidentiality obligations ; competing customers ; regulatory needs ; cost of duplication | Lab 11 |
-| E11-04 | SYS, PO | L | How do you approve knowledge for reuse across projects? | review by owners ; remove customer-specific content ; record origin ; approval by admins and product owner | Lab 11 |
-| E11-05 | AIE, SYS | U | Design the spikes you would run before building the orchestrator. | identity propagation ; isolation tests ; latency overhead ; failure handling ; cost ; each with an exit criterion | Lab 11 |
+| E11-01 | SYS | L | Why put a supervisor agent in front of many specialist agents, and what does it cost? | one entry point ; reuse of agent definitions and shared content ; consistent policy ; extra model calls and latency per delegation ; control plane becomes critical ; harder debugging | Lab 11 |
+| E11-02 | SYS, AIE | L | How do you guarantee tenant isolation when one supervisor serves all tenants? | OIDC sign-in and policy engine decide ; token exchange to a short-lived scoped token ; narrowed per agent call ; tool gateway and retrieval service verify it ; per-tenant indexes and ABAC ; isolation tests | Lab 11 |
+| E11-03 | SYS, FDE | U | How do you choose between pool, bridge and silo tenancy for a tenant? | highest data classification sets the minimum ; contract or regulator may raise it, never lower ; silo for restricted data ; cost of separate deployments ; automation from the agent definition | Lab 11 |
+| E11-04 | SYS, PO | L | How does content become shared across tenants? | draft queue ; sanitize tenant data and names ; review by the collection owner ; publish by pull request with provenance ; never automatic | Lab 11 |
+| E11-05 | AIE, SYS | U | Which assumptions would you validate before building the supervisor platform? | token propagation through tool calls ; attachments reach the harness ; supervisor cannot reach agents directly ; cancellation and timeouts ; delegation cost ; each with a check and a fallback | Lab 11 |
 
 ## Chapter 12 — Interviews
 

@@ -75,7 +75,7 @@ website:
               href: book/09-FDE-Delivery-Playbook.md
             - text: "10 · AI product and transformation"
               href: book/10-AI-Product-and-Transformation.md
-            - text: "11 · Case study: orchestrator"
+            - text: "11 · Case study: multi-tenant supervisor"
               href: book/11-Case-Study-Orchestrator.md
             - text: "12 · Interviews"
               href: book/12-Interviews.md
@@ -113,7 +113,7 @@ website:
               href: labkit/labs/lab-09-engagement.md
             - text: "Lab 10 · Use-Case Portfolio, Business Case, Policy and Roadmap"
               href: labkit/labs/lab-10-portfolio-and-business-case.md
-            - text: "Lab 11 · Design an Orchestrator with Project Isolation"
+            - text: "Lab 11 · Design a Multi-Tenant Supervisor Architecture"
               href: labkit/labs/lab-11-orchestrator-design.md
         - section: "Deep reference tracks"
           contents:

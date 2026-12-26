@@ -113,9 +113,10 @@ Agree targets for the pilot and write them in `docs/retrieval-results.md`, for e
 - ADR-002 written.
 - The agent answering a specification question with citations through MCP.
 
-## Apply at your company
+## Apply it in a real organisation
 
-With permission and without copying documents out of company systems:
+With permission and without copying documents out of internal systems:
+
 1. Pick one knowledge source teams ask about. Write its metadata schema (project/team, classification, version/status, owner, last updated) and where each field would come from.
 2. Write 15 test questions with the expected source document, including 3 that must be refused for a user from another team and 3 with no answer in the source.
 3. Find out how your chat front end's built-in knowledge feature handles permissions, and whether your agent harness can see it.

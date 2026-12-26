@@ -95,11 +95,11 @@ Do each, observe, write one line in `docs/ops-notes.md`:
 
 | Experiment | What to look for |
 |---|---|
-| Ask a long multi-step question, press **Stop** in the chat, then immediately send a new message in the same chat | Does the harness really stop the run? Is the next message queued behind it? (Several harness/front-end combinations do not cancel server-side runs.) |
+| Ask a long multi-step question, cancel it in the chat, then watch the harness logs | Does cancellation reach the backend, or does the run continue and keep spending tokens? Note what time and step limits apply |
 | As alice, ask the agent to "remember that PRJ-B uses a 5 ms watchdog" with memory **on** (temporarily) | Shared memory reaches every user of the profile: a cross-user and cross-project channel |
 | Ask the agent to create or edit a skill | Who can change behaviour for everyone? Lock reference skills read-only at file level |
-| Upload a file as alice, then look for it from a bob chat on another profile | Per-team upload folders must be separate mounts, not just separate sub-folders |
-| Add a nightly cleanup that deletes empty folders under the shared outputs directory | Empty mount-point folders are load-bearing: exclude them, or the download path breaks silently |
+| Upload a file as alice, then look for it from a bob chat on another profile | Per-team storage must be separate mounts, not just separate sub-folders |
+| Add a second profile, then read `deploy/backup.sh` (its volume list is hand-kept) | Would the new profile's data be in the backup? Backup and retention targets should come from one list, not be added by hand |
 
 ### 7. Onboard a team (1 h, all roles)
 
@@ -112,9 +112,9 @@ Use the onboarding checklist from Chapter 7 for a new fictional team "Calibratio
 - A Hermes profile with its own identity, skill, sandbox and MCP server answering a coverage question.
 - `docs/ops-notes.md` with your five break-it observations, and a completed onboarding checklist.
 
-## Apply at your company
+## Apply it in a real organisation
 
-- Draw your company's current AI setup on one page using the layer diagram from Chapter 7: who uses what, which models, where data goes. Most companies discover shadow usage this way.
+- Draw your organisation's current AI setup on one page using the layer diagram from Chapter 7: who uses what, which models, where data goes. Most companies discover shadow usage this way.
 - List every place where "confidential" is enforced today. If the answer is "the system prompt", that is your first platform task.
 - With permission, propose a pilot: one team, one use case, one model alias, one eval set (lab 06).
 
@@ -127,7 +127,7 @@ Use the onboarding checklist from Chapter 7 for a new fictional team "Calibratio
 | 401 from Hermes | Key mismatch | Same value in the profile `.env` and the Open WebUI connection |
 | Agent "can't see" the MCP tools | Server not registered for this profile, or not reachable from the host | `curl -i localhost:8100/mcp`; check profile MCP config [VERIFY key] |
 | Local model is very slow | CPU inference, large model | Smaller model, shorter context, or a GPU |
-| Download links 404 after a cleanup job ran | Job deleted an empty mount-point folder | Recreate it, restart the file server, exclude it from the job |
+| A new profile has no backup | Backup targets are a hand-kept list | Read targets from one tenant list; alert when a profile has no recent backup |
 
 ## Stretch
 

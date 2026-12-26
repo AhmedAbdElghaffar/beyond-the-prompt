@@ -2,9 +2,9 @@
 
 > **Fast-Track map (added 2026-12-20; see `book/`):**
 > - **Roles (see `book/Appendix-A-Role-Guide.md`):** FDE L · PO L · SYS U (every internal team is a customer) · AIE A/U
-> - **Must (book weeks 6-7, chapter 9; interviews chapter 12):** §4 Topic 1 (FDE role), §5 Topic 2 (discovery, request ≠ need), §6 Topic 3 (requirements, acceptance criteria, change), §7 Topic 4 (environment assessment), §8 Topic 5 (architecture, §8.3 build vs buy, §8.4 hosted vs private, ADR), §9 Topic 6 (PoC with falsifiable criterion), §11 Topic 8 (AI delivery, §11.3 acceptance, §11.5 value), §14.3 + §18.3 (customer simulation), §15.1-15.4 templates, §17.3 integrity rules.
-> - **Should:** §10 Topic 7 (integration, identity propagation), §12 Topic 9 (communication, demos), §13 Topic 10 (deployment, handover, ownership), §15.5-15.9 templates, §16.5 ACL-aware retrieval, §16.8 eval harness, §17.4 JD analysis, §17.6 interview prep.
-> - **Later (long-term depth):** §14.2 full engagement ladder E1-E6, §16 rest of technical reference (§16.1-16.4, §16.6-16.7, §16.9-16.12), §18 progress tracker and cross-chat handoff, §19 verification checklist.
+> - **Must (book weeks 6-7, chapter 9; interviews chapter 12):** Section 4 Topic 1 (FDE role), Section 5 Topic 2 (discovery, request ≠ need), Section 6 Topic 3 (requirements, acceptance criteria, change), Section 7 Topic 4 (environment assessment), Section 8 Topic 5 (architecture, Section 8.3 build vs buy, Section 8.4 hosted vs private, ADR), Section 9 Topic 6 (PoC with falsifiable criterion), Section 11 Topic 8 (AI delivery, Section 11.3 acceptance, Section 11.5 value), Section 14.3 + Section 18.3 (customer simulation), Section 15.1-15.4 templates, Section 17.3 integrity rules.
+> - **Should:** Section 10 Topic 7 (integration, identity propagation), Section 12 Topic 9 (communication, demos), Section 13 Topic 10 (deployment, handover, ownership), Section 15.5-15.9 templates, Section 16.5 ACL-aware retrieval, Section 16.8 eval harness, Section 17.4 JD analysis, Section 17.6 interview prep.
+> - **Later (long-term depth):** Section 14.2 full engagement ladder E1-E6, Section 16 rest of technical reference (Section 16.1-16.4, Section 16.6-16.7, Section 16.9-16.12), Section 18 progress tracker and cross-chat handoff, Section 19 verification checklist.
 
 ## Ultimate Reference Guide (Audience: engineers following the AI roles program)
 
@@ -42,17 +42,17 @@
 ## 0. How to use this file
 
 ### 0.1 Ground rules
-1. This file is the **plan and reference**. It deliberately contains **no hidden customer facts** for simulations. If it did, you would see the answers before doing discovery. Simulated customers are generated live in chat by Claude and are never stored here.
+1. This file is the **plan and reference**. It deliberately contains **no hidden customer facts** for simulations. If it did, you would see the answers before doing discovery. Simulated customers are generated live in chat by the AI tutor and are never stored here.
 2. One major subject per chat session. Do not ask for "the whole track".
-3. Claude should ask **one question at a time** during discovery and assessment.
-4. Never claim a simulated project as professional experience (see §17.3).
-5. Claude must not claim it updated an external file or another chat. You copy the progress summary (§18) manually.
+3. The AI tutor should ask **one question at a time** during discovery and assessment.
+4. Never claim a simulated project as professional experience (see Section 17.3).
+5. The AI tutor must not claim it updated an external file or another chat. You copy the progress summary (Section 18) manually.
 
 ### 0.2 Session-limit strategy
 | Problem | Mitigation |
 |---|---|
-| Long chats hit limits | Start each topic in a fresh message with the **Session Starter Prompt** (§18.2). |
-| Context loss between chats | Paste only: this file's §18 tracker + the relevant topic section. |
+| Long chats hit limits | Start each topic in a fresh message with the **Session Starter Prompt** (Section 18.2). |
+| Context loss between chats | Paste only: this file's Section 18 tracker + the relevant topic section. |
 | Wasted tokens on theory | Use this file for theory; use chat for **doing** (discovery, critique, code review). |
 | Too much output requested | Ask for one artifact at a time (e.g., "review my discovery questions", not "write everything"). |
 
@@ -60,12 +60,12 @@
 ```mermaid
 flowchart LR
     A[Read topic section<br/>in this file] --> B[Start chat with<br/>Session Starter Prompt]
-    B --> C[Claude assesses<br/>your current level<br/>1 question]
+    B --> C[AI tutor assesses<br/>your current level<br/>1 question]
     C --> D[Scenario / exercise<br/>you do the work]
-    D --> E[Claude critiques<br/>specific weaknesses]
+    D --> E[AI tutor critiques<br/>specific weaknesses]
     E --> F{Checkpoint<br/>passed?}
     F -- No --> D
-    F -- Yes --> G[Update tracker §18<br/>produce portfolio artifact]
+    F -- Yes --> G[Update tracker Section 18<br/>produce portfolio artifact]
 ```
 
 ---
@@ -80,15 +80,16 @@ flowchart TB
     L1["Layer 1 — Employee / End-user Interface<br/>Open WebUI · desktop app · IDE integrations"]
     L2["Layer 2 — API Gateway & Identity<br/>AuthN/AuthZ · SSO · RBAC · rate limits · audit"]
     L3["Layer 3 — AI Orchestration<br/>Agent runtime (e.g., Hermes) · workflows · MCP · tools · memory · RAG orchestration"]
-    L4["Layer 4 — Model Serving<br/>Hosted APIs (e.g., Claude) · open-weight models · inference engines · quantization · LoRA/QLoRA"]
+    L4["Layer 4 — Model Serving<br/>Hosted APIs (cloud provider) · open-weight models · inference engines · quantization · LoRA/QLoRA"]
     L5["Layer 5 — Enterprise Data<br/>Documents · source code · databases · Git · Jira · Confluence"]
     L1 --> L2 --> L3 --> L4
     L3 --> L5
 ```
 
 Important distinctions (from the main project, never blur them):
-- **Hosting an agent runtime ≠ hosting the underlying model.** Claude weights are not available for ordinary self-hosting; Claude is consumed as a hosted service. Open-weight models are what can run on company GPUs.
-- The exact **Hermes** implementation/version in your company is **not yet established**. Do not make version-specific claims about it until you confirm. (Action item in §18.4.)
+
+- **Hosting an agent runtime ≠ hosting the underlying model.** Proprietary hosted models' weights are not available for ordinary self-hosting; they are consumed as hosted services. Open-weight models are what can run on own GPUs.
+- If your platform uses an agent runtime such as **Hermes**, confirm its exact version before making version-specific claims about it. (Action item in Section 18.4.)
 
 ### 1.2 Track dependency map
 ```mermaid
@@ -117,15 +118,15 @@ Tracks are interconnected but not strictly sequential. Track 12 can start early 
 | Source track | What Track 12 uses | Where in this file |
 |---|---|---|
 | 1–2 | Vocabulary, model-selection reasoning, hosted-vs-private tradeoffs | Topic 5, 8 |
-| 3 | Agent loops, tool use, human-in-the-loop | Topic 8, §16.6 |
-| 4 | Open WebUI / Hermes as customer-facing surface; the real company stack as a lab | Topic 6, 7 |
-| 5 | RAG design, access-controlled retrieval | Topic 8, §16.5 |
-| 6 | Evaluation methodology, acceptance metrics | Topic 8, §16.8 |
+| 3 | Agent loops, tool use, human-in-the-loop | Topic 8, Section 16.6 |
+| 4 | A chat front end + agent runtime (e.g. Open WebUI / Hermes) as customer-facing surface; a lab stack | Topic 6, 7 |
+| 5 | RAG design, access-controlled retrieval | Topic 8, Section 16.5 |
+| 6 | Evaluation methodology, acceptance metrics | Topic 8, Section 16.8 |
 | 7 | Governance, audit, security architecture | Topic 4, 5, 10 |
 | 8 | Desktop harness as a possible deliverable | Topic 6 |
 | 9 | Private infra option in build/buy and hosted/private decisions | Topic 5 |
-| 10 | APIs, auth, DBs, Git/Jira integration, testing | Topic 7, §16 |
-| 11 | Containers, CI/CD, deployment, observability | Topic 10, §16.9 |
+| 10 | APIs, auth, DBs, Git/Jira integration, testing | Topic 7, Section 16 |
+| 11 | Containers, CI/CD, deployment, observability | Topic 10, Section 16.9 |
 
 ### 1.4 What Track 12 does NOT cover
 - Deep transformer, training, CUDA, or inference-engine internals (Tracks 1, 2, 9).
@@ -133,6 +134,7 @@ Tracks are interconnected but not strictly sequential. Track 12 can start early 
 
 ### 1.5 Your starting position (honest gap analysis)
 Strengths you can transfer (to be demonstrated, not assumed):
+
 - Requirements, traceability, and V-model thinking from automotive.
 - Debugging complex systems with limited observability.
 - Architecture awareness (layered stacks like AUTOSAR: Com/Diag/OS/RTE).
@@ -140,6 +142,7 @@ Strengths you can transfer (to be demonstrated, not assumed):
 - Safety/process rigor.
 
 Gaps to close (do not assume these are covered):
+
 - No professional customer-discovery or consulting experience.
 - Web/API/Python application engineering depth (Track 10).
 - Cloud, containers, CI/CD (Track 11).
@@ -186,7 +189,7 @@ Each is scored on the scale in 2.2 during simulations.
 
 **Pass gate for advancing to the next engagement tier:** ≥3 on C1–C3 and no score of 0–1 on any competency exercised in that engagement.
 
-### 2.3 Feedback format Claude should give you
+### 2.3 Feedback format the AI tutor should give you
 1. What you did well (specific, short).
 2. The most important weakness (one, not ten).
 3. Why it matters in a real engagement.
@@ -218,7 +221,7 @@ flowchart TD
     E6 --> P[Portfolio + interview prep]
 ```
 
-Note: topics 7 and 8 get more valuable once Tracks 10 and 3/5 progress. If those tracks are behind, run the engagement with a **reduced technical scope** and log the gap in §18 rather than skipping the discovery and scoping parts.
+Note: topics 7 and 8 get more valuable once Tracks 10 and 3/5 progress. If those tracks are behind, run the engagement with a **reduced technical scope** and log the gap in Section 18 rather than skipping the discovery and scoping parts.
 
 ### 3.1 Topic checkpoint summary
 | Topic | You can move on when you can... |
@@ -250,7 +253,7 @@ Enterprise software and AI rarely fit a customer "out of the box". Someone must 
 | Sales engineer | Technical credibility in sales cycle | Direct, pre-sale | Demo-level | No |
 | Technical consultant | Advice, design, sometimes implementation | Direct, project-based | Varies | Often limited to engagement scope |
 
-These boundaries **vary by company**. Some companies use "FDE" for what others call solutions architect, implementation engineer, or customer engineer. Always read the actual job description (§17.4).
+These boundaries **vary by company**. Some companies use "FDE" for what others call solutions architect, implementation engineer, or customer engineer. Always read the actual job description (Section 17.4).
 
 ### 4.3 Operating models (examples of variation; VERIFY per company)
 - **Embedded long-term**: engineer sits with customer for weeks/months, builds on their systems.
@@ -337,8 +340,8 @@ quadrantChart
 ```
 (Positions are illustrative.)
 
-### 5.6 Deliverable: Discovery Summary (template §15.1)
-Exercise: given a one-line customer request (Claude supplies), you ask questions one at a time; Claude answers as the customer; then you write the summary and Claude critiques question quality, leading questions, and missed areas.
+### 5.6 Deliverable: Discovery Summary (template Section 15.1)
+Exercise: given a one-line customer request (the AI tutor supplies), you ask questions one at a time; the AI tutor answers as the customer; then you write the summary and the AI tutor critiques question quality, leading questions, and missed areas.
 
 ---
 
@@ -392,10 +395,10 @@ Must / Should / Could / Won't (this release). Add a **risk-ranked ordering**: do
 Keep a **change log**: request, requester, impact on scope/timeline/risk, decision, date. Distinguish "clarification" from "new requirement".
 
 ### 6.8 Risk register fields
-`ID | Risk | Likelihood | Impact | Early signal | Mitigation | Owner | Status` (template §15.5).
+`ID | Risk | Likelihood | Impact | Early signal | Mitigation | Owner | Status` (template Section 15.5).
 
 ### 6.9 Exercise
-Convert a vague request into: problem statement, 8–12 requirements (mixed FR/NFR) with acceptance criteria, constraints, assumptions, out-of-scope, top 5 risks, and an estimate range. Claude reviews for untestable requirements.
+Convert a vague request into: problem statement, 8–12 requirements (mixed FR/NFR) with acceptance criteria, constraints, assumptions, out-of-scope, top 5 risks, and an estimate range. The AI tutor reviews for untestable requirements.
 
 ---
 
@@ -417,7 +420,7 @@ flowchart TD
     H --> I[Assessment report + go/no-go risks]
 ```
 
-### 7.3 Checklist (condensed; full in §15.2)
+### 7.3 Checklist (condensed; full in Section 15.2)
 - Can an app authenticate against the IdP (OIDC/SAML)? Who approves new app registrations and how long does it take?
 - Can the deployment target reach the needed APIs? Outbound internet allowed? Via proxy? Can it call hosted LLM APIs at all?
 - What data may leave the network? What must stay on-prem?
@@ -431,7 +434,7 @@ flowchart TD
 Like reading the OEM's integration manual, bus topology, and diagnostic requirements **before** writing your CDD. The environment limits the design.
 
 ### 7.5 Deliverable
-Environment Assessment Report (§15.2) with: confirmed facts, unverified assumptions, blockers, and a "what I need from the customer" list with owners.
+Environment Assessment Report (Section 15.2) with: confirmed facts, unverified assumptions, blockers, and a "what I need from the customer" list with owners.
 
 ---
 
@@ -460,7 +463,7 @@ flowchart TD
 | Long-term maintenance owner | Vendor | Customer/you |
 
 ### 8.4 Hosted vs private AI (decision matrix)
-| Driver | Hosted model API (e.g., Claude) | Private open-weight model |
+| Driver | Hosted model API (cloud provider) | Private open-weight model |
 |---|---|---|
 | Data may leave network | Required to be allowed | Not required |
 | Peak model capability needed | Often stronger (VERIFY per task) | Depends on model; evaluate |
@@ -472,7 +475,7 @@ flowchart TD
 Rule: never decide from ideology. Evaluate on the customer's actual task with their data (Track 6 methods) and verify current licenses and provider terms.
 
 ### 8.5 Architecture decision record (ADR)
-Template in §15.4. Include: context, options considered, decision, consequences, **revisit trigger**.
+Template in Section 15.4. Include: context, options considered, decision, consequences, **revisit trigger**.
 
 ### 8.6 System boundary diagram (example pattern for an AI assistant integration)
 ```mermaid
@@ -585,7 +588,7 @@ Keep customer quirks inside the adapter so the core stays reusable.
 An integration adapter is like an MCAL/CDD boundary: isolate hardware-specific behavior behind a stable interface.
 
 ### 10.6 Exercises
-Implement §16.7 (Jira-style client) against a mock server; add retry, idempotency, and a failure-injection test. Document the contract and error table.
+Implement Section 16.7 (Jira-style client) against a mock server; add retry, idempotency, and a failure-injection test. Document the contract and error table.
 
 ---
 
@@ -722,9 +725,9 @@ After each engagement: what generalized? Extract into a reusable component or pl
 ### 14.1 Engagement lifecycle (11 stages from the track definition)
 ```mermaid
 sequenceDiagram
-    participant C as Customer (played by Claude)
+    participant C as Customer (played by the AI tutor)
     participant You as You (FDE)
-    participant Cl as Claude (coach)
+    participant Cl as AI tutor (coach)
     C->>You: 1 Ambiguous problem statement
     loop Discovery (one question at a time)
         You->>C: 2 Question
@@ -755,9 +758,9 @@ sequenceDiagram
 | E5 | Workflow automation with tools and approvals | Agent design, changing scope | 3, 4, 7, 12 | Yes |
 | E6 | Capstone: complete secure deployed solution | End-to-end incl. handover | All | Decided by discovery |
 
-Scenario themes can use your domain (e.g., requirements traceability, C/C++ review, GTest results, Jira workflows, engineering documentation) because they are realistic and you can judge plausibility. Do not use confidential company data or code.
+Scenario themes can use your domain (e.g., requirements traceability, C/C++ review, GTest results, Jira workflows, engineering documentation) because they are realistic and you can judge plausibility. Do not use confidential internal data or code.
 
-### 14.3 Rules for Claude playing the customer
+### 14.3 Rules for the AI tutor playing the customer
 - Start with an incomplete or solution-biased request.
 - Reveal information only when asked a relevant question.
 - Include realistic inconsistencies, unstated constraints, and one late requirement change.
@@ -829,7 +832,7 @@ Date / participants / roles:
 ## 3 Stakeholders and users
 ## 4 Functional requirements
 ID | Requirement | Priority (MoSCoW) | Source | Acceptance criterion | Verification method
-FR-001 | ... | Must | Discovery §x | Given/When/Then | Test / Demo / Inspection / Eval
+FR-001 | ... | Must | Discovery Section x | Given/When/Then | Test / Demo / Inspection / Eval
 ## 5 Non-functional requirements (performance, security, privacy, audit, availability, usability, maintainability, cost)
 ## 6 Constraints   ## 7 Assumptions   ## 8 Dependencies
 ## 9 Risks (ref register)   ## 10 Traceability matrix (Req → Design → Test → Evidence)
@@ -898,7 +901,7 @@ All code below is **[EDU]/[PROTO]** unless stated. It is written to expose mecha
 | Retries | hand-written (shown) or `tenacity` | Understand backoff before using a library |
 | Logging | stdlib `logging` + JSON formatter, or `structlog` | Structured, correlatable logs |
 | Testing | `pytest`, `respx` or a mock server | Mock HTTP failures deterministically |
-| LLM SDKs | `anthropic`; `openai` SDK pointed at an OpenAI-compatible server | Many open-weight serving stacks expose an OpenAI-compatible API (VERIFY for the specific engine/version) |
+| LLM SDKs | your cloud provider's SDK; `openai` SDK pointed at an OpenAI-compatible server | Many open-weight serving stacks expose an OpenAI-compatible API (VERIFY for the specific engine/version) |
 | Embeddings/vector | `sentence-transformers`, pgvector / Qdrant / Chroma (pick by constraints) | Choose by customer infra, not preference |
 | Containers | Docker, Docker Compose | Track 11 depth |
 | Diagrams | Mermaid (in Markdown), draw.io | Portable, reviewable in Git |
@@ -941,7 +944,7 @@ class Settings(BaseSettings):
     # Values come from environment variables or a .env file that is NOT committed.
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
-    llm_provider: str = "openai_compat"   # "openai_compat" | "anthropic"
+    llm_provider: str = "openai_compat"   # "openai_compat" | "hosted"
     llm_base_url: str = "http://localhost:8000/v1"  # private server or gateway
     llm_model: str = "CHANGE_ME"          # VERIFY exact model identifier in provider docs
     llm_api_key: str = ""                 # injected by secret manager in real deployments
@@ -983,20 +986,20 @@ class OpenAICompatModel:
         r.raise_for_status()                      # surface 4xx/5xx; callers decide retry policy
         return r.json()["choices"][0]["message"]["content"]
 
-class AnthropicModel:
-    """Hosted Claude via the Messages API. VERIFY endpoint, headers, version string, and model IDs
+class HostedModel:
+    """Hosted cloud LLM via a vendor-native messages API. VERIFY endpoint, headers, version string, and model IDs
     in the current official documentation before use."""
     def __init__(self, api_key: str, model: str):
-        self.client = httpx.Client(base_url="https://api.anthropic.com", timeout=60.0)
+        self.client = httpx.Client(base_url="https://api.cloud-provider.example", timeout=60.0)
         self.headers = {
             "x-api-key": api_key,
-            "anthropic-version": "2023-06-01",    # VERIFY current recommended value
+            "provider-version": "<version>",   # VERIFY per the provider's API docs
             "content-type": "application/json",
         }
         self.model = model
 
     def chat(self, messages, max_tokens=512) -> str:
-        # Anthropic takes the system prompt as a separate field, not as a message role.
+        # Vendor-native APIs often take the system prompt as a separate field, not as a message role.
         system = "\n".join(m["content"] for m in messages if m["role"] == "system")
         convo = [m for m in messages if m["role"] != "system"]
         body = {"model": self.model, "max_tokens": max_tokens, "messages": convo}
@@ -1007,11 +1010,11 @@ class AnthropicModel:
         return "".join(b["text"] for b in r.json()["content"] if b["type"] == "text")
 
 def build_model(s) -> ChatModel:
-    if s.llm_provider == "anthropic":
-        return AnthropicModel(s.llm_api_key, s.llm_model)
+    if s.llm_provider == "hosted":
+        return HostedModel(s.llm_api_key, s.llm_model)
     return OpenAICompatModel(s.llm_base_url, s.llm_api_key, s.llm_model)
 ```
-Key point: the interface hides *wire-format differences* only. Quality, latency, context length, tool-calling behavior, and license/terms still differ and must be evaluated (§16.8).
+Key point: the interface hides *wire-format differences* only. Quality, latency, context length, tool-calling behavior, and license/terms still differ and must be evaluated (Section 16.8).
 
 ### 16.5 ACL-aware retrieval (core mechanic of enterprise RAG)
 Educational in-memory version to show where access control must happen: **before** content reaches the model.
@@ -1197,7 +1200,7 @@ def current_user(creds=Depends(bearer)) -> dict:
 @app.post("/ask")
 def ask(req: AskRequest, user=Depends(current_user)):
     request_id = str(uuid.uuid4())
-    # answer, cited = pipeline(req.question, user["groups"])   # retrieval filtered by user groups (§16.5)
+    # answer, cited = pipeline(req.question, user["groups"])   # retrieval filtered by user groups (Section 16.5)
     answer, cited = "TODO", []
     audit.info(json.dumps({"request_id": request_id, "user": user["sub"],
                            "cited_docs": cited}))     # log IDs, not sensitive content (policy-dependent)
@@ -1244,12 +1247,12 @@ Real permission sync · secrets management · rate limiting · queueing for bulk
 ### 16.12 Mapping to the five layers
 | Snippet | Layer | Depends on | Essential? |
 |---|---|---|---|
-| §16.9 gateway | 2 | IdP | Essential for any multi-user deployment |
-| §16.5 retrieval | 3 + 5 | Indexed enterprise data with ACLs | Essential for RAG |
-| §16.6 agent loop | 3 | Layer 4 model, tool adapters | Optional (only if workflow needs actions) |
-| §16.4 model abstraction | 3 → 4 | Hosted API or private server | Strongly recommended for hosted/private switching |
-| §16.7 integration client | 3 → 5 | Customer APIs | Essential per integration |
-| §16.8 evaluation | cross-cutting | Gold set | Essential for acceptance |
+| Section 16.9 gateway | 2 | IdP | Essential for any multi-user deployment |
+| Section 16.5 retrieval | 3 + 5 | Indexed enterprise data with ACLs | Essential for RAG |
+| Section 16.6 agent loop | 3 | Layer 4 model, tool adapters | Optional (only if workflow needs actions) |
+| Section 16.4 model abstraction | 3 → 4 | Hosted API or private server | Strongly recommended for hosted/private switching |
+| Section 16.7 integration client | 3 → 5 | Customer APIs | Essential per integration |
+| Section 16.8 evaluation | cross-cutting | Gold set | Essential for acceptance |
 
 ---
 
@@ -1278,7 +1281,7 @@ flowchart LR
     A[Collect 8-10 real FDE JDs<br/>AI/enterprise/technical domains] --> B[Extract requirements<br/>into a table]
     B --> C[Cluster: coding · customer-facing · domain · infra · AI · travel/embedding]
     C --> D[Score yourself 0-4 per item with evidence]
-    D --> E[Gap list → map to Tracks 1-11 or §17.5]
+    D --> E[Gap list → map to Tracks 1-11 or Section 17.5]
     E --> F[Re-run after each engagement]
 ```
 Do not assume roles are identical: some FDE postings emphasize on-site embedding and travel, others emphasize product-adjacent engineering, others are close to solutions/implementation roles. Use actual postings, not generalizations.
@@ -1298,7 +1301,7 @@ Do not assume roles are identical: some FDE postings emphasize on-site embedding
 - **Technical:** design an integration under constraints; debug a failing API flow; RAG design questions; explain trade-offs hosted vs private.
 - **Customer-facing role-plays:** ambiguous request → discovery; pushing back on scope; explaining failure to an exec.
 - **Behavioral:** examples of ownership, ambiguity, conflict, delivery under constraints. Use **real** stories only.
-- **Practice format:** Claude plays interviewer; you answer; critique on structure, specificity, honesty. Do not let Claude write answers for you to memorize.
+- **Practice format:** The AI tutor plays interviewer; you answer; critique on structure, specificity, honesty. Do not let the AI tutor write answers for you to memorize.
 
 ---
 
@@ -1327,7 +1330,7 @@ Track 12 (FDE & Solution Delivery) of my AI Systems Engineering & FDE program.
 Role: act as my FDE mentor per the Track 12 plan. Teach one topic at a time, ask one question at a time,
 do not reveal ideal solutions before I attempt discovery, challenge weak assumptions, be concise and honest.
 Today: Topic <N> / Engagement <E#>.
-My tracker: <paste §18.1>
+My tracker: <paste Section 18.1>
 Relevant plan section: <paste only that topic's section>
 Start by assessing my current level with ONE question.
 ```
@@ -1363,11 +1366,11 @@ Progress summaries produced in this chat are **text for you to copy** into the M
 Before relying on any of these, verify against current official sources and record the date and version you checked:
 
 - [ ] Python and library versions and API signatures used (httpx, pydantic, FastAPI, PyJWT).
-- [ ] Anthropic API endpoint, headers, version string, model identifiers, rate limits, pricing, data-retention terms.
+- [ ] Hosted provider API endpoint, headers, version string, model identifiers, rate limits, pricing, data-retention terms.
 - [ ] OpenAI-compatible API behavior of the chosen inference engine (tool calling, streaming, parameters).
 - [ ] License and permitted use of any open-weight model (commercial use, redistribution, restrictions).
 - [ ] Open WebUI version, supported auth methods, extensibility points.
-- [ ] Hermes implementation and version in your company (undetermined).
+- [ ] Agent runtime (e.g. Hermes) and version on your platform, if used.
 - [ ] Customer IdP token claims (group claim names), app-registration process.
 - [ ] Idempotency, rate-limit, and pagination behavior of every target API.
 - [ ] Current FDE job descriptions for roles you target (do not generalize from one posting).

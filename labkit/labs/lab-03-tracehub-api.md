@@ -13,7 +13,7 @@ Build the service every later lab depends on: a small FastAPI service over the f
 
 Reference solution: `services/tracehub/` (`db.py` data access, `api.py` FastAPI app). Try to build your own first, then compare.
 
-## Interface (from `CONTRACT.md` §6)
+## Interface (from `CONTRACT.md` Section 6)
 
 | Method | Path | Notes |
 |---|---|---|
@@ -61,9 +61,10 @@ Identity for labs 03-07: header `X-User` (`alice` → PRJ-A, `bob` → PRJ-B, `c
 - `/docs` shows typed schemas for every endpoint (these schemas become tool definitions in Lab 04).
 - `alice` cannot reach any PRJ-B data through any endpoint, including the issue that references a PRJ-B requirement.
 
-## Apply at your company
+## Apply it in a real organisation
 
 Pick one system your engineers use daily (issue tracker, requirements tool, test management). Without touching production:
+
 1. Read its API documentation: authentication method, pagination style, rate limits, webhooks.
 2. Write the **contract** your AI assistant would need from it (3-5 read endpoints, typed responses) as a short Markdown spec.
 3. Answer: whose identity would the assistant use to call it — a service account or the user's own token? What does each choice mean for access control and audit? (Chapter 3 and Chapter 8 discuss this.)

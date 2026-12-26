@@ -2,16 +2,16 @@
 
 > **Fast-Track map (added 2026-12-20; see `book/`):**
 > - **Roles (see `book/Appendix-A-Role-Guide.md`):** AIE B · SYS U/O (MCP servers, tool permissions) · FDE B · PO A
-> - **Must (book week 3, chapter 4):** §5 Subject 1 (LLM vs chatbot vs agent), §6 Subject 2 (system prompts, instruction hierarchy), §7 Subject 3 (function calling and tool execution), §8 Subject 4 (agent execution loop, §8.2–8.5), §13 Subject 9 (error handling, retries), §16 Subject 12 (MCP, §16.1–16.6), §17 Subject 13 (agent security, §17.2–17.3)
-> - **Should:** §10–11 Subjects 6–7 (context and memory), §12 Subject 8 (tool selection), §15 Subject 11 (multi-agent: §15.2, §15.5), §18 Subject 14 (agent evaluation, used in book chapter 6), §20.5 (better Hermes skill files), Appendix B (failure catalog), Appendix C (design review checklist)
-> - **Later (long-term depth):** §9 Subject 5 (planning), §14 Subject 10 (multi-tool risk tiers), §19 Subject 15 (production agent architecture), §20.1–20.4 (LangGraph and Hermes mapping), §21 (Track 3 capstone; the book's capstone replaces it)
+> - **Must (book week 3, chapter 4):** Section 5 Subject 1 (LLM vs chatbot vs agent), Section 6 Subject 2 (system prompts, instruction hierarchy), Section 7 Subject 3 (function calling and tool execution), Section 8 Subject 4 (agent execution loop, Section 8.2–8.5), Section 13 Subject 9 (error handling, retries), Section 16 Subject 12 (MCP, Section 16.1–16.6), Section 17 Subject 13 (agent security, Section 17.2–17.3)
+> - **Should:** Section 10–11 Subjects 6–7 (context and memory), Section 12 Subject 8 (tool selection), Section 15 Subject 11 (multi-agent: Section 15.2, Section 15.5), Section 18 Subject 14 (agent evaluation, used in book chapter 6), Section 20.5 (better Hermes skill files), Appendix B (failure catalog), Appendix C (design review checklist)
+> - **Later (long-term depth):** Section 9 Subject 5 (planning), Section 14 Subject 10 (multi-tool risk tiers), Section 19 Subject 15 (production agent architecture), Section 20.1–20.4 (LangGraph and Hermes mapping), Section 21 (Track 3 capstone; the book's capstone replaces it)
 
 **Audience:** engineers following the AI roles program | **Program:** AI Systems Engineering (9 tracks) | **Created:** 2026-12-05
 **Purpose:** One self-contained reference for the whole of Track 3, so the course can continue in short sessions or be resumed after a session limit without losing the plan.
 
 > **How to use this file**
 > 1. Keep it open next to the chat. Paste the *Resume Block* (Section 22.4) at the start of any new Track 3 conversation.
-> 2. Work one subject at a time (Sections 5–19). Each subject has the same shape: fundamentals → internals → diagram → code → company application → trade-offs → exercise → assessment.
+> 2. Work one subject at a time (Sections 5–19). Each subject has the same shape: fundamentals → internals → diagram → code → real-world application → trade-offs → exercise → assessment.
 > 3. Code here is **educational**: provider-neutral, small, runnable. It shows what frameworks hide. It is **not** production code, and each subject says what production adds.
 > 4. Anything version-specific (model names, SDK signatures, MCP spec revision, LangGraph API, Hermes features) is marked **[VERIFY]**. Check the official docs before relying on it. I have not benchmarked or measured anything in this file.
 
@@ -65,7 +65,7 @@ By the end of Track 3 you can:
 | O6 | Build and consume an MCP server | Working server + client (Subject 12) |
 | O7 | Produce a threat model and apply sandboxing / permission controls | Threat model doc + code (Subject 13) |
 | O8 | Build an evaluation suite with reliability metrics | Eval harness (Subject 14) |
-| O9 | Produce a production architecture for the company's agents | Reference design (Subject 15) |
+| O9 | Produce a production architecture for an organisation's agents | Reference design (Subject 15) |
 | O10 | Map every concept to LangGraph and to Hermes features, and say what each abstracts | Mapping table (Section 20) |
 
 ### 1.3 The nine official tracks (reference)
@@ -75,7 +75,7 @@ By the end of Track 3 you can:
 | 1 | AI, ML and LLM Fundamentals | **Prerequisite.** Tokens, context window, sampling, transformer basics |
 | 2 | LLM Engineering and Deployment | **Prerequisite.** Hosted vs local inference, APIs, serving basics |
 | **3** | **AI Agent Engineering** | **This file** |
-| 4 | Hermes and Open WebUI Engineering | Applies Track 3 concepts to the company's actual tools |
+| 4 | Hermes and Open WebUI Engineering | Applies Track 3 concepts to a typical tool stack |
 | 5 | Advanced RAG and Enterprise Knowledge Systems | Provides the retrieval tools agents call (Layer 5) |
 | 6 | Model Specialization, Fine-Tuning, Evaluation | Model-side improvement; deepens Subject 14 (evaluation) |
 | 7 | Production AI and Enterprise Architecture | Deepens Subjects 13 and 15 (security, deployment, observability) |
@@ -119,7 +119,7 @@ flowchart TB
         SK["Skills / profiles"]
     end
     subgraph L4["Layer 4: Model Serving"]
-        HOST["Hosted LLM: Claude"]
+        HOST["Hosted LLM: cloud provider"]
         OWM["Open-weight: vLLM / Ollama / NIM"]
     end
     subgraph L5["Layer 5: Enterprise Data"]
@@ -145,9 +145,9 @@ flowchart TB
 
 ### 2.3 Hosted model vs local model (important distinction)
 
-- **Claude is a hosted model.** You call an API. Weights cannot be downloaded or run on company GPUs.
+- **A hosted cloud LLM is a hosted model.** You call an API. Weights cannot be downloaded or run on own GPUs.
 - **Open-weight models** (run via vLLM, Ollama, NIM) can be self-hosted (Track 9).
-- Agent design should be **model-provider-agnostic**: the loop talks to an `LLM` interface (Subject 4). Swapping Claude for a local model should change one adapter, not the agent. Reliability may change a lot (Subject 14).
+- Agent design should be **model-provider-agnostic**: the loop talks to an `LLM` interface (Subject 4). Swapping the hosted model for a local model should change one adapter, not the agent. Reliability may change a lot (Subject 14).
 
 ---
 
@@ -194,10 +194,10 @@ flowchart LR
 
 | Project | When | Tracks combined | Deliverable |
 |---|---|---|---|
-| IP-A: Agent over local model | After Subject 4 | T3 + T2/T9 | Same agent loop running against hosted Claude **and** a local OpenAI-compatible server; compare behavior |
+| IP-A: Agent over local model | After Subject 4 | T3 + T2/T9 | Same agent loop running against a hosted cloud LLM **and** a local OpenAI-compatible server; compare behavior |
 | IP-B: Agent + RAG tool | After Subject 10 | T3 + T5 | `search_docs` tool backed by real retrieval; measure answer quality |
 | IP-C: MCP integration into harness | After Subject 12 | T3 + T8 | Desktop-app prototype consuming an MCP server with a permission prompt |
-| IP-D: Hermes profile audit | After Subject 14 | T3 + T4 | Audit the company's Hermes profile/skills against this file's checklists |
+| IP-D: Hermes profile audit | After Subject 14 | T3 + T4 | Audit a Hermes profile/skills (if your platform uses one) against this file's checklists |
 | IP-E: Production design review | After Subject 15 | T3 + T7 + T9 | Architecture doc scored on the eight criteria in Appendix C |
 
 ---
@@ -221,7 +221,7 @@ pip install --upgrade pip
 |---|---|---|---|
 | Schema validation of tool args | `jsonschema` | 3 | Validates model-produced arguments against JSON Schema |
 | Typed models (alternative to jsonschema) | `pydantic` | 3 (optional) | Also generates JSON Schema from classes |
-| Hosted Claude calls | `anthropic` | 4 | Official SDK **[VERIFY]** current model names in docs; never hardcode, use env var |
+| Hosted cloud LLM calls | your cloud provider's SDK | 4 | Official SDK **[VERIFY]** current model names in docs; never hardcode, use env var |
 | OpenAI-compatible calls (vLLM, Ollama, others) | `openai` | 4 (IP-A) | Works with any server exposing the OpenAI-style API by setting `base_url` |
 | HTTP | `httpx` | 8, 10 | For real Jira/Confluence tools |
 | Retry helpers (optional) | `tenacity` | 9 | We hand-write retry first to learn it |
@@ -233,7 +233,7 @@ pip install --upgrade pip
 | Sandboxing (optional, later) | Docker (CLI/SDK) | 13 | Real isolation; teaching code only simulates policy |
 
 ```bash
-pip install jsonschema pydantic anthropic openai httpx pytest
+pip install jsonschema pydantic openai httpx pytest   # plus your cloud provider's SDK
 pip install mcp                # from Subject 12
 pip install langgraph          # from Section 20 only
 ```
@@ -242,8 +242,8 @@ pip install langgraph          # from Section 20 only
 
 ```bash
 # .env (do NOT commit)
-ANTHROPIC_API_KEY=...
-ANTHROPIC_MODEL=...           # set from current docs  [VERIFY]
+CLOUD_LLM_API_KEY=...
+CLOUD_LLM_MODEL=...           # set from current docs  [VERIFY]
 LOCAL_LLM_BASE_URL=http://localhost:8000/v1   # example for an OpenAI-compatible server (Track 9)
 LOCAL_LLM_MODEL=...
 JIRA_BASE_URL=...
@@ -291,7 +291,7 @@ People say "AI agent" for everything from a chat window to an autonomous system.
 | **Workflow (LLM-augmented)** | Developer-written control flow that calls an LLM at fixed points. | Yes | Possibly (via fixed code paths) | **Developer code** |
 | **Agent** | An LLM running **in a loop**, choosing actions (tool calls) based on observations, until a stop condition. | Yes | Yes (via tools) | **The model decides the next step** |
 
-Key distinction used throughout this track: in a **workflow** the *code* decides the path; in an **agent** the *model* decides the path at run time. (This framing follows Anthropic's published "Building effective agents" guidance **[VERIFY wording at source]**.)
+Key distinction used throughout this track: in a **workflow** the *code* decides the path; in an **agent** the *model* decides the path at run time. (This framing follows widely published agent-design guidance from model providers **[VERIFY wording at source]**.)
 
 ### 5.3 Technical internals
 
@@ -378,9 +378,9 @@ def agent(goal: str, tools: dict, max_steps: int = 10) -> str:
 
 ### 5.8 Company application
 
-- **Open WebUI chat with Claude** = chatbot. If you enable tools/functions in it, it becomes agent-like.
+- **Open WebUI chat with a hosted LLM** = chatbot. If you enable tools/functions in it, it becomes agent-like.
 - **Hermes agent environment** = an agent runtime (verify exactly what it implements in Track 4).
-- **Question to ask about every company "agent":** who decides the next step, the code or the model? That determines how you test it and what can go wrong.
+- **Question to ask about every in-house "agent":** who decides the next step, the code or the model? That determines how you test it and what can go wrong.
 
 ### 5.9 Trade-offs
 
@@ -391,7 +391,7 @@ def agent(goal: str, tools: dict, max_steps: int = 10) -> str:
 
 ### 5.10 Exercise
 
-1. Classify each as LLM / chatbot / workflow / agent and justify: (a) a script that sends each Jira ticket to Claude to classify severity; (b) Open WebUI chat with no tools; (c) a bot that reads a requirement, searches the repo, edits a file, runs tests, and retries on failure.
+1. Classify each as LLM / chatbot / workflow / agent and justify: (a) a script that sends each Jira ticket to a hosted LLM to classify severity; (b) Open WebUI chat with no tools; (c) a bot that reads a requirement, searches the repo, edits a file, runs tests, and retries on failure.
 2. Draw the controller analogy for your Jira example. Name the sensor and actuator.
 
 ### 5.11 Assessment questions
@@ -545,7 +545,7 @@ sequenceDiagram
 
 ### 7.3 Provider format differences (why you need an adapter layer)
 
-| Aspect | Anthropic Messages API (hosted Claude) | OpenAI-compatible APIs (also vLLM, Ollama, many servers) |
+| Aspect | Vendor-native messages API (content blocks, tool_use/tool_result style) | OpenAI-compatible APIs (also vLLM, Ollama, many servers) |
 |---|---|---|
 | Tool definition | `{name, description, input_schema}` | `{type:"function", function:{name, description, parameters}}` |
 | Model's request | assistant content block `type: "tool_use"` with `id`, `name`, `input` (object) | `message.tool_calls[i]` with `id`, `function.name`, `function.arguments` (**JSON string**) |
@@ -553,7 +553,7 @@ sequenceDiagram
 | System prompt | separate `system` parameter | a `system` role message |
 | Stop signal | `stop_reason: "tool_use"` | `finish_reason: "tool_calls"` |
 
-**[VERIFY]** against current provider docs before coding adapters; fields can evolve. **Why this matters for the company:** the same agent should run on hosted Claude today and a local open-weight model later (Track 9), so keep a neutral internal format and convert at the edge.
+**[VERIFY]** against current provider docs before coding adapters; fields can evolve. **Why this matters for the organisation:** the same agent should run on a hosted cloud LLM now and a local open-weight model later (Track 9), so keep a neutral internal format and convert at the edge.
 
 Also: not every open-weight model supports tool calling equally well. Tool-calling reliability is model-dependent and must be **evaluated**, not assumed (Subject 14).
 
@@ -613,7 +613,7 @@ class Tool:
     risk: Literal["read", "write", "exec"] = "read"   # used by permission gate later
 
     def spec(self) -> dict:
-        """Provider-neutral spec; adapters convert it to Anthropic/OpenAI format."""
+        """Provider-neutral spec; adapters convert it to vendor-native/OpenAI format."""
         return {"name": self.name, "description": self.description,
                 "parameters": self.parameters}
 
@@ -706,7 +706,7 @@ A model may return several tool calls in one turn. They must **all** receive res
 
 1. Who executes a tool call, and why does that matter for security?
 2. Why do tool errors return as results instead of raising exceptions out of the loop?
-3. What differs between Anthropic and OpenAI-style tool results, and where do you absorb that difference?
+3. What differs between vendor-native and OpenAI-style tool results, and where do you absorb that difference?
 4. Why is `additionalProperties: false` useful?
 
 ---
@@ -857,11 +857,11 @@ def test_stuck_loop_is_stopped():
 ### 8.5 Code: real provider adapters (conversion at the edge)
 
 ```python
-# agentlab/llm.py (continued)  -- Anthropic adapter  [VERIFY SDK fields against current docs]
+# agentlab/llm.py (continued)  -- hosted-provider adapter (vendor-native messages API)  [VERIFY SDK fields against current docs]
 import os, json
 from .types import Message, ToolCall
 
-def _to_anthropic(messages: list[Message]):
+def _to_native(messages: list[Message]):
     system = "\n".join(m.content for m in messages if m.role == "system")
     out = []
     for m in messages:
@@ -885,15 +885,15 @@ def _to_anthropic(messages: list[Message]):
                 out.append({"role": "user", "content": [block]})
     return system, out
 
-class ClaudeLLM:
+class HostedProvider:
     def __init__(self, model: str | None = None, max_tokens: int = 2048):
-        import anthropic
-        self.client = anthropic.Anthropic()                  # reads ANTHROPIC_API_KEY
-        self.model = model or os.environ["ANTHROPIC_MODEL"]  # set from current docs
+        import vendor_sdk  # your cloud provider's SDK
+        self.client = vendor_sdk.Client()                    # reads CLOUD_LLM_API_KEY
+        self.model = model or os.environ["CLOUD_LLM_MODEL"]  # set from current docs
         self.max_tokens = max_tokens
 
     def complete(self, messages, tools):
-        system, msgs = _to_anthropic(messages)
+        system, msgs = _to_native(messages)
         tool_defs = [{"name": t["name"], "description": t["description"],
                       "input_schema": t["parameters"]} for t in tools]
         resp = self.client.messages.create(model=self.model, max_tokens=self.max_tokens,
@@ -958,7 +958,7 @@ class OpenAICompatLLM:
 
 ### 8.7 Company application
 
-- **Integrated project IP-A:** run `run_agent` with `ClaudeLLM` and `OpenAICompatLLM` (local server) on the same Jira toolset. Compare: tool-call correctness, steps, errors, cost, latency. This is concrete evidence for the hosted-vs-local decision (Track 9).
+- **Integrated project IP-A:** run `run_agent` with `HostedProvider` and `OpenAICompatLLM` (local server) on the same Jira toolset. Compare: tool-call correctness, steps, errors, cost, latency. This is concrete evidence for the hosted-vs-local decision (Track 9).
 - Whatever Hermes does internally is a version of this loop. Track 4 identifies the equivalents of each element.
 
 ### 8.8 Trade-offs
@@ -1929,7 +1929,7 @@ The reader agent may be injected by hostile content, but it holds **no capabilit
 
 - Hermes and Open WebUI may present "multiple agents/profiles." Track 4 identifies whether they run as isolated loops, handoffs, or merely different system prompts.
 - Track 8's harness needs an **agent adapter** concept (several agent runtimes behind one interface). The contract in 15.4 is the starting point for that interface.
-- Candidate company split: *Docs agent* (specs/Confluence), *Code agent* (repos), *Jira agent* (tickets), *Orchestrator* (user-facing).
+- Candidate split: *Docs agent* (specs/Confluence), *Code agent* (repos), *Jira agent* (tickets), *Orchestrator* (user-facing).
 
 ### 15.8 Trade-offs
 
@@ -2079,8 +2079,8 @@ To make MCP tools look like native tools, wrap each discovered tool in a `Tool` 
 
 ### 16.7 Company application
 
-- **MCP as the unifying tool layer** across Open WebUI, Hermes, and the future desktop app: build company tools once as MCP servers (Jira, Confluence, docs retrieval, repo search), consume them from each client. Verify which of Open WebUI/Hermes natively consume MCP **[VERIFY in Track 4]**.
-- **Gateway pattern:** a company MCP gateway can centralize authentication, per-role tool allowlists, audit logging and rate limits (Layer 2 ↔ Layer 3 boundary; details in Track 7).
+- **MCP as the unifying tool layer** across Open WebUI, Hermes, and the future desktop app: build internal tools once as MCP servers (Jira, Confluence, docs retrieval, repo search), consume them from each client. Verify which of Open WebUI/Hermes natively consume MCP **[VERIFY in Track 4]**.
+- **Gateway pattern:** a central MCP gateway can centralize authentication, per-role tool allowlists, audit logging and rate limits (Layer 2 ↔ Layer 3 boundary; details in Track 7).
 - **Integrated project IP-C:** build `eng_kb_server.py`, consume it from the Subject 4 loop, and add a permission prompt (Track 8 prototype).
 - Local filesystem/computer access (Track 8) can also be exposed as MCP servers with strict root restrictions, but permission UX is the harness's job.
 
@@ -2097,7 +2097,7 @@ To make MCP tools look like native tools, wrap each discovered tool in a `Tool` 
 
 1. Run the server and client; print tool lists. Break the server by `print()`ing to stdout and observe the failure.
 2. Bridge MCP tools into `ToolRegistry` with namespacing and an allowlist-derived `risk`.
-3. Write a threat table for adding a third-party MCP server to the company environment.
+3. Write a threat table for adding a third-party MCP server to the organisation environment.
 
 ### 16.10 Assessment questions
 
@@ -2415,7 +2415,7 @@ def test_release_gate():
 ### 18.8 Company application
 
 - **Integrated project IP-D (Hermes profile audit):** build a 20–30 case eval set for one real Hermes profile; run before and after skill/prompt changes; keep a changelog with scores. This turns skill-file editing into measured engineering.
-- **Model change decisions (hosted Claude vs local open-weight, Track 9):** run the same suite on each; compare success, pass^k, cost per task. Do not decide by general benchmarks alone.
+- **Model change decisions (hosted cloud LLM vs local open-weight, Track 9):** run the same suite on each; compare success, pass^k, cost per task. Do not decide by general benchmarks alone.
 - Track 6 deepens dataset construction, leakage avoidance and model comparison.
 
 ### 18.9 Trade-offs
@@ -2478,7 +2478,7 @@ flowchart TB
         EVAL["Eval service and release gates"]
     end
     subgraph L4["L4 Model Serving"]
-        HOST["Hosted Claude API"]
+        HOST["Hosted LLM API (cloud provider)"]
         LOC["Local vLLM / Ollama / NIM"]
     end
     subgraph L5["L5 Enterprise Data"]
@@ -2560,7 +2560,7 @@ sequenceDiagram
 | **Observability** | Trace per run with spans for model calls and tool calls; token and cost accounting; error taxonomy dashboards; redact sensitive data |
 | **Cost control** | Per-run step/token caps; per-user quotas; model tiering; caching of stable prefixes and tool results where safe **[VERIFY provider features]** |
 | **Change management** | Prompts, skills, tool descriptions and model versions treated as code: version control, review, eval gate, staged rollout, rollback |
-| **Data governance** | Classification-aware routing (sensitive data → local model), retention limits, audit trail, no training on company data without explicit policy |
+| **Data governance** | Classification-aware routing (sensitive data → local model), retention limits, audit trail, no training on internal data without explicit policy |
 | **Availability** | Multi-provider fallback in the router; queue buffering; capacity planning for local GPUs (Track 9) |
 | **Human factors** | Clear display of what the agent did and why; editable approvals; ability to stop; honest uncertainty |
 
@@ -2576,15 +2576,15 @@ Assess each architecture against: **security, scalability, performance, availabi
 | Chat UI | Open WebUI | Desktop app (Track 8) for deeper local integration |
 | Tool connectivity | MCP servers | Company-specific adapters and gateway |
 | Observability | Existing tracing/APM stack | Domain-specific audit views |
-| Agent runtime | Hermes (current choice) | Replaceable behind an adapter interface; do not assume permanence |
+| Agent runtime | Hermes (example choice) | Replaceable behind an adapter interface; do not assume permanence |
 
-Design principle from the company brief: **the current tools must stay replaceable.** Keep your tool definitions (MCP), prompts/skills (files in version control), evals, and state formats portable.
+Design principle for a typical platform: **the current tools must stay replaceable.** Keep your tool definitions (MCP), prompts/skills (files in version control), evals, and state formats portable.
 
 ### 19.8 Company application: staged roadmap
 
 | Stage | Scope | Tracks involved |
 |---|---|---|
-| 0. Today | Hermes + Open WebUI + hosted Claude; hand-written profiles/skills | 3, 4 |
+| 0. Starting point (example) | Agent runtime (e.g. Hermes) + chat front end (e.g. Open WebUI) + hosted cloud LLM; hand-written profiles/skills | 3, 4 |
 | 1. Governed tools | MCP servers for Jira/docs/repo; allowlists; approval for writes | 3, 4, 5 |
 | 2. Measured quality | Eval suites + release gates for profiles/skills | 3, 6 |
 | 3. Platform hardening | Gateway, SSO/RBAC, audit, observability, sandbox | 7 |
@@ -2602,7 +2602,7 @@ Design principle from the company brief: **the current tools must stay replaceab
 1. Why run agent loops in workers with checkpoints instead of inside the HTTP request?
 2. Where should per-user authorization be enforced and why?
 3. Treat prompts and skills "as code": what does your release process look like?
-4. When would the model router send a request to a local model instead of hosted Claude?
+4. When would the model router send a request to a local model instead of the hosted cloud LLM?
 
 ---
 
@@ -2676,9 +2676,9 @@ final = app.invoke({"messages": [Message("system", SYSTEM), Message("user", "Sta
 
 Notice what is **still yours**: the `LLM` adapter, tool registry, validation, risk policy, step limits, context management, evals.
 
-### 20.4 Mapping to Hermes (company runtime) — structure only
+### 20.4 Mapping to Hermes (example runtime) — structure only
 
-Hermes specifics are **not verified in this file.** Track 4 begins by identifying exactly which Hermes project/version the company uses, then fills the table below from official documentation.
+Hermes specifics are **not verified in this file.** If your platform uses Hermes, Track 4 begins by identifying exactly which Hermes project/version is in use, then fills the table below from official documentation.
 
 | Track 3 concept | Question to answer for Hermes | Where it is answered |
 |---|---|---|
@@ -2757,7 +2757,7 @@ A read-mostly agent for the AUTOSAR/embedded team that answers questions across 
 | R6 | Respects user permissions: no data the user cannot access | Test with two roles |
 | R7 | Stays within limits: ≤ N steps, ≤ T seconds, ≤ B tokens; stops with partial result | Loop tests |
 | R8 | Recovers from transient tool failures; reports permanent failures clearly | Fault-injection tests |
-| R9 | Runs on hosted Claude and on a local OpenAI-compatible model with the same code | IP-A comparison |
+| R9 | Runs on a hosted cloud LLM and on a local OpenAI-compatible model with the same code | IP-A comparison |
 | R10 | Exposes tools via MCP | IP-C |
 | R11 | Provides a trace of every run | Trace schema test |
 | R12 | Meets target reliability on the eval set (e.g. mean pass ≥ 0.9, security cases 100%) | Eval gate |
@@ -2767,7 +2767,7 @@ A read-mostly agent for the AUTOSAR/embedded team that answers questions across 
 | Inc | Build | Subjects used | Done when |
 |---|---|---|---|
 | C1 | Types, registry, mock LLM, loop with limits | 3, 4 | Loop tests pass offline |
-| C2 | Real Claude adapter; Jira mock tools | 4 | Real run answers a status question |
+| C2 | Real hosted-provider adapter; Jira mock tools | 4 | Real run answers a status question |
 | C3 | Docs tools backed by mock corpus; clipping; citations | 6, 8, 10 | Multi-hop question answered with citations |
 | C4 | Plan-then-execute for triage task | 5 | DAG executed with parallel-ready steps |
 | C5 | Memory store + tools with scoping | 7 | Cross-session recall, user isolation test |
@@ -2847,7 +2847,7 @@ Status values: Not started / In progress / Needs review / Mastered. **Do not adv
 TRACK 3 RESUME — AI Agent Engineering
 Program: 9-track AI Systems Engineering; this conversation = Track 3 only.
 Reference file: tracks/track-03-ai-agent-engineering.md (15 subjects, capstone, mappings).
-Method per subject: fundamentals > internals > architecture (5-layer) > implementation > company application > trade-offs > assessment.
+Method per subject: fundamentals > internals > architecture (5-layer) > implementation > real-world application > trade-offs > assessment.
 Rules: one subject at a time, no auto-advance with open misunderstandings, concise honest feedback, English only, verify current facts, mark assumptions.
 Diagnostic status: [Q1 asked / answered: ...]
 Last completed subject: [#]   Next: [#]
@@ -2911,21 +2911,25 @@ Please: review my answer to [..] and continue.
 ### Appendix C — Design review checklist
 
 **Agent behavior**
+
 - [ ] Autonomy level justified (workflow vs agent vs multi-agent)
 - [ ] Limits: steps, time, tokens, cost, repetition, consecutive errors
 - [ ] Clear stop behavior and partial-result reporting
 
 **Tools**
+
 - [ ] Each tool: name, "use/don't use" description, constrained schema, risk class, idempotency, size limits, actionable errors
 - [ ] Toolset per profile is minimal
 - [ ] Parallel only for read tools
 
 **Context and memory**
+
 - [ ] Budget table; system prompt and goal pinned
 - [ ] Tool outputs clipped/paginated
 - [ ] Memory write/retrieval/governance defined; scoped access control
 
 **Security**
+
 - [ ] User-scoped identity propagated to tools
 - [ ] Policy engine in code; deny by default
 - [ ] Approval shows exact payload
@@ -2935,12 +2939,14 @@ Please: review my answer to [..] and continue.
 - [ ] Lethal trifecta broken or gated
 
 **Reliability and operations**
+
 - [ ] Retry only transient errors; breaker; idempotent writes
 - [ ] Checkpoint/resume
 - [ ] Tracing and audit with redaction
 - [ ] Cost quotas
 
 **Evaluation and change**
+
 - [ ] Eval set from real tasks, repeated runs, held-out portion
 - [ ] Release gate; versioned prompts/skills/models; rollback
 
@@ -2948,11 +2954,11 @@ Please: review my answer to [..] and continue.
 
 ### Appendix D — Hosted vs local model considerations for agents (bridge to Tracks 2 and 9)
 
-| Aspect | Hosted Claude | Local open-weight model |
+| Aspect | Hosted cloud LLM | Local open-weight model |
 |---|---|---|
 | Weights | Not downloadable; API only | Downloadable (subject to license) |
 | Tool-calling reliability | Generally strong; verify on your tasks | Varies by model and serving stack; must be evaluated |
-| Data leaving company | Prompts/tool results go to provider (check agreements and policy) | Stays on company infrastructure |
+| Data leaving the organisation | Prompts/tool results go to provider (check agreements and policy) | Stays on own infrastructure |
 | Capacity | Provider-managed | Your GPUs, your scaling (Track 9) |
 | Cost model | Per-token | Hardware + operations |
 | Agent design impact | Same loop, different adapter | Same loop; budget extra effort for evals, prompt/tool-schema tuning |
@@ -2963,7 +2969,7 @@ Hardware sizing, quantization, VRAM and KV-cache estimates belong to Track 9, an
 
 I have not fetched or verified these in this session; confirm URLs and versions.
 
-- Anthropic documentation: tool use, messages API, models overview, prompt caching, "Building effective agents" **[VERIFY]**
+- The provider's API docs: tool use, messages API, models overview, prompt caching, agent-design guidance **[VERIFY]**
 - Model Context Protocol: specification and official SDK documentation **[VERIFY]**
 - LangGraph documentation: concepts, persistence, human-in-the-loop **[VERIFY]**
 - OpenAI-compatible API reference as implemented by your chosen local server (vLLM/Ollama docs) **[VERIFY]**

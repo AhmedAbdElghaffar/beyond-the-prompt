@@ -4,7 +4,7 @@
 - **Date:** <yyyy-mm-dd> · **Deciders:** <roles>
 
 ## Context
-<forces: confidentiality obligations, number of projects, platform capabilities (which spikes are open?), cost, skills>
+<forces: data classification, number of tenants, platform capabilities (which assumptions are still unvalidated?), cost, skills>
 
 ## Decision
 <one or two sentences>

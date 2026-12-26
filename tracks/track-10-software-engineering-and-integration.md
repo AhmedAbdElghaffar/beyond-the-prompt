@@ -1,10 +1,10 @@
 # Track 10 — Software Engineering & Enterprise Integration
 
 > **Fast-Track map (added 2026-12-20; see `book/`):**
-> - **Roles (see `book/Appendix-A-Role-Guide.md`):** AIE B · FDE B · SYS U · PO – (readers already know Python: §6 is reference only)
-> - **Must (book chapter 3, standard week 2):** §3 Mental-model bridge (skim); §7 Subject 3 — Backend Engineering (7.2-7.8: HTTP, REST, FastAPI, lifecycle, def vs async def, DI, auth basics); §8 Subject 4 — Databases (8.2-8.3, 8.5-8.7); §10 Subject 6 — Enterprise Integration (10.4-10.6 OAuth2/OIDC, SSO, RBAC; 10.8-10.10 tracker/Git APIs, retries, idempotency).
-> - **Should:** §5 Subject 1 — Foundations (5.2, 5.4, 5.7 layering, SOLID, testing strategy); §11 Subject 7 — Security (11.3 checklist, 11.5 secrets: book chapter 8); §12 Subject 8 — Delivery (12.2-12.4 Git, PRs, CI); §16 Assessment bank (interview practice); §6 Subject 2 — Python Engineering only as a reference (readers already know Python).
-> - **Later (long-term depth):** §9 Subject 5 — Frontend (TypeScript, React); §8.8-8.10 (ORM internals, Alembic, caching); §7.9-7.11 (versioning, background jobs, webhooks); §11.6-11.9 (file handling, audit logging, STRIDE); §12.5-12.7; §13 Projects P1-P8 beyond the book capstone.
+> - **Roles (see `book/Appendix-A-Role-Guide.md`):** AIE B · FDE B · SYS U · PO – (readers already know Python: Section 6 is reference only)
+> - **Must (book chapter 3, standard week 2):** Section 3 Mental-model bridge (skim); Section 7 Subject 3 — Backend Engineering (7.2-7.8: HTTP, REST, FastAPI, lifecycle, def vs async def, DI, auth basics); Section 8 Subject 4 — Databases (8.2-8.3, 8.5-8.7); Section 10 Subject 6 — Enterprise Integration (10.4-10.6 OAuth2/OIDC, SSO, RBAC; 10.8-10.10 tracker/Git APIs, retries, idempotency).
+> - **Should:** Section 5 Subject 1 — Foundations (5.2, 5.4, 5.7 layering, SOLID, testing strategy); Section 11 Subject 7 — Security (11.3 checklist, 11.5 secrets: book chapter 8); Section 12 Subject 8 — Delivery (12.2-12.4 Git, PRs, CI); Section 16 Assessment bank (interview practice); Section 6 Subject 2 — Python Engineering only as a reference (readers already know Python).
+> - **Later (long-term depth):** Section 9 Subject 5 — Frontend (TypeScript, React); Section 8.8-8.10 (ORM internals, Alembic, caching); Section 7.9-7.11 (versioning, background jobs, webhooks); Section 11.6-11.9 (file handling, audit logging, STRIDE); Section 12.5-12.7; Section 13 Projects P1-P8 beyond the book capstone.
 ### Ultimate Reference for the AI Systems Engineering Program
 
 > **Audience:** engineers following the AI roles program
@@ -103,7 +103,7 @@ flowchart TB
         ORC["Hermes / agent runtimes / LangGraph / MCP"]
     end
     subgraph L4["Layer 4 — Model Serving"]
-        M1["Hosted LLM (Claude)"]
+        M1["Hosted LLM (cloud provider)"]
         M2["Open-weight: vLLM / Ollama / NIM"]
     end
     subgraph L5["Layer 5 — Enterprise Data"]
@@ -183,7 +183,7 @@ flowchart LR
 4. Do not advance while important misunderstandings remain.
 5. Educational vs production: always state the gap.
 6. Verify current documentation for versions, APIs, and licensing. Never rely on remembered version numbers.
-7. No access assumptions: do not use confidential company systems or data. Use public sandboxes, mock servers, or your own Jira Cloud free instance / GitHub test repo.
+7. No access assumptions: do not use confidential internal systems or data. Use public sandboxes, mock servers, or your own Jira Cloud free instance / GitHub test repo.
 
 ### 2.2 The gate system
 
@@ -240,6 +240,7 @@ You already hold most of the *concepts*. What is new is the *ecosystem and tooli
 | Bootloader/flash update | Deployment, migrations, rollback | DB migrations are your “flash with data in place” |
 
 **Honest gap list (Assumption — confirm in diagnostic):**
+
 - Dynamic typing and duck typing feel unsafe at first. Type hints + mypy restore discipline.
 - Garbage collection removes manual memory control. You will care about *references*, not pointers.
 - Concurrency in Python (GIL, asyncio) behaves differently from RTOS preemption.
@@ -334,6 +335,7 @@ flowchart TB
 ```
 
 **Rules:**
+
 - Dependencies point **inward**: API depends on service; service depends on domain and *interfaces*; infrastructure implements interfaces.
 - The domain layer imports nothing from FastAPI, SQLAlchemy, or HTTP libraries.
 - This is the **Dependency Inversion Principle**, equivalent to depending on an AUTOSAR port interface instead of a concrete SWC.
@@ -434,6 +436,7 @@ class InMemorySource:
 ```
 
 **What to notice**
+
 - You can swap `InMemorySource` for a `JiraRequirementSource` without touching `CoverageService`.
 - `Protocol` is Python's closest idea to an AUTOSAR interface without inheritance.
 
@@ -454,7 +457,7 @@ class InMemorySource:
 from typing import Protocol
 
 class LLMProvider(Protocol):
-    """Port. Hosted Claude and a local vLLM server both satisfy this."""
+    """Port. A hosted cloud LLM and a local vLLM server both satisfy this."""
     def complete(self, prompt: str, *, max_tokens: int = 512) -> str: ...
 
 class FakeProvider:
@@ -470,11 +473,12 @@ def make_provider(name: str) -> LLMProvider:
     raise ValueError(f"unknown provider: {name!r}")
 ```
 
-> **Why this matters for the company:** hosted Claude cannot be self-hosted, while open-weight models can. An interface like `LLMProvider` keeps your application independent of either (see Track 9 for the OpenAI-compatible API route, Track 8 for provider switching).
+> **Why this matters for the organisation:** a proprietary hosted LLM cannot be self-hosted, while open-weight models can. An interface like `LLMProvider` keeps your application independent of either (see Track 9 for the OpenAI-compatible API route, Track 8 for provider switching).
 
 ### 5.6 Error handling and logging
 
 **Principles**
+
 1. Fail loudly at boundaries, recover deliberately inside.
 2. Distinguish **expected domain errors** (requirement not found) from **unexpected faults** (bug, network down).
 3. Never swallow exceptions silently (`except: pass` is the Python equivalent of ignoring a DEM event).
@@ -799,6 +803,7 @@ async def main(urls: list[str]) -> list[int]:
 ```
 
 **Rules**
+
 - Never call blocking functions (`time.sleep`, `requests.get`, heavy CPU) inside `async def`. Use `await asyncio.sleep`, an async client, or `await asyncio.to_thread(fn, ...)`.
 - Always set **timeouts** on network calls.
 - Use `asyncio.TaskGroup` (modern Python) or `gather` for structured concurrency.
@@ -962,6 +967,7 @@ def raw_get(host: str, path: str = "/") -> str:
 | Delete | `DELETE /v1/requirements/{id}` | 204 | 404 |
 
 **Design rules**
+
 - Nouns, plural, lowercase: `/requirements`, not `/getRequirement`.
 - Errors: consistent shape, machine-readable code + human message.
 - Pagination for every list (cursor-based preferred over offset for changing data).
@@ -1593,7 +1599,7 @@ PostgreSQL + the **pgvector** extension is one candidate vector store for Track 
 |---|---|---|
 | Database | PostgreSQL vs SQLite vs NoSQL | PostgreSQL is the default for multi-user services; SQLite for local/embedded or desktop-app storage (Track 8); NoSQL only for a specific access pattern |
 | ORM vs SQL | SQLAlchemy ORM vs Core vs raw SQL | ORM for CRUD, Core/SQL for reports and bulk |
-| Sync vs async driver | psycopg vs asyncpg | Match your handler style (S3 §7.6) |
+| Sync vs async driver | psycopg vs asyncpg | Match your handler style (S3 Section 7.6) |
 | Cache | none vs Redis | Add only after measuring a real bottleneck |
 
 ---
@@ -1885,6 +1891,7 @@ state          = b64url(secrets.token_bytes(16))                      # anti-CSR
 | Implicit, password grants | **Avoid** (legacy / discouraged) |
 
 **Validating a JWT access token in your API (checklist)**
+
 1. Fetch the IdP’s signing keys (JWKS) and cache them; rotate on `kid` miss.
 2. Verify signature with an **allow-listed algorithm** (never trust the `alg` in the header blindly).
 3. Verify `iss` (issuer), `aud` (audience = your API), `exp`, `nbf`.
@@ -1892,7 +1899,7 @@ state          = b64url(secrets.token_bytes(16))                      # anti-CSR
 
 ### 10.5 Single Sign-On (SSO)
 
-SSO means users authenticate once at the company IdP and apps trust the IdP’s assertion.
+SSO means users authenticate once at the organisation's IdP and apps trust the IdP’s assertion.
 
 | Protocol | Typical use |
 |---|---|
@@ -1900,7 +1907,7 @@ SSO means users authenticate once at the company IdP and apps trust the IdP’s 
 | SAML 2.0 | Many legacy enterprise apps |
 | LDAP / Kerberos / AD | Directory/legacy; usually fronted by an IdP |
 
-For the company AI platform (Layer 2): Open WebUI, the desktop app, and the gateway should all trust **one** IdP. Operational rollout belongs to Track 7; this track teaches the token flow and the code.
+For the organisation AI platform (Layer 2): Open WebUI, the desktop app, and the gateway should all trust **one** IdP. Operational rollout belongs to Track 7; this track teaches the token flow and the code.
 
 ### 10.6 Role-Based Access Control (RBAC)
 
@@ -2501,7 +2508,7 @@ sequenceDiagram
     participant D as DB
     participant J as Job worker
     participant L as LLMProvider port
-    participant M as Model (hosted Claude or private OpenAI-compatible)
+    participant M as Model (hosted cloud LLM or private OpenAI-compatible)
     U->>A: POST /v1/runs/{id}/triage (token)
     A->>Z: may caller read this run's project?
     Z-->>A: allow / deny
@@ -2528,12 +2535,12 @@ from typing import Protocol
 class LLMProvider(Protocol):
     def complete(self, prompt: str, *, max_tokens: int = 512) -> str: ...
 
-class AnthropicProvider:
-    """Hosted Claude via the official SDK (package: anthropic)."""
+class HostedProvider:
+    """Hosted cloud LLM via the provider's official SDK."""
     def __init__(self, api_key: str, model: str) -> None:
-        import anthropic                     # imported here so the dependency stays optional
-        self._client = anthropic.Anthropic(api_key=api_key)
-        self._model = model                  # take the model id from config; check current model names in Anthropic docs
+        import vendor_sdk  # your cloud provider\'s SDK;                     # imported here so the dependency stays optional
+        self._client = vendor_sdk.Client(api_key=api_key)
+        self._model = model                  # take the model id from config; check current model names in the provider's docs
     def complete(self, prompt: str, *, max_tokens: int = 512) -> str:
         msg = self._client.messages.create(
             model=self._model, max_tokens=max_tokens,
@@ -2590,6 +2597,7 @@ def triage(provider, run_log: str, requirements: list[str]) -> TriageResult:
 ```
 
 **P8 requirements**
+
 - Provider chosen by configuration; switching hosted ↔ private requires **no code change in services**.
 - Permission-aware retrieval: the context only contains data the caller may read (test with two users in two projects).
 - Output validated; failures handled; no raw model text is rendered as HTML.
@@ -2688,7 +2696,7 @@ What other tracks must NOT assume yet:
 | Safe XML | `defusedxml` | S7 | If parsing untrusted XML | |
 | Hooks | `pre-commit` | S8 | Yes | |
 | Packaging/env | `uv` or `pip` + `venv`, `build` | S2 | Yes | |
-| Anthropic SDK | `anthropic` | P8 | If using hosted Claude | |
+| Cloud provider SDK | vendor SDK | P8 | If using a hosted cloud LLM | |
 | Structured logging | `structlog` | S1 | Optional | stdlib `logging` is enough to learn |
 | Jira client (optional) | `atlassian-python-api`, `jira` | S6 | Optional | Prefer your own thin adapter first, to learn the API |
 | GitHub client (optional) | `PyGithub`, `githubkit` | S6 | Optional | Same advice |
@@ -2717,7 +2725,7 @@ What other tracks must NOT assume yet:
 | Redis | Cache/queue broker |
 | Keycloak (or free IdP tenant) | Local OIDC practice |
 | Mock servers (`respx`, WireMock) | Integration tests |
-| Free Jira Cloud site / GitHub test org | Real sandbox, no company data |
+| Free Jira Cloud site / GitHub test org | Real sandbox, no internal data |
 
 ---
 
@@ -2850,10 +2858,10 @@ Use per subject; the mentor adapts and extends. Answer without notes first.
 | Desktop packaging, OS integration, local resource access | Track 8 |
 | Customer discovery and delivery methodology | No home track yet (the Track 10 brief mentions a Track 11/12 that the main plan does not define) |
 
-### 17.3 Company-stack mapping (hosted Claude, Open WebUI, Hermes)
+### 17.3 Mapping to an example stack (hosted cloud LLM, Open WebUI, Hermes)
 
-- **Do not confuse hosting an agent runtime with hosting a model.** Claude’s weights are not self-hostable; Hermes/agent runtimes and Open WebUI are separate software you can run on your infrastructure; open-weight models are what you serve locally.
-- **Exact Hermes implementation and version must be established first** before version-specific advice. Until then, Track 10 treats Hermes as “an orchestration runtime that may call HTTP APIs and tools”. Do not assume specific features.
+- **Do not confuse hosting an agent runtime with hosting a model.** Proprietary hosted models' weights are not self-hostable; Hermes/agent runtimes and Open WebUI are separate software you can run on your infrastructure; open-weight models are what you serve locally.
+- **If your platform uses Hermes, establish its exact version first** before version-specific advice. Until then, Track 10 treats Hermes as “an orchestration runtime that may call HTTP APIs and tools”. Do not assume specific features.
 - Open WebUI and many other tools can consume **OpenAI-compatible** endpoints; that is why `OpenAICompatProvider` and a gateway in front of vLLM/Ollama matter (verify current Open WebUI documentation for supported connection types).
 - Your gateway (FastAPI) is the natural place to implement: SSO validation, per-user rate limits, audit logs, and provider switching. That gateway is built from S3 + S6 + S7 skills.
 
@@ -2886,7 +2894,7 @@ Use per subject; the mentor adapts and extends. Answer without notes first.
 | Huge PRs and no tests | Time pressure | Small PRs, test first for bug fixes |
 | Over-architecture | Pattern enthusiasm | Add abstractions when a second implementation or test seam exists |
 | Skipping gates | Feeling of progress | Gates are the progress |
-| Using confidential company data for practice | Convenience | Sandbox systems and synthetic data only |
+| Using confidential internal data for practice | Convenience | Sandbox systems and synthetic data only |
 
 ---
 
@@ -2961,7 +2969,7 @@ Use per subject; the mentor adapts and extends. Answer without notes first.
 | GitHub Actions | https://docs.github.com/en/actions |
 | Pro Git book | https://git-scm.com/book |
 | Semantic Versioning | https://semver.org/ |
-| Anthropic API / SDK | https://docs.claude.com/ |
+| Hosted provider API / SDK | the provider's API docs |
 | Keycloak (local IdP practice) | https://www.keycloak.org/documentation |
 
 ---

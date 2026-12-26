@@ -64,7 +64,7 @@ The front end is where most employees meet AI. Open WebUI is a common self-hoste
 
 | Area | What it controls | Admin decisions |
 |---|---|---|
-| **Authentication** | Who can log in | SSO (OIDC/OAuth) against the company identity provider; disable self-signup; admin-created or group-synced accounts |
+| **Authentication** | Who can log in | SSO (OIDC/OAuth) against the organisation identity provider; disable self-signup; admin-created or group-synced accounts |
 | **Users and groups** | Who belongs to which team | Groups per team or project; mirror the identity provider's groups where possible |
 | **Connections** | Which backends it can call | OpenAI-compatible endpoints: the model gateway and agent harness APIs. One key per connection, stored server-side |
 | **Model entries** | What users can pick | Each entry = a backend model or agent + system prompt + description + **visibility per group** |
@@ -73,6 +73,7 @@ The front end is where most employees meet AI. Open WebUI is a common self-hoste
 | **Usage data** | Chats, feedback, token counts | Retention, export, who may read chats |
 
 Things that surprise new admins:
+
 - **Front-end settings may live in its database, not in environment variables.** After the first start, changing an env var may do nothing; change it in the admin UI. [VERIFY for your version]
 - **Front-end RAG and the agent's data are different paths.** A knowledge collection attached in the front end gives *the front end* extracted text to add to the prompt. An agent behind it does not automatically get those files on its own disk or tools. If the agent must read files, you need a bridge (a filter that copies or syncs them into the agent's workspace).
 - **Hiding a model is not access control on its data.** If an agent can reach project B's data through its tools, hiding the agent from bob's group helps, but the real boundary must be in the tools and data services (Chapter 5, Chapter 8).
@@ -127,6 +128,7 @@ Note the arrow from the harness to the MCP server: **whose identity does the MCP
 A gateway is one OpenAI-compatible endpoint in front of all models. Clients (front end, harnesses, your services) only know **aliases**; the gateway maps an alias to real backends.
 
 What it gives the admin:
+
 1. **Swap models without touching clients.** Change the alias table, not twenty configs.
 2. **Enforce data classification centrally.** Confidential → local backends only, whatever the client asks for.
 3. **Fallback.** Hosted provider rate-limited or down → next backend in the list (of the same classification).
@@ -218,23 +220,24 @@ Every hop can lose the end user:
 | Harness → MCP / data | The instance's identity | One instance serving two projects can leak across them |
 
 Options, from simplest to hardest to get right:
+
 1. **One instance per data boundary** (per team/project), visible only to that group, with its own keys and mounts. Easy to explain and test. Costs more instances.
 2. **Forward the user** (headers from the front end, propagated by the harness to tools) and filter in every data service. Needs every hop to cooperate and every hop to be tested.
-3. **Signed context** (the gateway or a filter issues a short-lived token naming the user and allowed projects; tools verify it). The cleanest design, more engineering. Chapter 11 shows it in an orchestrator case study.
+3. **Signed context** (the gateway or a filter issues a short-lived token naming the user and allowed projects; tools verify it). The cleanest design, more engineering. Chapter 11 shows it in a multi-tenant supervisor case study.
 
 ### 7. Operating the platform: lessons as patterns
 
-These patterns come from running multi-team agent platforms. Each one looks small and costs days when missed.
+These are well-known operating patterns for shared agent platforms. Each one looks small and costs days when missed.
 
 | Pattern | What happens | Control |
 |---|---|---|
-| **One shared upload folder** for all instances | A file uploaded for project A is readable by the agent of project B | One folder per instance, mounted read-only into that instance's sandbox only |
-| **Stop does not stop** | The user presses Stop; the front end disconnects, but the server-side agent run continues; the next message in the same chat waits behind it, and the work is paid twice | Test cancellation end to end on your versions; tell users to start a new chat after Stop; keep runs short; prefer harness APIs that support cancel |
-| **Cleanup job deletes a mount point** | A nightly "delete empty folders older than N days" removes an empty folder that another container uses as a mount point; downloads break silently days later | Exclude mount points by name; register every new instance in every shared job; alert on missing mounts |
-| **Clone leftovers** | A new instance cloned from an existing one inherits its memory, skills, tool servers, even keys; it answers with the other team's facts | Create fresh instances; if cloning, inventory and strip memory, skills, MCP config, keys |
-| **Users train the shared agent** | With skill editing or memory on, one user's "teach it X" changes behaviour for everyone, including wrong or malicious instructions | Decide per instance; review changes; back up skills and memory nightly; lock reference material |
-| **Reference material editable by the agent** | The agent "improves" the requirements file it should only read | Make reference files read-only at file-system level (ownership, immutable flag), not only by instruction |
-| **Restart cuts running work** | A config change needs a restart; a graceful drain waits for long runs, a hard restart kills everyone's turn | Know which restart does what; schedule restarts; announce them |
+| **Shared storage between instances** | Files written for one team's agent are readable by another team's agent | One storage path per instance, mounted read-only where the agent only reads; test it with a second instance |
+| **Cancellation not propagated** | The client disconnects, but the server-side run keeps going and keeps spending tokens | Verify that cancel reaches the backend on your versions; set server-side time and step limits; make retries idempotent |
+| **Shared jobs miss new tenants** | Backups, retention and key rotation run from a hand-kept list; a new instance is not on it, so it is never backed up or never cleaned | Generate job targets from one tenant registry; add a "new tenant" checklist; alert when an instance has no recent backup |
+| **New instance copied from a live one** | A copied configuration brings state and secrets with it: memory, connectors, keys | Build instances from a clean template; never copy a production instance; review the diff before go-live |
+| **Shared, writable agent memory** | With memory or skill editing on, one user's instruction changes behaviour for everyone, including wrong or malicious instructions (memory poisoning) | Decide per instance; review changes; version and back up memory and skills |
+| **Write access the agent does not need** | The agent "improves" a file it should only read | Least privilege at file-system level (read-only mounts, ownership), not only by instruction |
+| **Restarts during long runs** | A config change needs a restart; a graceful drain waits for long runs, a hard restart cuts everyone's turn | Know which restart does what; schedule restarts; announce them |
 | **Settings in two places** | Env file says one thing, the front end's database another | One source of truth per setting; document which |
 
 ### 8. Onboarding a team: the checklist
@@ -252,7 +255,7 @@ These patterns come from running multi-team agent platforms. Each one looks smal
 - [ ] Shared jobs updated: cleanup exclusions, backups, download/file mounts, monitoring
 - [ ] Eval set (20-30 cases incl. access-control cases) passes; report stored
 - [ ] Budget per month set at the gateway; usage dashboard shows the team
-- [ ] Users told: what it is for, what not to paste, how to report a bad answer, what Stop does
+- [ ] Users told: what it is for, what not to paste, how to report a bad answer, how to cancel a long run
 - [ ] Runbook updated; rollback = remove model entry + disable instance
 ```
 
@@ -268,7 +271,7 @@ The charging team (customer A's project) wants an assistant for coverage reviews
 4. **Behaviour:** identity file with source-first and data-is-not-instructions rules; one skill (`requirement-coverage-review`); memory off; skill editing off for users; reference specs locked read-only.
 5. **Evidence:** lab 06 suite with 8 ACL and 4 injection cases passes on this instance; report stored with model and skill versions.
 6. **Capacity:** 25 engineers, 4-6 concurrent requests expected; a 4-bit 8B-class model with 8k context fits in about 16 GiB by estimate; measured on the actual GPU before go-live.
-7. **Operations:** cleanup job exclusion and backup line added; budget alert set; team briefed that Stop does not cancel server-side runs on the current versions.
+7. **Operations:** instance added to the tenant registry, so backup and retention jobs pick it up; budget alert set; team briefed on time limits for long runs and on planned restarts.
 
 ## Regulated engineering
 
@@ -299,10 +302,10 @@ Practical notes: create profiles fresh rather than cloning; keep the profile's `
 2. Prove the classification rule: confidential stays local and fails closed.
 3. Configure the front end: groups, model entries per group, a knowledge collection, usage.
 4. Add the Hermes instance with identity file, skill, sandbox and MCP server; answer a coverage question.
-5. Break it on purpose: Stop, shared memory, skill editing, shared uploads, cleanup jobs.
+5. Break it on purpose: cancellation, shared memory, skill editing, shared storage, a tenant missing from the backup job.
 6. Onboard a fictional team with the checklist.
 
-Expected result: a working platform where each group sees only its models, confidential requests provably stay local, and five written operations notes. **Apply at your company:** draw your company's AI setup on the layer diagram and list where "confidential" is actually enforced.
+Expected result: a working platform where each group sees only its models, confidential requests provably stay local, and five written operations notes. **Apply it in a real organisation:** draw your organisation's AI setup on the layer diagram and list where "confidential" is actually enforced.
 
 ## Wider view
 
@@ -345,18 +348,18 @@ You don't need to run a GPU cluster to learn this. Do lab 07 on a laptop with a 
 
 | Topic | Track file | Section |
 |---|---|---|
-| Hermes verified facts (profiles, skills, API server) | `tracks/track-04-hermes-and-open-webui.md` | §4 |
-| One request end to end | `tracks/track-04-hermes-and-open-webui.md` | §6 |
-| Capability ownership (who provides what) | `tracks/track-04-hermes-and-open-webui.md` | §11 |
-| Multi-user identity problem | `tracks/track-04-hermes-and-open-webui.md` | §12 |
-| Security, permissions, sandboxing | `tracks/track-04-hermes-and-open-webui.md` | §13 |
-| Debugging and logging playbook | `tracks/track-04-hermes-and-open-webui.md` | §14 |
-| Harness core concepts | `tracks/track-08-ai-harness-and-desktop-apps.md` | §2 |
-| Permission model, approval and cancel sequences | `tracks/track-08-ai-harness-and-desktop-apps.md` | §5.6, §6 |
-| Hosted vs local inference | `tracks/track-09-local-ai-infrastructure.md` | §4 |
-| Sizing math and calculator | `tracks/track-09-local-ai-infrastructure.md` | §7 |
-| Inference engines | `tracks/track-09-local-ai-infrastructure.md` | §9 |
-| Serving APIs and the gateway | `tracks/track-09-local-ai-infrastructure.md` | §10 |
-| Routing, fallback, hybrid | `tracks/track-09-local-ai-infrastructure.md` | §11 |
-| Multi-GPU and scaling (later) | `tracks/track-09-local-ai-infrastructure.md` | §12 |
+| Hermes verified facts (profiles, skills, API server) | `tracks/track-04-hermes-and-open-webui.md` | Section 4 |
+| One request end to end | `tracks/track-04-hermes-and-open-webui.md` | Section 6 |
+| Capability ownership (who provides what) | `tracks/track-04-hermes-and-open-webui.md` | Section 11 |
+| Multi-user identity problem | `tracks/track-04-hermes-and-open-webui.md` | Section 12 |
+| Security, permissions, sandboxing | `tracks/track-04-hermes-and-open-webui.md` | Section 13 |
+| Debugging and logging playbook | `tracks/track-04-hermes-and-open-webui.md` | Section 14 |
+| Harness core concepts | `tracks/track-08-ai-harness-and-desktop-apps.md` | Section 2 |
+| Permission model, approval and cancel sequences | `tracks/track-08-ai-harness-and-desktop-apps.md` | Section 5.6, Section 6 |
+| Hosted vs local inference | `tracks/track-09-local-ai-infrastructure.md` | Section 4 |
+| Sizing math and calculator | `tracks/track-09-local-ai-infrastructure.md` | Section 7 |
+| Inference engines | `tracks/track-09-local-ai-infrastructure.md` | Section 9 |
+| Serving APIs and the gateway | `tracks/track-09-local-ai-infrastructure.md` | Section 10 |
+| Routing, fallback, hybrid | `tracks/track-09-local-ai-infrastructure.md` | Section 11 |
+| Multi-GPU and scaling (later) | `tracks/track-09-local-ai-infrastructure.md` | Section 12 |
 | KV cache, batching, concurrency | `tracks/track-02-llm-engineering-and-deployment.md` | Module 9 |
