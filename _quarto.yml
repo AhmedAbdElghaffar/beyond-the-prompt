@@ -18,6 +18,12 @@ website:
   title: "Beyond the Prompt"
   description: "Engineering, Running and Leading AI in Real Organizations: Building Systems People Can Trust"
   favicon: site/assets/favicon.svg
+  # Link previews (LinkedIn, X, Slack...): image is 1200x630; needs site-url (from _quarto-repo.yml)
+  image: site/assets/og-cover.png
+  image-alt: "Beyond the Prompt: free book, website and hands-on labs for AI roles"
+  open-graph: true
+  twitter-card:
+    card-style: summary_large_image
   page-navigation: true
   bread-crumbs: true
   search:
